@@ -55,7 +55,7 @@ from scipy import ndimage
 
 QUALITY = 90
 MIN_PHOTOS = 3         # a print with fewer label photos isn't restored
-MIN_PRECISE = 2        # nor one with fewer label photos that aren't approximate cuts
+MIN_PRECISE = 1        # nor one with no label photo that isn't an approximate cut (2 until 2026-11-28: lowered by the user)
 APPROXIMATE_INSET = 1.0  # mm, an approximate cut moved this much further inward than cuts.INSET
 MAX_PHOTOS = 30        # the sharpest kept, if a print has more
 

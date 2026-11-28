@@ -21,7 +21,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import solve, shapes, serials as serials_module
 import ebay_photos
 
-MIN_PHOTOS, MIN_PRECISE = 3, 2  # as restore's (not imported: restore loads much more)
+MIN_PHOTOS, MIN_PRECISE = 3, 1  # as restore's (not imported: restore loads much more)
 MAX_NEEDED = 2
 REGION_GROUP = {**ebay_photos.REGION_GROUP, **{r: "USA/EUR" for r, g in ebay_photos.REGION_GROUP.items() if g in ("USA", "EUR")},
                 "SCN": "USA/EUR"}  # Scandinavia (the user, 2026-11-16)
