@@ -28,4 +28,5 @@ def test_wanted_skips_a_game_with_an_image_in_its_region_group_and_ranks_agreein
 def test_poor_fits_and_approximate_cuts_count_as_missing():
     solved = {"a": rec(), "b": rec(fallback="a poor fit"), "c": rec(edge={"label_used": False})}
     assert wanted.needed(["a", "b", "c"], solved) == 1
-    assert wanted.needed(["a", "c"], {"a": rec(edge={"label_used": False}), "c": rec(edge={"label_used": False})}) == 2
+    # two approximate cuts: one short, a precise one making both three and MIN_PRECISE (1)
+    assert wanted.needed(["a", "c"], {"a": rec(edge={"label_used": False}), "c": rec(edge={"label_used": False})}) == 1
