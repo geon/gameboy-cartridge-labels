@@ -368,7 +368,8 @@ def main():
             pose = lambda k: solved.get(k) or p["label_photos"][k].get("pose") or {}
             fams = Counter(pose(k).get("family") for k in keys if pose(k).get("family"))
             e = {"id": pid, "keys": keys, "serial": p.get("serial"),
-                 "shape": p.get("shape") or (pose(keys[0]).get("shape") if keys else None),
+                 # its label photos' most common shape (ties: the first key's), as solve.carry_left_out's
+                 "shape": p.get("shape") or (Counter(pose(k).get("shape") for k in keys).most_common(1)[0][0] if keys else None),
                  "family": fams.most_common(1)[0][0] if fams else None}
             if len(fams) > 1:
                 e["families"] = sorted(fams)

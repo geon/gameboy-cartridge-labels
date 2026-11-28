@@ -1933,9 +1933,82 @@ def solve(found, matches, edges_dir, photo_paths=None, frozen_records=None, froz
     anchor_to_frozen(out, frozen_records)
     links_info["from frozen print matches"] = from_frozen_match(out, lps, failed, photo_paths or {}, frozen_entries or {})
     carry_alone(out, lps, matches, photo_paths or {}, links_info)
+    links_info["carried into their print's shape or out of a poor fit"] = carry_left_out(out, lps, matches, print_groups)
     print("writing solve.json and the page", flush=True)
     return {"label_photos": out, "links": links_info, "unsolved": failed, "choice": choice}
 
+
+# A stored print's label photo restore would leave out (the user, 2026-11-28): a poor fit, or one fitted as another shape
+# than the print's (find's shape from its serial; a CGB label on a DMG print joined by hand: straightened at another size,
+# it can't be combined). Its pose carried from the print's other label photos (not poor, of the print's shape) through
+# their matches, as carry_in_prints: the match's inliers in both label photos' circles (MIN_LINK_POINTS or more), a
+# homography refitted to them (RANSAC, CARRY_RANSAC_PX), from up to CARRY_MAX of them, the most points first; of the
+# carried poses, the group agreeing within PRINT_CARRY_AGREE_MM with the most members (one is enough), its carrier with
+# the most points carried (cut, recess, placement, size and family), the label photo then of the print's shape and an
+# approximate cut. Without a match it stays as it was. The print's shape: its label photos' most common (ties: the
+# first key's), as prints.py's. Tested before building (2026-11-28, all 18 prints with such a label photo: 12 of 21
+# carried, 9 with no match; the user judged the restored prints OK, the only faults prints merged by mistake).
+def carry_left_out(out, lps, matches, print_groups):
+    """In place on out (solve.json's records): the stored prints' poor-fit and other-shape label photos carried from
+    their print (above); {key: {"from", "points", "agreeing", "carriers", "was"}}."""
+    from collections import Counter
+    lp_of = {lp["key"]: lp for lp in lps}
+    inside = lambda pts, lp: np.hypot(*(pts - np.float64(lp["centre"])).T) < lp["radius"]
+    targets = {}  # key -> (print's shape, its mates)
+    for g in print_groups or []:
+        g = sorted(k for k in g if k in out and k in lp_of)
+        if not g:
+            continue
+        shape = Counter(out[k]["shape"] for k in g).most_common(1)[0][0]
+        left = [k for k in g if out[k]["shape"] != shape or poor_fit(out[k])]
+        mates = [k for k in g if k not in left]
+        for k in left:
+            if mates:
+                targets[k] = (shape, mates)
+    if not targets:
+        return {}
+    by_photo = {}
+    for k, (_, mates) in targets.items():
+        by_photo.setdefault(out[k]["photo"], []).append(k)
+    tries = {}
+    for a, b, _, inl in matches:
+        for pa_all, pb_all, x, y in ((inl[:, :2], inl[:, 2:], a, b), (inl[:, 2:], inl[:, :2], b, a)):
+            for ka in by_photo.get(x, []):
+                ia = inside(pa_all, lp_of[ka])
+                for kb in targets[ka][1]:
+                    if out[kb]["photo"] == y:
+                        m = ia & inside(pb_all, lp_of[kb])
+                        if m.sum() >= MIN_LINK_POINTS:
+                            tries.setdefault(ka, []).append((int(m.sum()), kb, pa_all[m], pb_all[m]))
+    carried = {}
+    for ka, t in tries.items():
+        shape = targets[ka][0]
+        c = corners_mm(shape)
+        apart = lambda A, B: float(np.max(np.linalg.norm(project(A @ np.linalg.inv(B), c) - c, axis=1)))
+        poses = []
+        for _, kb, pa, pb in sorted(t, key=lambda q: -q[0])[:CARRY_MAX]:
+            H, mask = cv2.findHomography(np.float32(pa), np.float32(pb), cv2.RANSAC, CARRY_RANSAC_PX)
+            if H is None or mask.sum() < MIN_LINK_POINTS:
+                continue
+            ink = np.float64(out[kb]["photo_to_ink"]) @ H
+            poses.append((int(mask.sum()), kb, ink / ink[2, 2], H))
+        if not poses:
+            continue
+        groups = [[q for q in poses if apart(q[2], p[2]) <= PRINT_CARRY_AGREE_MM] for p in poses]
+        g = max(groups, key=lambda g: (len(g), sum(q[0] for q in g)))
+        points, kb, ink, H = max(g, key=lambda q: q[0])
+        Hinv, fb, f = np.linalg.inv(H), out[kb], out[ka]
+        cut, plastic = Hinv @ np.float64(fb["cut_to_photo"]), Hinv @ np.float64(fb["plastic_to_photo"])
+        was = "a poor fit" if f["shape"] == shape else f"fitted as {f['shape']}"
+        f.update({"shape": shape, "photo_to_ink": ink.tolist(), "cut_to_photo": (cut / cut[2, 2]).tolist(),
+                  "plastic_to_photo": (plastic / plastic[2, 2]).tolist(), "placement": fb["placement"],
+                  "width_mm": fb.get("width_mm"), "height_mm": fb.get("height_mm"), "offset": fb.get("offset"),
+                  "family": fb.get("family"), "family_size": fb.get("family_size"),
+                  "fallback": f"approximate cut: pose carried from {kb} of its print through a match ({was})",
+                  "edge": dict(f.get("edge") or {}, label_used=False)})
+        carried[ka] = f["carried_in_print"] = {"from": kb, "points": points, "agreeing": len(g), "carriers": len(poses), "was": was}
+    print(f"carried into their print's shape or out of a poor fit: {len(carried)} of {len(targets)} label photos", flush=True)
+    return carried
 
 # Stage 3: an approximate cut alone in its family (its pose off, so its links failed the fit test: on the full set,
 # 2026-11-13, the edge model had moved their recess a median 9.9 mm, 0.5 mm on precise fits) gets its pose carried from

@@ -196,3 +196,26 @@ def test_a_label_photo_stored_after_find_ran_is_never_merged_away():
     solve.mark_stored(lps, {}, {"p@11,10": {}})
     assert lps[1]["found_by"] == "stored"
     assert solve.merge_fitted(lps, fits) == {"p@10,10": "p@11,10"}
+
+
+def test_carry_left_out_carries_a_print_s_other_shape_and_poor_fit_label_photos_from_its_mates():
+    # photo "t" is photo "m" shifted 50 px right: the match's inliers carry m's pose shifted back
+    rng = np.random.default_rng(0)
+    pts = rng.uniform(300, 700, (40, 2))
+    T = np.array([[1, 0, 50], [0, 1, 0], [0, 0, 1.0]])  # m px -> t px
+    S = np.diag([0.1, 0.1, 1.0])  # m px -> ink mm
+    rec = lambda photo, shape, H, **kw: {"photo": photo, "shape": shape, "photo_to_ink": H.tolist(),
+                                         "cut_to_photo": np.linalg.inv(H).tolist(), "plastic_to_photo": np.eye(3).tolist(),
+                                         "placement": [0, 0, 0], "width_mm": 42.0, "height_mm": 37.0, "offset": [0, 0, 0],
+                                         "family": "fam", "family_size": 2, "fallback": None, "edge": None, **kw}
+    out = {"m@1,1": rec("m", "dmg", S), "n@1,1": rec("n", "dmg", S),
+           "t@1,1": rec("t", "cgb", np.eye(3)),                                # fitted as another shape
+           "p@1,1": rec("p", "dmg", np.eye(3), fallback="a poor fit: its links disagree")}  # no match: stays
+    lps = [{"key": k, "photo": k[0], "centre": [500.0, 500.0], "radius": 1000.0} for k in out]
+    matches = [("m", "t", None, np.hstack([pts, pts + [50, 0]]))]
+    carried = solve.carry_left_out(out, lps, matches, [["m@1,1", "n@1,1", "t@1,1", "p@1,1"]])
+    assert set(carried) == {"t@1,1"} and carried["t@1,1"]["from"] == "m@1,1" and carried["t@1,1"]["was"] == "fitted as cgb"
+    t = out["t@1,1"]
+    assert t["shape"] == "dmg" and solve.approximate_cut(t) and not solve.poor_fit(t)
+    assert np.allclose(np.float64(t["photo_to_ink"]), S @ np.linalg.inv(T), atol=1e-4)
+    assert solve.poor_fit(out["p@1,1"]) and out["p@1,1"]["shape"] == "dmg"
