@@ -7,7 +7,7 @@
 # found}}, ink mm), from the image as drawn.
 # Beside it, <key>.drawn.json: the fit it was drawn from (photo_to_ink) and the fitted cut and recess its cut was found
 # around, and a fingerprint of the drawing code (draw_version). An image is drawn again when it's missing, drawn by
-# other drawing code, or its fit moves any of its pixels by
+# other drawing code, not its shape's canvas size (shapes.LABEL_MM changed), or its fit moves any of its pixels by
 # REDRAW_PX or more (a solve run that leaves a fit nearly as it was draws nothing: the image, and read-serials' OCR of
 # it, stay); its cut found again when the image was, or cuts.py is newer, or the fitted cut or recess moved by
 # REFIND_MM or more. Those of label photos no longer solved are removed.
@@ -107,6 +107,15 @@ def draw_version():
     h.update(repr((PX_PER_MM, MARGIN, QUALITY)).encode())
     h.update(inspect.getsource(photos.load).encode())
     return h.hexdigest()[:16]
+
+
+def avif_size(path):
+    """An AVIF image's size (w, h px) from its header (its ispe box), without decoding it; None if not found."""
+    import struct
+    with open(path, "rb") as f:
+        b = f.read(4096)
+    i = b.find(b"ispe")
+    return struct.unpack(">II", b[i + 8:i + 16]) if i >= 0 else None
 
 
 def cut_inputs(r):
@@ -237,6 +246,7 @@ def main():
             continue
         drawn = json.load(open(drawn_file(out(k)))) if os.path.exists(drawn_file(out(k))) else None
         draw = (not os.path.exists(out(k)) or drawn is None or drawn.get("version") != version
+                or avif_size(out(k)) != canvas(r["shape"])[0]
                 or moved_px(drawn["photo_to_ink"], r["photo_to_ink"], r["shape"]) >= REDRAW_PX)
         refind = draw or stale(cut_file(out(k)), max(cuts_code, os.path.getmtime(out(k))))
         if not refind:
