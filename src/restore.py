@@ -37,6 +37,12 @@
 # 0.5-2x; gains 0.7-1.3 in the fine bands, ±5 % in the coarse; on 20 prints chosen to show it most (few label photos
 # of mixed resolution and sources) the user found the difference imperceptible: not worth doing. Test script:
 # generated/band-gain/make.py.)
+# The area worked on is the crop grown by EXPAND_MM on every side (within straighten's canvas): each label photo
+# loaded, registered, evened and combined there, and the restored print cut to the crop only at the end, before the
+# paper white (the user, 2026-11-29: there are usable pixels outside the crop, inside a label photo's own cut; cut to
+# the crop first, they were lost, the crop's edge was a mirrored border to the pyramid, and registration's warp pulled
+# black, invalid pixels in across it). Registration compares only pixels inside each label photo's own cut (its valid
+# mask; evened_gray).
 # Last, after the paper white, the print screen (halftone) removed from the restored print (src/descreen.py: a notch at
 # the screen's peaks, then a 1.5 px weighted median; the user, 2026-11-14: on the restored print, not on each label
 # photo before).
@@ -62,6 +68,7 @@ MIN_PHOTOS = 3         # a print with fewer label photos isn't restored
 MIN_PRECISE = 1        # nor one with no label photo that isn't an approximate cut (2 until 2026-11-28: lowered by the user)
 APPROXIMATE_INSET = 0.2  # mm, an approximate cut moved this much further inward than cuts.INSET (0.3 mm in all)
 MAX_PHOTOS = 30        # the sharpest kept, if a print has more
+EXPAND_MM = 2.0        # mm around the crop worked on (registered, combined), cut off at the end (the user, 2026-11-29)
 
 
 # sRGB <-> Oklab (Björn Ottosson's), on float images in 0..1 (BGR in and out, as OpenCV's)
@@ -137,10 +144,16 @@ FLOW_ROUNDS = [(2.0, 3.0), (1.0, 3.0), (0.5, 2.0)]  # (smoothed over mm, limited
 
 
 def evened_gray(img, valid):
+    """The label photo's lightness for registering: evened to its local mean and spread (over about 0.5 mm), both from
+    its valid pixels only (inside its own cut: plastic and the black beyond the photo mustn't sway them), 0 elsewhere.
+    (Until 2026-11-29 the local mean and spread took in the pixels outside the cut too.)"""
     g = cv2.cvtColor((img * 255).astype(np.uint8), cv2.COLOR_BGR2GRAY).astype(np.float32)
     P = straighten.PX_PER_MM
-    m = cv2.GaussianBlur(g, (0, 0), P / 2)
-    s = np.sqrt(cv2.GaussianBlur((g - m) ** 2, (0, 0), P / 2)) + 2
+    v = valid.astype(np.float32)
+    blur = lambda x: cv2.GaussianBlur(x, (0, 0), P / 2)
+    share = np.maximum(blur(v), 1e-6)
+    m = blur(g * v) / share
+    s = np.sqrt(blur((g - m) ** 2 * v) / share) + 2
     return np.where(valid, (g - m) / s, 0).astype(np.float32)
 
 
@@ -172,12 +185,22 @@ def homography_to(ref, gray, valid, M):
         return M
 
 
-def flow_to(ref, gray, smooth_mm, max_px):
+FLOW_CLEAR_PX = 8  # the optical flow's patch size (DIS medium): flow this near an edge of where both count is left out
+
+
+def flow_to(ref, gray, smooth_mm, max_px, where):
     """A smooth local correction of gray onto ref (ref px -> where it is in gray): optical flow, smoothed over
-    smooth_mm, limited to max_px."""
+    smooth_mm, limited to max_px. Only the flow found where (both images inside a label photo's cut, FLOW_CLEAR_PX
+    clear of its edge) counts in the smoothing: elsewhere it's the flow of the 0 outside, or of the mask's edge, not of
+    the label; where none counts nearby, no correction."""
     dis = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM)
     to8 = lambda x: np.clip(x * 40 + 128, 0, 255).astype(np.uint8)
-    flow = cv2.GaussianBlur(dis.calc(to8(ref), to8(gray), None), (0, 0), smooth_mm * straighten.PX_PER_MM)
+    k = cv2.getStructuringElement(cv2.MORPH_RECT, (2 * FLOW_CLEAR_PX + 1, 2 * FLOW_CLEAR_PX + 1))
+    wgt = cv2.erode(where.astype(np.uint8), k).astype(np.float32)
+    sigma = smooth_mm * straighten.PX_PER_MM
+    share = cv2.GaussianBlur(wgt, (0, 0), sigma)
+    flow = cv2.GaussianBlur(dis.calc(to8(ref), to8(gray), None) * wgt[..., None], (0, 0), sigma)
+    flow = np.where(share[..., None] > 1e-3, flow / np.maximum(share, 1e-3)[..., None], 0)
     mag = np.linalg.norm(flow, axis=2, keepdims=True)
     return (flow * np.minimum(1, max_px / np.maximum(mag, 1e-6))).astype(np.float32)
 
@@ -217,8 +240,10 @@ def register(entries, joined=False):
     flows = [np.zeros(g.shape + (2,), np.float32) for g in grays]
     for smooth_mm, max_px in FLOW_ROUNDS:
         cur = [warp(g, M, f) for g, M, f in zip(grays, Ms, flows)]
+        cur_valid = [warp(v, M, f, nearest=True) > 0 for v, M, f in zip(valids, Ms, flows)]
         ref = np.median(np.stack(cur), 0)
-        flows = [composed(f, flow_to(ref, c, smooth_mm, max_px)) for f, c in zip(flows, cur)]
+        ref_valid = np.sum(cur_valid, 0) * 2 > len(cur_valid)   # the median's: where most label photos count
+        flows = [composed(f, flow_to(ref, c, smooth_mm, max_px, cv & ref_valid)) for f, c, cv in zip(flows, cur, cur_valid)]
     return [(warp(e[0], M, f), warp(e[1].astype(np.uint8), M, f, nearest=True) > 0, e[2])
             for e, M, f in zip(entries, Ms, flows)]
 
@@ -290,6 +315,10 @@ def restore_print(job):
     P = straighten.PX_PER_MM
     x0, y0, w, h = crop["x"], crop["y"], crop["w"], crop["h"]
     size, px_to_mm = straighten.canvas(shape)
+    # the area worked on: the crop grown by EXPAND_MM (within the canvas); the result cut to the crop at the end
+    e = int(round(EXPAND_MM * P))
+    ex0, ey0 = max(0, x0 - e), max(0, y0 - e)
+    ex1, ey1 = min(size[0], x0 + w + e), min(size[1], y0 + h + e)
 
     def load(key, path):  # (image 0..1 BGR cropped, valid mask, px/mm) or None
         img = cv2.imread(path)
@@ -299,8 +328,8 @@ def restore_print(job):
         cut = straighten.load_cut(os.path.dirname(os.path.dirname(path)), key)
         if cut is not None:
             valid &= cuts.mask(cut, shape, size, px_to_mm, cuts.INSET + (APPROXIMATE_INSET if key in approximate else 0))
-        img = img[y0:y0 + h, x0:x0 + w].astype(np.float32) / 255
-        return img, valid[y0:y0 + h, x0:x0 + w], px_per_mm.get(key, P)
+        img = img[ey0:ey1, ex0:ex1].astype(np.float32) / 255
+        return img, valid[ey0:ey1, ex0:ex1], px_per_mm.get(key, P)
 
     loaded = [(k, load(k, path)) for k, path in own]
     loaded = [(k, e) for k, e in loaded if e is not None]
@@ -339,7 +368,7 @@ def restore_print(job):
         # where nothing counts in this band (finer than every photo): no detail
         est = np.where((total > 1e-12)[..., None], est, 0 if lv < levels - 1 else vals.mean(0))
         out_levels.append(est.astype(np.float32))
-    result = np.clip(from_oklab(collapse(out_levels)), 0, 1)
+    result = np.clip(from_oklab(collapse(out_levels)), 0, 1)[y0 - ey0:y0 - ey0 + h, x0 - ex0:x0 - ex0 + w]
     paper, white = paper_white(result)
     final, screen = descreen.descreen(to_oklab(white if white is not None else result))
     write_avif(out_base + ".avif", np.clip(from_oklab(final), 0, 1))
