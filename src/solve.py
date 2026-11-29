@@ -19,7 +19,10 @@
 #      src/shape-models.json). Unknowns: a homography from the plastic's mm to the photo, the label's shift and turn
 #      in the recess (the placement), softly held to about PLACEMENT_MM and PLACEMENT_DEG, and its width (labels are cut
 #      a few tenths of a mm narrower or wider: main's fit_label), softly held to WIDTH_SPREAD about main's median and
-#      kept within main's range (WIDTHS); the height is the canonical one (main: heights vary much less). Ink
+#      kept within main's range (WIDTHS); the height is the canonical one (main: heights vary much less). (Wrong, to
+#      be changed, the user 2026-11-29: a label is whatever size its photo shows; its width and height are to be
+#      fitted freely in the plastic's frame, the rigid reference, and a label more than 0.5 mm off shapes.LABEL_MM
+#      left out as a failed fit, never clamped or pulled to a size: label-detection.md, Approach, "Label size".) Ink
 #      coordinates stay true mm: cut_to_photo is the canonical size about the sticker's centre, its width apart. Each model sample point is
 #      matched to the nearest segment parallel to its edge (within ANGLE) inside a window shrinking through WINDOWS;
 #      the residual is the perpendicular distance in mm, robust (soft L1, ROBUST_MM). Starts, in order: the label
@@ -73,6 +76,9 @@ PLACEMENT_MM = 1.0    # the label's shift in the recess, softly held to about th
 PLACEMENT_DEG = 2.0
 # Label widths, mm, from main's fit_label (hand-placed labels: DMG 41.7-42.5, median about 42.15; CGB 41.40-41.70,
 # median 41.45; AGB about 43, one measured), with its 0.1 mm to spare for the plastic fit's error in scale.
+# (To be removed, the user 2026-11-29: a fit must measure the label's size, not clamp it to a range or pull it toward
+# a median; the precise cuts found are wider than this range on CGB, median 41.92, and shapes.LABEL_MM is now 42.
+# The plausible range becomes 0.5 mm about shapes.LABEL_MM, a label outside it a failed fit.)
 WIDTHS = {"dmg": (41.6, 42.7), "cgb": (41.3, 41.8), "agb": (42.5, 43.4)}
 MEDIAN_WIDTHS = {"dmg": 42.15, "cgb": 41.45, "agb": 43.0}
 WIDTH_SPREAD = 0.3    # mm: the width softly held to about this from the median
