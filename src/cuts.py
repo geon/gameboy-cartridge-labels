@@ -12,8 +12,9 @@
 # the fitted cut ("found": false).
 # Measured on the sample (273 label photos): the found edges lie 0.05-0.1 mm outside the fitted cut at the median.
 # The highlight on a sticker's edge (light from above on its cut face) and the shadow under it spoil the outermost
-# pixels of a label photo: INSET mm inside the edges found are left out (each label photo's own, in restore; the crop's;
-# the user: 0.3 mm to be safe).
+# pixels of a label photo: INSET mm inside the edges found are left out (each label photo's own, in restore; the crop's).
+# (0.3 mm from 2026-11-10 until 2026-11-29: the user's "to be safe" meant the cuts found around the nested fit, now
+# approximate cuts, which restore moves further in by its APPROXIMATE_INSET.)
 import cv2, numpy as np
 import shapes
 
@@ -22,7 +23,7 @@ RECESS_GAP = 0.2
 MIN_STRENGTH = 2.0       # the mean colour gradient across the line, summed over B, G, R (0..255) per pixel
 MAX_TURN = 1.5           # degrees
 TURN_STEP = 0.1
-INSET = 0.3
+INSET = 0.1
 SIDES = ("top", "right", "bottom", "left")
 
 

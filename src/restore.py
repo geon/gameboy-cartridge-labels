@@ -11,7 +11,10 @@
 # 2026-11-12: only prints of three or more label photos restored; one used as it is and two averaged were removed).
 # An approximate cut's label photo counts only APPROXIMATE_INSET mm further inside its cut (the cut found by
 # straighten around the nested fit's: 0.16 mm from it at the median, 0.41 at 90 %, against 0.04 and 0.14 for the edge
-# models' cuts; the edge models moved the nested fit's label 0.49 mm at the median, 1.31 at 90 %). (Pooling the
+# models' cuts; the edge models moved the nested fit's label 0.49 mm at the median, 1.31 at 90 %): 0.3 mm in all (the
+# user, 2026-11-29; was 1.3 until then, 1 mm more than cuts.INSET's 0.3, two unmeasured margins: on AGB-FSMJ-JPN-1-jeff
+# only its one precise cut reached the text 1 mm from the top edge, and the coarse bands there came from the
+# approximate cuts' filled pixels, blurring it). (Pooling the
 # label photos of the family's other prints where they matched the print's own was removed, 2026-11-11: the user found
 # it very broken.) Each straightened label photo's colours evened per channel to the
 # median of the print's own (a scale and offset), then split into frequency bands in Oklab (a Laplacian pyramid, halving until
@@ -56,7 +59,7 @@ from scipy import ndimage
 QUALITY = 90
 MIN_PHOTOS = 3         # a print with fewer label photos isn't restored
 MIN_PRECISE = 1        # nor one with no label photo that isn't an approximate cut (2 until 2026-11-28: lowered by the user)
-APPROXIMATE_INSET = 1.0  # mm, an approximate cut moved this much further inward than cuts.INSET
+APPROXIMATE_INSET = 0.2  # mm, an approximate cut moved this much further inward than cuts.INSET (0.3 mm in all)
 MAX_PHOTOS = 30        # the sharpest kept, if a print has more
 
 
