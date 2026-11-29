@@ -60,7 +60,8 @@ def test_a_turned_side_is_a_turned_line():
          "left": {"position": 0.0, "turn": 0.0}, "right": {"position": 42.5, "turn": 0.0}}
     q = cuts.polygon(c, "dmg")
     t = np.tan(np.radians(1.0))
-    assert np.isclose(q[0, 1], -t * 42.5 / 2) and np.isclose(q[1, 1], t * 42.5 / 2)
+    lw = cuts.shapes.LABEL_MM["dmg"][0]   # the side turns about the canonical label's middle
+    assert np.isclose(q[0, 1], -t * lw / 2) and np.isclose(q[1, 1], t * (42.5 - lw / 2))
 
 
 def test_the_crop_is_the_median_inset_in_whole_pixels():

@@ -1,3 +1,5 @@
-# The cartridges' shapes and their labels: main's canonical label sizes (src/cartridge.py: LABEL, CGB_LABEL, AGB_LABEL),
-# mm, width x height.
-LABEL_MM = {"dmg": (42.5, 37.0), "cgb": (41.5, 37.0), "agb": (43.0, 22.0)}
+# The cartridges' shapes and their labels: the canonical label sizes, mm, width x height. (Were main's, src/cartridge.py:
+# LABEL, CGB_LABEL, AGB_LABEL: DMG 42.5 x 37, CGB 41.5 x 37, until 2026-11-29: the user, from the precise cuts found
+# (no inset; 9754 DMG, 3186 CGB, 9664 AGB label photos), medians DMG 42.03 x 36.94, CGB 41.92 x 37.07, AGB
+# 42.88 x 21.93 mm: likely the intended sizes in whole mm.)
+LABEL_MM = {"dmg": (42.0, 37.0), "cgb": (42.0, 37.0), "agb": (43.0, 22.0)}

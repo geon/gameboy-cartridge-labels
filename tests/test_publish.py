@@ -9,7 +9,7 @@ def test_cut_is_the_canonical_label_in_whole_pixels():
     x, y, cw, ch = publish.crop_box("dmg")
     img[y:y + ch, x:x + cw] = 255                        # the label area white, the margin black
     c = publish.cut(img, "dmg")
-    assert c.shape == (740, 850, 3) and c.min() == 255
+    assert c.shape == (740, 840, 3) and c.min() == 255
     assert publish.cut(np.zeros((h, w, 3)), "agb").shape[:2] == (440, 860)
 
 
