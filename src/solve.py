@@ -2,7 +2,9 @@
 # system per shape, anchored by each linked set's median cut), into <generated>/solve/solve.json:
 #   {"label_photos": {key: {"photo_to_ink" (3 x 3), "cut_to_photo" (3 x 3: the sticker's cut outline, the canonical
 #                            label size about the sticker's centre, -> the photo), "width_mm" and "height_mm" (the
-#                            sticker's own size; its cut is cut_to_photo's rectangle that size about its centre), "plastic_to_photo" (3 x 3),
+#                            sticker's own size, measured by the edge models; its cut is cut_to_photo's rectangle
+#                            that size about its centre; null where not measured, an approximate cut: the canonical
+#                            size is then only a stand-in), "plastic_to_photo" (3 x 3),
 #                            "placement" (dx, dy mm, turn degrees: the label's cut in the recess, from its nominal place),
 #                            "offset" (dx, dy mm, turn
 #                            degrees: the sticker's cut -> ink), "start" (how it was started), "support" (the share of
@@ -17,13 +19,17 @@
 #   1. Each label photo on its own: three nested rectangles of known sizes and places fitted together to the photo's
 #      LSD segments (edges): the cartridge's outline, its recess and the label's cut (main's shape models,
 #      src/shape-models.json). Unknowns: a homography from the plastic's mm to the photo, the label's shift and turn
-#      in the recess (the placement), softly held to about PLACEMENT_MM and PLACEMENT_DEG, and its width (labels are cut
-#      a few tenths of a mm narrower or wider: main's fit_label), softly held to WIDTH_SPREAD about main's median and
-#      kept within main's range (WIDTHS); the height is the canonical one (main: heights vary much less). (Wrong, to
-#      be changed, the user 2026-11-29: a label is whatever size its photo shows; its width and height are to be
-#      fitted freely in the plastic's frame, the rigid reference, and a label more than 0.5 mm off shapes.LABEL_MM
-#      left out as a failed fit, never clamped or pulled to a size: label-detection.md, Approach, "Label size".) Ink
-#      coordinates stay true mm: cut_to_photo is the canonical size about the sticker's centre, its width apart. Each model sample point is
+#      in the recess (the placement), softly held to about PLACEMENT_MM and PLACEMENT_DEG. The label is placed at the
+#      canonical size (shapes.LABEL_MM): this fit is only a rough start, it doesn't measure the label's size, which
+#      the edge models do (stage 1b). (The user, 2026-11-29: a label is whatever size its photo shows, never decided
+#      and shrunk to fit; label-detection.md, Approach, "Label size". Until then this fit's width was a measurement
+#      held about main's hand-fit median and clipped to their range. Tried the same day: width and height free here,
+#      a fit more than SIZE_TOLERANCE off dropped: on 60 random label photos with precise cuts, 19 were left with no
+#      fit (the old one: 1); with nothing dropped, the fitted sizes spread +-1.5-2.8 mm at 10-90 % (the label's
+#      outline snaps onto the recess's and other lines), and on the photos that kept a fit 0.16-0.24 mm off the
+#      precise cuts at the median.) Ink coordinates stay true mm: cut_to_photo is the canonical size about the
+#      sticker's centre (the plastic model's label centre at its nominal place), its own measured width and height
+#      apart (width_mm, height_mm; null where not measured: an approximate cut). Each model sample point is
 #      matched to the nearest segment parallel to its edge (within ANGLE) inside a window shrinking through WINDOWS;
 #      the residual is the perpendicular distance in mm, robust (soft L1, ROBUST_MM). Starts, in order: the label
 #      placed by a fixed-place logo (find), kept if it passes; else main's outline quadrilaterals (src/outlines.py:
@@ -74,14 +80,12 @@ ROBUST_MM = 0.3       # the soft L1 loss's scale
 ON_MM = 0.5           # a sample point is along a segment within this, for the support
 PLACEMENT_MM = 1.0    # the label's shift in the recess, softly held to about this
 PLACEMENT_DEG = 2.0
-# Label widths, mm, from main's fit_label (hand-placed labels: DMG 41.7-42.5, median about 42.15; CGB 41.40-41.70,
-# median 41.45; AGB about 43, one measured), with its 0.1 mm to spare for the plastic fit's error in scale.
-# (To be removed, the user 2026-11-29: a fit must measure the label's size, not clamp it to a range or pull it toward
-# a median; the precise cuts found are wider than this range on CGB, median 41.92, and shapes.LABEL_MM is now 42.
-# The plausible range becomes 0.5 mm about shapes.LABEL_MM, a label outside it a failed fit.)
-WIDTHS = {"dmg": (41.6, 42.7), "cgb": (41.3, 41.8), "agb": (42.5, 43.4)}
-MEDIAN_WIDTHS = {"dmg": 42.15, "cgb": 41.45, "agb": 43.0}
-WIDTH_SPREAD = 0.3    # mm: the width softly held to about this from the median
+# A label's plausible size: within SIZE_TOLERANCE of shapes.LABEL_MM in width and in height; the edge models' label
+# further off is a failed fit, not used (the label photo then an approximate cut, its size unknown). (The user, 2026-11-29: the
+# precise cuts found then, without inset, were outside it on 2-4 % per shape and side, not yet checked whether real
+# labels or errors. Replaced WIDTHS, MEDIAN_WIDTHS and WIDTH_SPREAD: main's hand-fit width range and median, which
+# clamped and pulled the width; and EDGE_SIZE_TOLERANCE, 2 mm, for the edge models.)
+SIZE_TOLERANCE = 0.5  # mm
 MIN_SUPPORT = 0.4     # the least share of the model's samples along segments for a fit to count
 MIN_FACE = 0.4        # and of the cartridge's outline: a label placed far off still finds label- and recess-like lines
 MODELS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "shape-models.json")))["shapes"]
@@ -100,14 +104,16 @@ def project(H, pts):
 
 
 def label_to_plastic(shape):
-    """label mm (its top left at 0, 0) -> plastic mm, at its nominal place."""
-    x0, y0 = MODELS[shape]["label"][:2]
-    return np.array([[1.0, 0, x0], [0, 1, y0], [0, 0, 1]])
+    """label mm (the canonical label, shapes.LABEL_MM, its top left at 0, 0) -> plastic mm, centred on the plastic
+    model's label at its nominal place (the model's label rectangle, main's, may be another size than the canonical)."""
+    x0, y0, x1, y1 = MODELS[shape]["label"]
+    lw, lh = shapes.LABEL_MM[shape]
+    return np.array([[1.0, 0, (x0 + x1 - lw) / 2], [0, 1, (y0 + y1 - lh) / 2], [0, 0, 1]])
 
 
 def placement_matrix(shape, dx, dy, turn_rad, width=None, height=None):
-    """plastic mm -> plastic mm: the label made width mm wide and height mm high (if given) about its nominal centre,
-    turned about it and shifted."""
+    """plastic mm -> plastic mm: the plastic model's label rectangle made width mm wide and height mm high (if given)
+    about its nominal centre, turned about it and shifted."""
     x0, y0, x1, y1 = MODELS[shape]["label"]
     c = np.array([(x0 + x1) / 2, (y0 + y1) / 2])
     R = np.array([[np.cos(turn_rad), -np.sin(turn_rad)], [np.sin(turn_rad), np.cos(turn_rad)]])
@@ -135,7 +141,8 @@ def homography_from(params, H0):
 def projected(params, H0, shape, pts, nrm, kinds):
     """The model's sample points and their edge directions in the photo, the label's moved by the placement."""
     H = homography_from(params[:8], H0)
-    P = placement_matrix(shape, params[8], params[9], np.radians(params[10]), MEDIAN_WIDTHS[shape] + params[11])
+    lw, lh = shapes.LABEL_MM[shape]
+    P = placement_matrix(shape, params[8], params[9], np.radians(params[10]), lw, lh)
     is_label = kinds == "label"
     p = pts.copy()
     p[is_label] = project(P, pts[is_label])
@@ -171,11 +178,10 @@ def correspond(pp, dirs, segs, window_px):
 
 def fit_nested(H0_plastic, shape, segs):
     """The three rectangles fitted from a start (plastic mm -> photo): (plastic_to_photo, placement (dx, dy, turn
-    degrees, width mm), support {kind: share}, error: the median distance of the samples along segments from them, mm)
-    or None."""
+    degrees), support {kind: share}, error: the median distance of the samples along segments from them, mm) or None.
+    The label at the canonical size (a rough start: its size isn't measured here)."""
     pts, nrm, kinds = model_samples(shape)
-    params = np.zeros(12)
-    lo, hi = WIDTHS[shape]
+    params = np.zeros(11)
     sd = segs[:, 2:] - segs[:, :2]
     su = sd / np.maximum(np.linalg.norm(sd, axis=1)[:, None], 1e-12)
     sn = np.stack([-su[:, 1], su[:, 0]], 1)
@@ -191,19 +197,23 @@ def fit_nested(H0_plastic, shape, segs):
             pp, _, H = projected(x, H0_plastic, shape, pts, nrm, kinds)
             j = corr[use]
             r = ((pp[use] - segs[j, :2]) * sn[j]).sum(1) / px_per_mm
-            prior = [x[8] / PLACEMENT_MM, x[9] / PLACEMENT_MM, x[10] / PLACEMENT_DEG, x[11] / WIDTH_SPREAD]
+            prior = [x[8] / PLACEMENT_MM, x[9] / PLACEMENT_MM, x[10] / PLACEMENT_DEG]
             return np.concatenate([r, prior])
 
         params = least_squares(residuals, params, loss="soft_l1", f_scale=ROBUST_MM, max_nfev=200).x
-        params[11] = np.clip(MEDIAN_WIDTHS[shape] + params[11], lo, hi) - MEDIAN_WIDTHS[shape]
     pp, dirs, H = projected(params, H0_plastic, shape, pts, nrm, kinds)
     px_per_mm = local_scale(H, MODELS[shape]["label"])
     corr = correspond(pp, dirs, segs, ON_MM * px_per_mm)
     support = {k: round(float((corr[kinds == k] >= 0).mean()), 2) for k in ("face", "recess", "label")}
     j = corr[corr >= 0]
     error = float(np.median(np.abs(((pp[corr >= 0] - segs[j, :2]) * sn[j]).sum(1)) / px_per_mm)) if len(j) else ON_MM
-    return (H / H[2, 2], (float(params[8]), float(params[9]), float(params[10]), float(MEDIAN_WIDTHS[shape] + params[11])),
-            support, error)
+    return H / H[2, 2], (float(params[8]), float(params[9]), float(params[10])), support, error
+
+
+def plausible_size(shape, width, height):
+    """Whether a label width x height mm can be real: each within SIZE_TOLERANCE of the canonical (shapes.LABEL_MM)."""
+    lw, lh = shapes.LABEL_MM[shape]
+    return abs(width - lw) <= SIZE_TOLERANCE and abs(height - lh) <= SIZE_TOLERANCE
 
 
 def local_scale(H, rect):
@@ -378,7 +388,7 @@ def candidate(lp, H0_plastic, segs, start):
     cut = H @ placement_matrix(shape, placement[0], placement[1], np.radians(placement[2])) @ label_to_plastic(shape)
     if not usable(cut, shape):
         return None
-    return {"cut_to_photo": cut / cut[2, 2], "width_mm": placement[3], "plastic_to_photo": H, "placement": placement[:3], "support": support,
+    return {"cut_to_photo": cut / cut[2, 2], "width_mm": None, "height_mm": None, "plastic_to_photo": H, "placement": list(placement), "support": support,
             "error_mm": error, "start": start, "px_per_mm": local_scale(H, MODELS[shape]["label"]), "tilt": outlines.tilt(H)}
 
 
@@ -504,11 +514,12 @@ def fitting_version():
     h = hashlib.sha1()
     for name in FITTING:
         h.update(inspect.getsource(globals()[name]).encode())
-    for k in ("ANGLE", "WINDOWS", "ROBUST_MM", "ON_MM", "PLACEMENT_MM", "PLACEMENT_DEG", "WIDTHS", "MEDIAN_WIDTHS", "WIDTH_SPREAD", "MIN_SUPPORT", "MIN_FACE",
+    for k in ("ANGLE", "WINDOWS", "ROBUST_MM", "ON_MM", "PLACEMENT_MM", "PLACEMENT_DEG", "MIN_SUPPORT", "MIN_FACE",
               "MAP_SIDE", "DIRECTIONS", "SEARCH_TURNS", "SEARCH_SCALES", "SEARCH_RANGE", "SEARCH_STEP", "SEARCH_SIGMA", "SEARCH_REFINE"):
         h.update(repr(globals()[k]).encode())
     h.update(inspect.getsource(outlines).encode())
     h.update(json.dumps(MODELS, sort_keys=True).encode())
+    h.update(repr(shapes.LABEL_MM).encode())
     return h.hexdigest()[:16]
 
 
@@ -723,17 +734,17 @@ def drop_strings_off_label(lps, fits):
 # Stage 1b, an experiment (label-detection.md: edge models): each chosen fit refined by the learned edge models
 # (src/edge_fit.py), on the photo's pixels instead of its segments: the recess (the plastic's pose), then on it the
 # label's cut: its shift and turn in the recess, its width and its height, each free (stickers are cut as they are),
-# started from the nested fit's (the height from the canonical one). Each part's refinement is used only if its
+# started from the nested fit's place at the canonical size: this is where a label's size is measured. Each part's refinement is used only if its
 # confidence is at least edge_fit.ACCEPT, and the label's only if it's plausible: its corners within the recess (with
-# EDGE_RECESS_SLACK mm for the fit's error) and its width and height each within EDGE_SIZE_TOLERANCE mm of the
-# canonical ones (the sample's widest departure 1.5 mm, 2026-11-10); else the
-# nested fit's is kept (a label not used keeps its place in the photo), marked an approximate cut (its fallback): the
+# EDGE_RECESS_SLACK mm for the fit's error) and its size plausible (plausible_size: SIZE_TOLERANCE; was 2 mm until
+# 2026-11-29, the sample's widest departure 1.5 mm, 2026-11-10); else the
+# nested fit's is kept (a label not used keeps its place in the photo; its size unknown: width_mm and height_mm null),
+# marked an approximate cut (its fallback): the
 # nested fit's label is no better where the edge models found none, but the label photo's pixels are still aligned to
 # its family's by stage 2 and the refinements (their corrections as small as the confirmed fits', 2026-11-12), so
 # restore uses it with its cut moved further inward (restore.APPROXIMATE_INSET). Cached per label photo in
 # <generated>/solve/edge/, for its chosen fit and this code.
 EDGE_RECESS_SLACK = 0.5
-EDGE_SIZE_TOLERANCE = 2.0
 
 
 def approximate_cut(r):
@@ -750,9 +761,9 @@ def poor_fit(r):
 def edge_version():
     import hashlib, inspect
     h = hashlib.sha1(inspect.getsource(edge_fit).encode())
-    for name in ("edge_refine", "refine_one", "placement_matrix", "label_to_plastic", "corners_mm"):
+    for name in ("edge_refine", "refine_one", "placement_matrix", "label_to_plastic", "corners_mm", "plausible_size"):
         h.update(inspect.getsource(globals()[name]).encode())
-    h.update(repr((EDGE_RECESS_SLACK, EDGE_SIZE_TOLERANCE)).encode())
+    h.update(repr((EDGE_RECESS_SLACK, SIZE_TOLERANCE, shapes.LABEL_MM)).encode())
     for f in sorted(os.listdir(edge_fit.MODELS)):
         if f.endswith(".onnx"):
             h.update(open(os.path.join(edge_fit.MODELS, f), "rb").read())
@@ -765,17 +776,17 @@ def edge_refine(job):
     try:
         return refine_one(job)
     except Exception as e:  # one label photo's failure mustn't end the run
-        key, shape, path, H, placement, width = job
+        key, shape, path, H, placement = job
         H = np.asarray(H, np.float64)
         cut = H @ placement_matrix(shape, *placement[:2], np.radians(placement[2])) @ label_to_plastic(shape)
         return key, {"plastic_to_photo": H.tolist(), "cut_to_photo": (cut / cut[2, 2]).tolist(), "placement": list(placement),
-                     "width_mm": float(width), "height_mm": float(shapes.LABEL_MM[shape][1]),
+                     "width_mm": None, "height_mm": None,
                      "recess_confidence": 0.0, "recess_used": False, "recess_moved_mm": 0.0,
                      "label_confidence": 0.0, "label_used": False, "label_moved_mm": 0.0, "error": f"{type(e).__name__}: {e}"[:200]}
 
 
 def refine_one(job):
-    key, shape, path, H, placement, width = job
+    key, shape, path, H, placement = job
     photo = photos.load(path)
     if photo is None:
         return key, None
@@ -785,22 +796,21 @@ def refine_one(job):
     recess_used = recess_conf >= edge_fit.ACCEPT
     base = Hr if recess_used else H
     pose_of = lambda x: base @ placement_matrix(shape, x[0], x[1], np.radians(x[2]), x[3], x[4])
-    lw, lh = shapes.LABEL_MM[shape]
-    x, Hl, label_conf = edge_fit.fit_params(photo, shape, "label", pose_of, [*placement, width, lh])
+    x, Hl, label_conf = edge_fit.fit_params(photo, shape, "label", pose_of, [*placement, *shapes.LABEL_MM[shape]])
     x1, y1, x2, y2 = MODELS[shape]["label"]
     placed = project(placement_matrix(shape, x[0], x[1], np.radians(x[2]), x[3], x[4]), [[x1, y1], [x2, y1], [x2, y2], [x1, y2]])
     rx1, ry1, rx2, ry2 = recess
     inside = bool(np.all((placed[:, 0] >= rx1 - EDGE_RECESS_SLACK) & (placed[:, 0] <= rx2 + EDGE_RECESS_SLACK)
                          & (placed[:, 1] >= ry1 - EDGE_RECESS_SLACK) & (placed[:, 1] <= ry2 + EDGE_RECESS_SLACK)))
-    label_used = bool(label_conf >= edge_fit.ACCEPT and inside and abs(x[3] - lw) <= EDGE_SIZE_TOLERANCE and abs(x[4] - lh) <= EDGE_SIZE_TOLERANCE)
+    label_used = bool(label_conf >= edge_fit.ACCEPT and inside and plausible_size(shape, x[3], x[4]))
     old_cut = H @ placement_matrix(shape, *placement[:2], np.radians(placement[2])) @ label_to_plastic(shape)
     new_cut = base @ placement_matrix(shape, x[0], x[1], np.radians(x[2])) @ label_to_plastic(shape)
     mm = corners_mm(shape)
     label_moved = float(np.max(np.linalg.norm(project(np.linalg.inv(old_cut), project(new_cut, mm)) - mm, axis=1)))
     return key, {"plastic_to_photo": (Hr if recess_used else H).tolist(),
                  "cut_to_photo": ((new_cut if label_used else old_cut) / (new_cut if label_used else old_cut)[2, 2]).tolist(),
-                 "placement": [float(v) for v in (x[:3] if label_used else placement)], "width_mm": float(x[3] if label_used else width),
-                 "height_mm": float(x[4] if label_used else lh),
+                 "placement": [float(v) for v in (x[:3] if label_used else placement)], "width_mm": float(x[3]) if label_used else None,
+                 "height_mm": float(x[4]) if label_used else None,
                  "recess_confidence": round(recess_conf, 3), "recess_used": bool(recess_used),
                  "recess_moved_mm": round(edge_fit.corner_error(Hr, H, recess), 3),
                  "label_confidence": round(label_conf, 3), "label_used": label_used, "label_moved_mm": round(label_moved, 3)}
@@ -816,7 +826,7 @@ def stage1_edges(lps, fits, photo_paths, workers=8):
     for key, f in fits.items():
         lp = by_key[key]
         job = (key, lp["shape"], photo_paths.get(lp["photo"]), np.asarray(f["plastic_to_photo"]).tolist(),
-               [float(v) for v in f["placement"]], float(f.get("width_mm", MEDIAN_WIDTHS[lp["shape"]])))
+               [float(v) for v in f["placement"]])
         if job[2] is None:
             continue
         p = cache_file(cache_dir, key)
@@ -1919,8 +1929,8 @@ def solve(found, matches, edges_dir, photo_paths=None, frozen_records=None, froz
         photo_to_ink = Cp @ Cf @ C @ offset_matrix(o) @ np.linalg.inv(f["cut_to_photo"])
         out[k] = {"photo": lp["photo"], "shape": lp["shape"], "photo_to_ink": (photo_to_ink / photo_to_ink[2, 2]).tolist(),
                   "cut_to_photo": (f["cut_to_photo"] / f["cut_to_photo"][2, 2]).tolist(),
-                  "width_mm": round(float(f.get("width_mm", shapes.LABEL_MM[lp["shape"]][0])), 3),
-                  "height_mm": round(float(f.get("height_mm", shapes.LABEL_MM[lp["shape"]][1])), 3),
+                  "width_mm": None if f.get("width_mm") is None else round(float(f["width_mm"]), 3),
+                  "height_mm": None if f.get("height_mm") is None else round(float(f["height_mm"]), 3),
                   "offset": [round(float(o[1]), 3), round(float(o[2]), 3), round(float(np.degrees(o[0])), 3)],
                   "plastic_to_photo": f["plastic_to_photo"].tolist(),
                   "placement": [round(v, 3) for v in f["placement"]],
