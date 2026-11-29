@@ -1,7 +1,8 @@
 # restore: an image of every print from its label photos, into <generated>/restore/:
 #   <print>.avif: the restored print at straighten's PX_PER_MM, cropped to its family's cut (cuts.crop: the median of
 #     each side of the stickers' cuts found by straighten, INSET mm inward, whole pixels; the same for every print of
-#     the family); its colours scaled so its paper is white (see paper_white) where paper is found, else the label
+#     the family; the inset only because the label photos' pixels there aren't reliable, see cuts.py: the ideal crop is
+#     the whole canonical label, shapes.LABEL_MM); its colours scaled so its paper is white (see paper_white) where paper is found, else the label
 #     photos' evened to their median (the user: one image per print)
 #   <print>.json: {"crop" (cuts.crop's: x, y, w, h px in the straightened images, mm), "keys" (its label photos used),
 #     "approximate" (those of them with an approximate cut), "screen_peaks" (how many print-screen peaks descreen removed),
@@ -514,6 +515,7 @@ def print_jobs(gen, result, solved):
         keys = ([k for p in ps for k in p["keys"] if k not in poor and k not in approximate]
                 or [k for p in ps for k in p["keys"] if k not in poor] or [k for p in ps for k in p["keys"]])
         found = [c for c in (straighten.load_cut(gen, k) for k in keys) if c is not None]
+        # inside the cuts and cuts.INSET: for lack of reliable pixels out to the edge; ideally the canonical label
         crops[fam] = (cuts.crop(found, ps[0]["shape"], straighten.PX_PER_MM, straighten.MARGIN) if found
                       else canonical_crop(ps[0]["shape"]))
     frozen_tags = {}  # serial -> the tags of its frozen prints ("" for none)

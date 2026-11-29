@@ -12,7 +12,13 @@
 # the fitted cut ("found": false).
 # Measured on the sample (273 label photos): the found edges lie 0.05-0.1 mm outside the fitted cut at the median.
 # The highlight on a sticker's edge (light from above on its cut face) and the shadow under it spoil the outermost
-# pixels of a label photo: INSET mm inside the edges found are left out (each label photo's own, in restore; the crop's).
+# pixels of a label photo: INSET mm inside the edges found are left out (each label photo's own, in restore).
+# The inset is meant only to discard those unreliable pixels, not to shape the restored print. The crop uses the
+# cuts and the inset too, for lack of reliable pixels out to the label's edge: the ideal crop is the whole canonical
+# label (shapes.LABEL_MM), the same size for every print of a shape (the user, 2026-11-29). Measured on 4006 restored
+# prints the same day: the canonical label centred on the family's median cut reaches over 0.1 mm past what the label
+# photos show (inside their own cuts, no inset) on half of them, over 0.3 mm on 7 %; mostly DMG, median 0.21 mm (its
+# canonical width 42.5 mm against cuts of about 42.15-42.3).
 # (0.3 mm from 2026-11-10 until 2026-11-29: the user's "to be safe" meant the cuts found around the nested fit, now
 # approximate cuts, which restore moves further in by its APPROXIMATE_INSET.)
 import cv2, numpy as np
@@ -130,7 +136,8 @@ def mask(cut, shape, size, px_to_mm, inset=INSET):
 
 def crop(cuts, shape, px_per_mm, margin, inset=INSET):
     """The crop of a set of label photos (a family) in their straightened images: the median of each side's position
-    over their cuts (found sides only, if any), moved inset mm inward and rounded inward to whole pixels.
+    over their cuts (found sides only, if any), moved inset mm inward and rounded inward to whole pixels. (A stand-in
+    for the canonical label: inside the cuts and the inset is where the label photos' pixels are reliable.)
     {"x", "y", "w", "h" (px), "mm" ([left, top, right, bottom] in ink mm)}."""
     med = {}
     for side in SIDES:
