@@ -18,7 +18,7 @@
 # label (shapes.LABEL_MM), the same size for every print of a shape (the user, 2026-11-29). Measured on 4006 restored
 # prints the same day: the canonical label centred on the family's median cut reaches over 0.1 mm past what the label
 # photos show (inside their own cuts, no inset) on half of them, over 0.3 mm on 7 %; mostly DMG, median 0.21 mm (its
-# canonical width 42.5 mm against cuts of about 42.15-42.3).
+# canonical width was then wider than its cuts; shapes.LABEL_MM was changed the same day).
 # (0.3 mm from 2026-11-10 until 2026-11-29: the user's "to be safe" meant the cuts found around the nested fit, now
 # approximate cuts, which restore moves further in by its APPROXIMATE_INSET.)
 import cv2, numpy as np
