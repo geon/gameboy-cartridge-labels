@@ -316,7 +316,7 @@ Not yet in find: the ink's extent from agreeing pixels and cut edges (edges isn'
 
 To do (the user, 2026-11-29):
 
-- **Check the label sizes outside ±0.5 mm** (Approach, "Label size"; solve now measures sizes with the edge models only, 2026-11-29): the 2-4 % of precise cuts outside solve.SIZE_TOLERANCE: real labels or cut-finding errors. Also: the edge models measured CGB labels about 0.1-0.3 mm narrower than the precise cuts on 5 of 5 in a 40-photo check; to look at after the rerun.
+- **Check the label sizes outside ±0.5 mm** (Approach, "Label size"; solve now measures sizes with the edge models only, 2026-11-29): the 2-4 % of precise cuts outside solve.SIZE_TOLERANCE: real labels or cut-finding errors. Also: the edge models measured CGB labels 0.08-0.31 mm narrower than the precise cuts on 4 of 4 in a 40-photo check; to look at after the rerun.
 
 To do (the user, 2026-11-22):
 
