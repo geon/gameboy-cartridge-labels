@@ -5,6 +5,10 @@
 #   Not wanted: a print of a game (system and title) that already has an image in the same region group; USA and Europe
 #   are one group, their labels are often alike (REGION_GROUP; Japan is its own, and so is any other region).
 #   Prints with no release (no title) aren't listed.
+#   Nor are special cartridges, whose shells the pipeline can't fit (the user, 2026-11-30; special()): rumble, tilt
+#   sensor, infrared (the database's cartridgeFeatures), and by the game code's first letter, as the database misses
+#   some (AGB: V rumble, U solar sensor, K tilt, R gyro; DMG/CGB: K tilt, H infrared). A real-time clock, GBA features
+#   or the sewing-machine link don't change the shell: those are wanted.
 # Ranked by photos needed, then whether the label photos agree (all read the same serial, and no tile differs between
 #   any two: prints.py's pair comparison), then the lowest resolution among them (photo px per mm at the label): the
 #   more likely one more photo makes a good image, the higher.
@@ -52,6 +56,17 @@ def region_group(serial, release):
     return None
 
 
+SPECIAL_FEATURES = {"rumble", "tiltSensor", "infrared"}
+SPECIAL_CODE_LETTERS = {"agb": "VUKR", "cgb": "KH", "dmg": "KH"}
+
+
+def special(release):
+    """Whether a release is a special cartridge (see the head of this file)."""
+    code = release["id"].split("-")[-1]
+    return bool(SPECIAL_FEATURES & set(release.get("cartridgeFeatures") or [])) or \
+        (len(code) == 4 and code[0] in SPECIAL_CODE_LETTERS.get(release["system"], ""))
+
+
 def game(release):
     return release["system"], re.sub(r"[^a-z0-9]", "", unicodedata.normalize("NFKC", release["title"]).casefold())
 
@@ -68,7 +83,7 @@ def entries(prints, has_image, solved, serials, releases, sources, pair_differen
     out = []
     for p in prints:
         r = releases.get(p["release"])
-        if p["id"] in has_image or not r or not p["keys"]:
+        if p["id"] in has_image or not r or not p["keys"] or special(r):
             continue
         group = region_group(p["serial"], r)
         n = needed(p["keys"], solved)
