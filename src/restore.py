@@ -250,7 +250,10 @@ def register(entries, joined=False):
 
 # A photo counts in band k only from FINEST_SHARE of the pixels per mm the band holds (straighten's / 2^k). (Was, until
 # 2026-11-26: down to half of it, rounded down; AGB-AFXP-EUR-tess: 7 of 10 label photos of 10.7-17.5 px/mm counted
-# in the finest band, little detail there, and outvoted the 3 sharp ones in the median.)
+# in the finest band, little detail there, and outvoted the 3 sharp ones in the median.) Only where some label photo of
+# the print reaches the band: the bands finer than every one's are filled by the best resolved (their finest band
+# taken as 0), as there's nothing sharper for them to outvote (the user, 2026-11-30: DMG-BA-FAH-karl, three label
+# photos of 13.5-14 px/mm, none in band 0, came out blurrier than each photo).
 FINEST_SHARE = 0.8
 
 
@@ -344,16 +347,19 @@ def restore_print(job):
     valids = [e[1] for e in entries]
     pyrs = [pyramid(to_oklab(filled(img, v))) for img, v in zip(evened, valids)]
     levels = len(pyrs[0])
+    # the finest band each counts in; the best resolved fill the bands no label photo reaches (see finest_band)
+    finest = [finest_band(e[2]) for e in entries]
+    finest = [0 if f == min(finest) else f for f in finest]
     out_levels, out_median, counts = [], [], []
     for lv in range(levels):
         vals = np.stack([p[lv] for p in pyrs])                                   # n x H x W x 3
         hh, ww = vals.shape[1:3]
         weights = []
-        for e, p in zip(entries, pyrs):
+        for e, f in zip(entries, finest):
             # where it counts (on the photo, inside its cut): by the part of the pixel that does
             wgt = cv2.resize(e[1].astype(np.float32), (ww, hh), interpolation=cv2.INTER_AREA)
             wgt[wgt < 1e-3] = 0
-            if lv < levels - 1 and lv < finest_band(e[2]):
+            if lv < levels - 1 and lv < f:
                 wgt[:] = 0
             weights.append(wgt)
         W = np.stack(weights)
