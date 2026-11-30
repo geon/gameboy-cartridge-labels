@@ -9,6 +9,7 @@
 #   sensor, infrared (the database's cartridgeFeatures), and by the game code's first letter, as the database misses
 #   some (AGB: V rumble, U solar sensor, K tilt, R gyro; DMG/CGB: K tilt, H infrared). A real-time clock, GBA features
 #   or the sewing-machine link don't change the shell: those are wanted.
+#   Nor, for now, unlicensed or pirate releases (the database's licensing; the user, 2026-11-30: to be handled later).
 # Ranked by photos needed, then whether the label photos agree (all read the same serial, and no tile differs between
 #   any two: prints.py's pair comparison), then the lowest resolution among them (photo px per mm at the label): the
 #   more likely one more photo makes a good image, the higher.
@@ -83,7 +84,7 @@ def entries(prints, has_image, solved, serials, releases, sources, pair_differen
     out = []
     for p in prints:
         r = releases.get(p["release"])
-        if p["id"] in has_image or not r or not p["keys"] or special(r):
+        if p["id"] in has_image or not r or not p["keys"] or special(r) or r.get("licensing") in ("unlicensed", "pirate"):
             continue
         group = region_group(p["serial"], r)
         n = needed(p["keys"], solved)
