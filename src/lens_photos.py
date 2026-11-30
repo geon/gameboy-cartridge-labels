@@ -10,6 +10,9 @@ a batch in and downloads the matches that are the right game:
     python3 src/lens_photos.py ingest <batch.json>
     python3 src/lens_photos.py retry                         (the failed Yahoo Auctions images again, through Jauce)
 
+Cartridge only: the title says cartridge, cart, loose, only, カセット or ソフトのみ, and names no box, manual or set
+(BOX_WORDS).
+
 Right game: the match's page title holds the release's serial code (L8A, AAKJ), or half the words of one of its titles
 (English or Japanese script), one of 5 letters or more among them; and names no other system. At least MIN_SIDE px on the long side; not screenshot
 or box-art sites (SKIP_HOSTS); not an image already in photo-sources.json or downloaded before (eBay by image id). eBay
@@ -56,6 +59,11 @@ OTHER_SYSTEM = re.compile(
     r"(?<![a-z0-9])(sega|genesis|mega ?drive|game ?gear|master system|famicom(?! ?mini)|snes|super nintendo|"
     r"super famicom|n64|nintendo 64|playstation|ps[1-5]|psp|n?ds|3ds|gamecube|wii|switch|xbox|amiga|atari|neo ?geo|"
     r"pc engine|turbografx|wonderswan)(?![a-z0-9])|" + jauce_photos.NOT_GAME_BOY, re.I)
+# A cartridge on its own: the page title must say so and must not name a box, manual or set (boxed listings photograph
+# all the pieces, the cartridge a small part of the photo; box and manual art matches the label's). Measured on the
+# first 5,432 downloads (those kept in photos/): 33 % without these, 69 % with.
+CARTRIDGE_WORDS = re.compile(r"(?<![a-z])(cartridges?|carts?|loose|only)(?![a-z])|カセット|ソフトのみ")
+BOX_WORDS = re.compile(r"(?<![a-z])(sealed|new|cib|complete|boxed|box|manual|instructions?|bundle|lot)(?![a-z])|箱|説明書|まとめ|セット")
 YAHOO = "https://auctions.c.yimg.jp/"
 EBAY_ID = re.compile(r"ebayimg\.com/(?:images/g|\d+/s/[^/]+/z)/([^/]+)/")
 
@@ -116,6 +124,12 @@ def right_game(match_title, release, wanted_title):
     return False
 
 
+def cartridge_only(match_title):
+    """Whether a match's page title says it shows a cartridge on its own (CARTRIDGE_WORDS, none of BOX_WORDS)."""
+    t = unicodedata.normalize("NFKC", match_title or "").lower()
+    return bool(CARTRIDGE_WORDS.search(t)) and not BOX_WORDS.search(t)
+
+
 _db = None
 
 
@@ -146,7 +160,7 @@ def ingest(batch_file):
                 u = m["image_url"]
                 if max(m["width"], m["height"]) < MIN_SIDE or any(h in u.split("/")[2] for h in SKIP_HOSTS):
                     continue
-                if not right_game(m.get("title"), e.get("release"), e.get("title", "")):
+                if not right_game(m.get("title"), e.get("release"), e.get("title", "")) or not cartridge_only(m.get("title")):
                     continue
                 eid = EBAY_ID.search(u)
                 if eid:
