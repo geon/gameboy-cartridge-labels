@@ -16,7 +16,7 @@ export interface Source {
 }
 
 export interface SearchLink {
-  /** "Google Lens" (by the print's label photo, published in label-photos/). */
+  /** "Google Lens" (by the print's label photo, published in label-photos/), or "Google Images: AGB-AAKJ-JPN". */
   label: string;
   url: string;
 }
@@ -51,7 +51,7 @@ export interface WantedPrint {
   px_per_mm: number | null;
   /** Where its label photos came from, one per label photo. */
   sources: Source[];
-  /** Searches that may find more photos: a Google Lens search for the best print of each game and region group, else none. */
+  /** Searches that may find more photos: a Google Lens search for the best print of each game and region group; Google Images by serial for a group with no print (print null); else none. */
   search: SearchLink[];
 }
 
