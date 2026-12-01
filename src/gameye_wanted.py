@@ -48,7 +48,7 @@ def owned(ged):
 
 
 def matches(rows, wanted):
-    rank = {p["print"]: i + 1 for i, row in enumerate(wanted_module.games(wanted)) for p in row["prints"]}
+    rank = {(p["print"], p["release"], p["region"]): i + 1 for i, row in enumerate(wanted_module.games(wanted)) for p in row["prints"]}
     by_game = collections.defaultdict(list)
     for e in wanted:
         by_game[(e["system"], norm(e["title"]))].append(e)
@@ -58,7 +58,7 @@ def matches(rows, wanted):
         for e in by_game.get((system, norm(ALIAS.get(title, title))), []):
             suffixes = {s.rsplit("-", 1)[-1] for s in e["serials"]}
             if (suffixes & want) if want is not None else (suffixes - {"USA", "JPN"}):
-                carts[(title, system)].append({**e, "rank": rank[e["print"]]})
+                carts[(title, system)].append({**e, "rank": rank[(e["print"], e["release"], e["region"])]})
     return sorted(carts.items(), key=lambda kv: (min(e["needed"] for e in kv[1]), min(e["rank"] for e in kv[1])))
 
 

@@ -7,22 +7,38 @@ def rec(**kw):
     return {"shape": "dmg", "cut_to_photo": CUT, **kw}
 
 
-def test_wanted_skips_a_game_with_an_image_in_its_region_group_and_ranks_agreeing_first():
+def test_wanted_by_credit_per_game_and_region_group():
     releases = {"DMG-A": {"id": "DMG-A", "title": "Game A", "system": "dmg", "cartridgeSerials": [{"serial": "DMG-A-USA"}, {"serial": "DMG-A-NOE"}]},
                 "DMG-B": {"id": "DMG-B", "title": "Game B", "system": "dmg", "cartridgeSerials": [{"serial": "DMG-B-JPN"}]},
-                "DMG-C": {"id": "DMG-C", "title": "Game C", "system": "dmg", "cartridgeSerials": [{"serial": "DMG-C-USA"}]}}
-    prints = [{"id": "a-usa", "keys": ["1@1,1", "2@1,1", "3@1,1"], "release": "DMG-A", "serial": "DMG-A-USA"},
-              {"id": "a-noe", "keys": ["4@1,1", "5@1,1"], "release": "DMG-A", "serial": "DMG-A-NOE"},  # USA has an image
+                "DMG-C": {"id": "DMG-C", "title": "Game C", "system": "dmg", "cartridgeSerials": [{"serial": "DMG-C-USA"}]},
+                "DMG-D": {"id": "DMG-D", "title": "Game D", "system": "dmg", "cartridgeSerials": [{"serial": "DMG-D-JPN"}]},
+                "DMG-E": {"id": "DMG-E", "title": "Game E", "system": "dmg", "cartridgeSerials": [{"serial": "DMG-E-JPN"}]},
+                "DMG-U": {"id": "DMG-U", "title": "Game U", "system": "dmg", "licensing": "unlicensed",
+                          "cartridgeSerials": [{"serial": "DMG-U-JPN"}]}}
+    prints = [{"id": "a-usa", "keys": ["1@1,1", "2@1,1", "3@1,1"], "release": "DMG-A", "serial": "DMG-A-USA"},  # 3 good
+              {"id": "a-noe", "keys": ["4@1,1", "5@1,1"], "release": "DMG-A", "serial": "DMG-A-NOE"},  # Europe: its own group
               {"id": "b", "keys": ["6@1,1", "7@1,1"], "release": "DMG-B", "serial": "DMG-B-JPN"},
               {"id": "c", "keys": ["8@1,1", "9@1,1"], "release": "DMG-C", "serial": "DMG-C-USA"},
-              {"id": "c1", "keys": ["10@1,1"], "release": "DMG-C", "serial": "DMG-C-USA"}]
-    solved = {f"{i}@1,1": rec() for i in range(1, 11)}
+              {"id": "c1", "keys": ["10@1,1"], "release": "DMG-C", "serial": "DMG-C-USA"},
+              {"id": "e", "keys": ["11@1,1", "12@1,1", "13@1,1"], "release": "DMG-E", "serial": "DMG-E-JPN"}]  # image, 3 medium
+    solved = {f"{i}@1,1": rec() for i in range(1, 14)}
     serials = {"6@1,1": {"serial": "DMG-B-JPN"}, "7@1,1": {"serial": "DMG-B-JPN"},
                "8@1,1": {"serial": "DMG-C-USA"}, "9@1,1": {"serial": "DMG-C-USA"}}
     differences = {("6@1,1", "7@1,1"): 2, ("8@1,1", "9@1,1"): 0}
-    out = wanted.entries(prints, {"a-usa"}, solved, serials, releases, {}, differences)
-    assert [(e["print"], e["needed"], e["agree"]) for e in out] == [("c", 1, True), ("b", 1, False), ("c1", 2, None)]
-    assert out[0]["px_per_mm"] == 10
+    good, medium = {"detail": 1.0, "divergence": 0.0}, {"detail": 1.0, "divergence": 0.8 * wanted.optimize.DIVERGENCE_SCALE}
+    measured = {"1@1,1": good, "2@1,1": good, "3@1,1": good, "11@1,1": medium, "12@1,1": medium, "13@1,1": medium}
+    out = wanted.entries(prints, {"a-usa", "e"}, solved, serials, releases, {}, differences, measured)
+    assert [(e["print"], e["release"], e["region"], e["short"], e["needed"], e["agree"]) for e in out] == [
+        ("c", "DMG-C", "USA", 1.2, 2, True), ("a-noe", "DMG-A", "EUR", 1.2, 2, False), ("b", "DMG-B", "JPN", 1.2, 2, False),
+        ("e", "DMG-E", "JPN", 1.8, 2, False), ("c1", "DMG-C", "USA", 2.1, 3, None),
+        (None, "DMG-D", "JPN", 3.0, 3, None)]
+    assert out[0]["px_per_mm"] == 10 and out[-1]["px_per_mm"] is None and out[-1]["serials"] == ["DMG-D-JPN"]
+    assert len(wanted.games(out)) == 5  # c and c1: one row
+
+
+def test_credit():
+    assert wanted.credit(0.3) == 1 and wanted.credit(0.5) == 1 and wanted.credit(1.0) == 0
+    assert 2 * wanted.credit(0.4) + 3 * wanted.credit(0.8) >= wanted.TARGET
 
 
 def test_poor_fits_and_approximate_cuts_count_as_missing():

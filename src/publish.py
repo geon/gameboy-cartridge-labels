@@ -12,7 +12,8 @@
 #   visually-distinct.json: select-visually-distinct's selected.json, as it is (left out when that step hasn't run).
 #   <file>.json.ts beside each JSON file: TypeScript types for its content, from src/publish-types/ (the user,
 #     2026-11-23: easy to use in TypeScript projects). Every JSON file written must have one.
-#   wanted.html, wanted.json: the prints that need photos (src/wanted.py), linked from index.html.
+#   wanted.html, wanted.json: the cartridges that need photos (src/wanted.py: its label photos measured against each
+#     image, cached in <generated>/wanted/), linked from index.html.
 #   index.html: per platform (linked from the top, with its image count) every print with an image, by game title,
 #     with its label photos' sources.
 # Prints of a single label photo (poor fits counted) are left out, with their label photo (the user, 2026-11-15).
@@ -84,11 +85,17 @@ def main():
     index = {"prints": {}, "label_photos": {}}
     copies = []
     frozen_entries = frozen.load()
-    single, has_image = 0, set()
+    single, has_image, measure_jobs = 0, set(), []
     for p in prints["prints"]:
         name = straighten.file_name(p["id"])
-        if os.path.exists(os.path.join(gen, "restore", name)) or (p.get("frozen") in frozen_entries and os.path.exists(frozen.image_path(p["frozen"]))):
+        image, crop = None, None  # the print's image and its crop, for wanted's measures
+        if p.get("frozen") in frozen_entries and os.path.exists(frozen.image_path(p["frozen"])):
+            image, crop = frozen.image_path(p["frozen"]), frozen_entries[p["frozen"]]["crop"]
+        elif os.path.exists(os.path.join(gen, "restore", name)) and os.path.exists(os.path.join(gen, "restore", name[:-5] + ".json")):
+            image, crop = os.path.join(gen, "restore", name), json.load(open(os.path.join(gen, "restore", name[:-5] + ".json"))).get("crop")
+        if image and crop:
             has_image.add(p["id"])
+            measure_jobs.append((p["id"], image, crop, p["shape"], p["keys"]))
         if len(p["keys"]) < 2:  # a single label photo: not published
             single += 1
             continue
@@ -128,7 +135,8 @@ def main():
     for name, tiles in prints_step.load_pairs(os.path.join(gen, "prints", "pairs.npz"), prints_step.comparison_version()).items():
         a, b = name.split("|")[:2]
         differences[a, b] = differences[b, a] = int(tiles.sum())
-    wanted_list = wanted.entries(prints["prints"], has_image, solved, serials, releases, src, differences)
+    measured = wanted.measures(gen, measure_jobs, args.workers)
+    wanted_list = wanted.entries(prints["prints"], has_image, solved, serials, releases, src, differences, measured)
     steps.write_json(os.path.join(out_dir, "wanted.json"), wanted_list)
     wanted.page(out_dir, wanted_list)
     copy_types(out_dir)
@@ -137,7 +145,7 @@ def main():
     page(out_dir, index, wanted_count, shown, "index.html")
     print(f"{single} prints of a single label photo left out")
     print(f"{len(copies)} prints, {len(index['label_photos'])} label photos listed ({len(poor & set(index['label_photos']))} poor fits)")
-    print(f"{len(wanted_list)} prints wanted (wanted.html)")
+    print(f"{len(wanted_list)} wanted ({sum(e['print'] is None for e in wanted_list)} with no print; wanted.html)")
     print(f"page: {os.path.join(out_dir, 'index.html')}")
 
 

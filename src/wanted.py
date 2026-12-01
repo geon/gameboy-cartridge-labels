@@ -1,35 +1,50 @@
-# wanted: the prints that need photos, for people helping to find them (written by publish: wanted.html, wanted.json).
-# Quality over quantity (the user, 2026-11-16): the prints closest to being restored, not every release without one.
-#   A print without an image (restore's, or its frozen one) that is short of restore's MIN_PHOTOS label photos (poor
-#   fits not counted), or of MIN_PRECISE that aren't approximate cuts, by at most MAX_NEEDED, is wanted.
-#   Not wanted: a print of a game (system and title) that already has an image in the same region group; USA and Europe
-#   are one group, their labels are often alike (REGION_GROUP; Japan is its own, and so is any other region).
+# wanted: the cartridges that need photos, for people helping to find them (written by publish: wanted.html, wanted.json).
+# Each game should have at least TARGET good label photos per region group (the user, 2026-12-01; until then: only the
+#   prints closest to being restored, at most 2 photos short of restore's MIN_PHOTOS, 2026-11-16). Fuzzy on
+#   purpose: each usable label photo (not a poor fit) counts its credit, 0..1, from optimize.py's badness against its
+#   print's image (restore's, or the frozen one): GOOD_BADNESS or less counts 1, falling linearly to 0 at
+#   ZERO_BADNESS. So 3 good photos make TARGET, or 2 good and 3 medium (badness 0.8: 0.4 each), or about 8 medium.
+#   Calibrated on the frozen prints (2026-12-01): the photos they were restored from had badness 0.30/0.54/0.92 at
+#   10/50/90 %; their best, 2nd and 3rd photos 0.41, 0.50, 0.59 at the median; 64 % of them reach TARGET.
+#   A print with no image has nothing to measure against: each of its usable label photos counts UNMEASURED_CREDIT
+#   (the credit of the frozen prints' median photo).
+#   Measured in publish (measures(): optimize.measure per print with an image, cached in <generated>/wanted/).
+# A group is a game (the database's game id) and a region group: Japan, USA, Europe (the user, 2026-12-01: the art
+#   often differs; USA and Europe were one group from 2026-11-16), any other region its own (REGION_GROUP). A group
+#   whose best print reaches TARGET is covered; else each of its prints is wanted, frozen ones too (the user,
+#   2026-12-01: to be refrozen later). A group of Japan, USA or Europe with no print at all is wanted as one entry
+#   with no print (print null), its releases' serials; releases of other or unknown regions (Chinese, Korean,
+#   Brazilian, those with no serial in the database) aren't, for now.
 #   Prints with no release (no title) aren't listed.
 #   Nor are special cartridges, whose shells the pipeline can't fit (the user, 2026-11-30; special()): rumble, tilt
 #   sensor, infrared (the database's cartridgeFeatures), and by the game code's first letter, as the database misses
 #   some (AGB: V rumble, U solar sensor, K tilt, R gyro; DMG/CGB: K tilt, H infrared). A real-time clock, GBA features
 #   or the sewing-machine link don't change the shell: those are wanted.
 #   Nor, for now, unlicensed or pirate releases (the database's licensing; the user, 2026-11-30: to be handled later).
-# Ranked by photos needed, then whether the label photos agree (all read the same serial, and no tile differs between
-#   any two: prints.py's pair comparison), then the lowest resolution among them (photo px per mm at the label): the
-#   more likely one more photo makes a good image, the higher.
-# wanted.json per print: title, system, tag (the user's, or null), serials (its own as read; else the release's in its region group), the photos
-# it has (their sources), the numbers ranked by, and search links (eBay by title, Google Images by serial).
+# Ranked by credit short of TARGET (least first: the groups without a print last), then whether the label photos
+#   agree (all read the same serial, and no tile differs between any two: prints.py's pair comparison), then the
+#   lowest resolution among them (photo px per mm at the label).
+# wanted.json per entry: print (null for a group with none), release, game, title, system, tag (the user's, or null),
+# region, serials (the print's own as read; else the release's in its region group), credit, short, needed (good
+# photos still needed, about), the photos it has (their sources), the numbers ranked by, and search links (eBay by
+# title, Google Images by serial).
 # wanted.html: plain, for the people helping: a section per system (Game Boy, Color, Advance), linked from the top
 # with its count, and the total, listed as on index.html (the user, 2026-11-17, 2026-11-18); in each, one row per game and region group (the user, 2026-11-17: a game's prints of
 # one region group were rows that looked alike), at its best print's rank: title, serials, search links (games()).
-import html, json, os, re, sys, unicodedata
+import hashlib, html, json, math, multiprocessing, os, re, sys, unicodedata
 import urllib.parse
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import solve, shapes, serials as serials_module
-import ebay_photos
+import ebay_photos, optimize, steps, straighten
 
 MIN_PHOTOS, MIN_PRECISE = 3, 1  # as restore's (not imported: restore loads much more)
-MAX_NEEDED = 2
-REGION_GROUP = {**ebay_photos.REGION_GROUP, **{r: "USA/EUR" for r, g in ebay_photos.REGION_GROUP.items() if g in ("USA", "EUR")},
-                "SCN": "USA/EUR"}  # Scandinavia (the user, 2026-11-16)
+TARGET = 3.0
+GOOD_BADNESS, ZERO_BADNESS = 0.5, 1.0
+UNMEASURED_CREDIT = 0.9
+REGION_GROUP = {**ebay_photos.REGION_GROUP, "SCN": "EUR"}  # Scandinavia (the user, 2026-11-16)
+MAIN_REGIONS = ("JPN", "USA", "EUR")
 SYSTEMS = {"dmg": "Game Boy", "cgb": "Game Boy Color", "agb": "Game Boy Advance"}
 
 
@@ -40,10 +55,24 @@ def px_per_mm(r):
 
 
 def needed(keys, solved):
-    """How many more label photos a print needs to be restored."""
+    """How many more label photos a print needs to be restored (review-prints' ranking, rank())."""
     used = [k for k in keys if not solve.poor_fit(solved[k])]
     precise = [k for k in used if not solve.approximate_cut(solved[k])]
     return max(MIN_PHOTOS - len(used), MIN_PRECISE - len(precise), 0)
+
+
+def credit(badness):
+    """A measured label photo's credit, 0..1 (see the head of this file)."""
+    return float(np.clip((ZERO_BADNESS - badness) / (ZERO_BADNESS - GOOD_BADNESS), 0, 1))
+
+
+def print_credit(keys, solved, measured):
+    """A print's credit: the sum of its usable label photos' (poor fits and unfitted ones count 0). measured: {key:
+    optimize.measure's measures or None} for a print with an image, None for one without."""
+    usable = [k for k in keys if k in solved and not solve.poor_fit(solved[k])]
+    if measured is None:
+        return UNMEASURED_CREDIT * len(usable)
+    return sum(credit(optimize.badness(measured.get(k))) for k in usable)
 
 
 def region_group(serial, release):
@@ -52,8 +81,7 @@ def region_group(serial, release):
     if region:
         return REGION_GROUP.get(region, region)
     if release:
-        s, g = ebay_photos.region_of(release)
-        return REGION_GROUP.get(serials_module.region_of(s)) or {"USA": "USA/EUR", "EUR": "USA/EUR"}.get(g, g)
+        return ebay_photos.region_of(release)[1]
     return None
 
 
@@ -68,40 +96,113 @@ def special(release):
         (len(code) == 4 and code[0] in SPECIAL_CODE_LETTERS.get(release["system"], ""))
 
 
+def official_standard(release):
+    return not special(release) and release.get("licensing") not in ("unlicensed", "pirate")
+
+
 def game(release):
     return release["system"], re.sub(r"[^a-z0-9]", "", unicodedata.normalize("NFKC", release["title"]).casefold())
 
 
-def entries(prints, has_image, solved, serials, releases, sources, pair_differences):
-    """The wanted prints, best first. prints: prints.json's; has_image: print ids with an image; serials: read-serials'
-    serials.json; releases: database id -> record; sources: SHA-1 -> {source, page_url, image_url};
-    pair_differences: (key, key) -> differing tiles (either order)."""
-    covered = set()
+def measures(gen, jobs, workers):
+    """{key: optimize.measure's measures or None} for the label photos of the prints with an image. jobs: [(print id,
+    image path, crop, shape, keys)]. Cached in <generated>/wanted/measures.json per label photo, with what it was
+    measured against: the image (path, size, mtime), the crop, the shape, the straightened image and its cut (size,
+    mtime) and optimize.py's code."""
+    cache_file = os.path.join(gen, "wanted", "measures.json")
+    cache = json.load(open(cache_file)) if os.path.exists(cache_file) else {}
+    code = hashlib.sha1(open(optimize.__file__, "rb").read()).hexdigest()[:12]
+
+    def stat(path):
+        try:
+            st = os.stat(path)
+            return [st.st_size, st.st_mtime]
+        except OSError:
+            return None
+
+    solved = json.load(open(os.path.join(gen, "solve", "solve.json")))["label_photos"]
+    out, todo, against = {}, [], {}
+    for pid, image, crop, shape, keys in jobs:
+        rest = []
+        for k in keys:
+            path = os.path.join(gen, "straighten", straighten.file_name(k))
+            a = [code, image, stat(image), crop, shape, stat(path), stat(straighten.cut_file(path))]
+            against[k] = a
+            c = cache.get(k)
+            if c and c["against"] == a:
+                out[k] = c["measures"]
+            else:
+                rest.append((k, path, k in solved and solve.approximate_cut(solved[k])))
+        if rest:
+            todo.append((pid, image, crop, shape, rest))
+    if todo:
+        keys_of = {j[0]: [k for k, _, _ in j[-1]] for j in todo}
+        print(f"wanted: measuring {sum(len(j[-1]) for j in todo)} label photos of {len(todo)} prints", flush=True)
+        with multiprocessing.Pool(workers) as pool:
+            for i, (pid, measured, _) in enumerate(pool.imap_unordered(optimize.measure, todo)):
+                for k in keys_of[pid]:
+                    m = (measured or {}).get(k)
+                    out[k] = m
+                    cache[k] = {"against": against[k], "measures": m}
+                if (i + 1) % 500 == 0:
+                    steps.write_json(cache_file, cache)
+                    print(f"wanted: {i + 1} of {len(todo)} prints measured", flush=True)
+        os.makedirs(os.path.dirname(cache_file), exist_ok=True)
+        steps.write_json(cache_file, cache)
+    return out
+
+
+def entries(prints, images, solved, serials, releases, sources, pair_differences, measured):
+    """The wanted entries, best first. prints: prints.json's; images: print ids with an image (restore's or frozen);
+    serials: read-serials' serials.json; releases: database id -> record; sources: SHA-1 -> {source, page_url,
+    image_url}; pair_differences: (key, key) -> differing tiles (either order); measured: measures()'s."""
+    groups = {}  # (game id, region group) -> [(print, release, region, credit)]
     for p in prints:
         r = releases.get(p["release"])
-        if p["id"] in has_image and r:
-            covered.add((game(r), region_group(p["serial"], r)))
-    out = []
-    for p in prints:
-        r = releases.get(p["release"])
-        if p["id"] in has_image or not r or not p["keys"] or special(r) or r.get("licensing") in ("unlicensed", "pirate"):
+        if not r or not p["keys"] or not official_standard(r):
             continue
         group = region_group(p["serial"], r)
-        n = needed(p["keys"], solved)
-        if not 0 < n <= MAX_NEEDED or (game(r), group) in covered:
+        c = print_credit(p["keys"], solved, {k: measured.get(k) for k in p["keys"]} if p["id"] in images else None)
+        groups.setdefault((r.get("gameId") or r["id"], group), []).append((p, r, group, c))
+    out = []
+    for members in groups.values():
+        if max(c for *_, c in members) >= TARGET:
             continue
-        agree = agreeing(p["keys"], {k: (serials.get(k) or {}).get("serial") for k in p["keys"]}, pair_differences)
-        if p["serial"]:
-            serial_list = [p["serial"]]
-        else:
-            serial_list = [s for s in serials_module.cartridge_serials(r) if region_group(s, None) in (group, None)] or [r["id"]]
-        out.append({"print": p["id"], "release": r["id"], "title": r["title"], "system": r["system"], "tag": p.get("tag"),
-                    "region": group, "serials": serial_list, "needed": n, "photos": len(p["keys"]), "agree": agree,
-                    "px_per_mm": round(min(px_per_mm(solved[k]) for k in p["keys"]), 1),
-                    "sources": [sources.get(k.split("@")[0], {}) for k in p["keys"]],
-                    "search": search_links(r, serial_list, group)})
-    out.sort(key=lambda e: (e["needed"], e["agree"] is not True, -e["px_per_mm"], e["title"].casefold()))
+        for p, r, group, c in members:
+            agree = agreeing(p["keys"], {k: (serials.get(k) or {}).get("serial") for k in p["keys"]}, pair_differences)
+            if p["serial"]:
+                serial_list = [p["serial"]]
+            else:
+                serial_list = [s for s in serials_module.cartridge_serials(r) if region_group(s, None) in (group, None)] or [r["id"]]
+            res = [px_per_mm(solved[k]) for k in p["keys"] if k in solved]
+            out.append(entry(p["id"], r, group, serial_list, c, p.get("tag"), agree,
+                             round(min(res), 1) if res else None, [sources.get(k.split("@")[0], {}) for k in p["keys"]]))
+    # the groups of Japan, USA and Europe with no print
+    missing = {}
+    for r in releases.values():
+        if not r.get("title") or not official_standard(r):
+            continue
+        group = ebay_photos.region_of(r)[1]
+        if group in MAIN_REGIONS and (r.get("gameId") or r["id"], group) not in groups:
+            missing.setdefault((r.get("gameId") or r["id"], group), []).append(r)
+    for (_, group), rs in missing.items():
+        rs.sort(key=lambda r: r["id"])
+        serial_list = []
+        for r in rs:
+            for s in serials_module.cartridge_serials(r) or [r["id"]]:
+                if region_group(s, None) in (group, None) and s not in serial_list:
+                    serial_list.append(s)
+        out.append(entry(None, rs[0], group, serial_list or [r["id"] for r in rs], 0.0, None, None, None, []))
+    out.sort(key=lambda e: (e["short"], e["agree"] is not True, -(e["px_per_mm"] or 0), e["title"].casefold()))
     return out
+
+
+def entry(pid, r, group, serial_list, c, tag, agree, res, srcs):
+    short = round(max(TARGET - c, 0), 2)
+    return {"print": pid, "release": r["id"], "game": r.get("gameId") or r["id"], "title": r["title"],
+            "system": r["system"], "tag": tag, "region": group, "serials": serial_list, "credit": round(c, 2),
+            "short": short, "needed": max(1, math.ceil(short - 1e-9)), "photos": len(srcs), "agree": agree, "px_per_mm": res,
+            "sources": srcs, "search": search_links(r, serial_list, group)}
 
 
 def agreeing(keys, reads, pair_differences):
@@ -122,7 +223,7 @@ def rank(keys, solved, reads, pair_differences):
 
 def search_links(release, serial_list, group):
     query = " ".join(w for w in (ebay_photos.query_title(ebay_photos.search_title(release)), ebay_photos.SYSTEM[release["system"]],
-                                 {"JPN": "Japan", "USA/EUR": ""}.get(group, ""), "cartridge") if w)
+                                 {"JPN": "Japan", "EUR": "PAL"}.get(group, ""), "cartridge") if w)
     links = [("eBay", "https://www.ebay.com/sch/i.html?" + urllib.parse.urlencode({"_nkw": query}))]
     links += [(f"Google Images: {s}", "https://www.google.com/search?" + urllib.parse.urlencode({"tbm": "isch", "q": f'"{s}"'}))
               for s in serial_list]
@@ -130,11 +231,11 @@ def search_links(release, serial_list, group):
 
 
 def games(wanted):
-    """The wanted prints as rows, one per game and region group, at its best print's place: title (the best print's),
+    """The wanted entries as rows, one per game and region group, at its best print's place: title (the best print's),
     system, region, serials (all its prints', best first), search links, prints."""
     rows = {}
     for e in wanted:
-        row = rows.setdefault((e["system"], game({"system": e["system"], "title": e["title"]})[1], e["region"]),
+        row = rows.setdefault((e["system"], e["game"], e["region"]),
                               {"title": e["title"], "system": e["system"], "region": e["region"], "serials": [],
                                "search": [], "prints": []})
         row["prints"].append(e)
