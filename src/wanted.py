@@ -32,7 +32,8 @@
 # others; for a group with no print (no photo to search by), Google Images by each serial (kept: the user, 2026-12-01).
 # wanted.html: plain, for the people helping: a section per system (Game Boy, Color, Advance), linked from the top
 # with its count, and the total, listed as on index.html (the user, 2026-11-17, 2026-11-18); in each, one row per game and region group (the user, 2026-11-17: a game's prints of
-# one region group were rows that looked alike), at its best print's rank: title, serials, search links (games()).
+# one region group were rows that looked alike), at its best print's rank: the label photo Google Lens searches by (above
+# the title, half its width; the user, 2026-12-01), title, serials, search links (games()).
 import hashlib, html, json, math, multiprocessing, os, re, sys, unicodedata
 import urllib.parse
 import numpy as np
@@ -273,17 +274,19 @@ def add_lens(out_dir, wanted, keys_of, solved, gen, workers):
         if name and ok.get(os.path.join(out_dir, name)):
             url = "https://lens.google.com/uploadbyurl?" + urllib.parse.urlencode({"url": SITE + urllib.parse.quote(name)})
             e["search"].append({"label": "Google Lens", "url": url})
+            e["lens_image"] = name
     return sum(ok.values())
 
 
 def games(wanted):
     """The wanted entries as rows, one per game and region group, at its best print's place: title (the best print's),
-    system, region, serials (all its prints', best first), search links, prints."""
+    system, region, serials (all its prints', best first), search links, prints, lens_image (its best print's, or None)."""
     rows = {}
     for e in wanted:
         row = rows.setdefault((e["system"], e["game"], e["region"]),
                               {"title": e["title"], "system": e["system"], "region": e["region"], "serials": [],
-                               "search": [], "prints": []})
+                               "search": [], "prints": [], "lens_image": None})
+        row["lens_image"] = row["lens_image"] or e.get("lens_image")
         row["prints"].append(e)
         for s in e["serials"]:
             if s not in row["serials"]:
@@ -304,7 +307,9 @@ def page(out_dir, wanted):
             if e["system"] != system:
                 continue
             links = " · ".join(f'<a href="{html.escape(l["url"])}">{html.escape(l["label"])}</a>' for l in e["search"])
-            rows.append(f'<tr><td><b>{html.escape(e["title"])}</b></td>'
+            img = (f'<img src="{html.escape(urllib.parse.quote(e["lens_image"]))}" width="{LENS_WIDTH // 2}" loading="lazy" alt=""><br>'
+                   if e["lens_image"] else "")
+            rows.append(f'<tr><td>{img}<b>{html.escape(e["title"])}</b></td>'
                         f'<td>{"<br>".join(html.escape(s) for s in e["serials"])}</td><td>{links}</td></tr>')
         if rows:
             toc.append((f'<li><a href="#{system}">{name}</a>: {len(rows)} cartridges</li>', len(rows)))

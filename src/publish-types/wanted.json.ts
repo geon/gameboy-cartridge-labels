@@ -51,6 +51,8 @@ export interface WantedPrint {
   px_per_mm: number | null;
   /** Where its label photos came from, one per label photo. */
   sources: Source[];
+  /** The label photo the Google Lens search uses (a path in the published folder, e.g. "label-photos/AGB-AAKJ-JPN-lisa.jpg"); absent without one. */
+  lens_image?: string;
   /** Searches that may find more photos: a Google Lens search for the best print of each game and region group; Google Images by serial for a group with no print (print null); else none. */
   search: SearchLink[];
 }
