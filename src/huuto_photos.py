@@ -2,7 +2,8 @@
 
 The user, 2026-12-01: https://www.huuto.net/osasto/pelit/konsoli-ja-tietokonepelit/muut-pelit/452?q=gameboy. The site's
 pages give plain curl HTTP 403, but its public API (https://api.huuto.net/1.1/items?words=...&category=...&status=...,
-JSON, up to 500 items a page) answers curl, and lists each item's photos. Game Boy games are mostly in two categories:
+JSON, up to 500 items a page) answers curl; its lists give an item's first photo only, the item itself
+(https://api.huuto.net/1.1/items/<id>, one call an item) every photo. Game Boy games are mostly in two categories:
 452 Muut pelit and 457 Nintendo-pelit (2026-12-01: of 2362 items for "game boy", 532 and 362; the rest PlayStation, Xbox,
 music, films). Each of WORDS is searched in both, for sale and closed (closed items' photos still load). Items whose title
 names another system (ebay_photos.NOT_GAME_BOY) are left out; complete in box (tradera_photos.CIB) come last; lots are
@@ -51,6 +52,14 @@ def api(params):
     return json.loads(out.stdout)
 
 
+def api_item(item):
+    out = subprocess.run(["curl", "-sSf", "-A", "Mozilla/5.0", f"{API}/{item}"], capture_output=True, text=True)
+    time.sleep(1)
+    if out.returncode:
+        raise RuntimeError(f"HTTP error: {API}/{item}")
+    return json.loads(out.stdout)
+
+
 def items():
     """{id: item} for every search, in API order."""
     found = {}
@@ -76,7 +85,12 @@ def original(image):
 
 
 def fetch(v, sources, today):
-    """Downloads every photo of one item; records each in sources (not saved). Number of photos kept."""
+    """Downloads every photo of one item (from the item itself: a list gives the first only); records each in sources
+    (not saved). Number of photos kept."""
+    try:
+        v = {**v, "images": api_item(v["id"]).get("images") or v.get("images")}
+    except RuntimeError:
+        print("failed", v["id"], "item", flush=True)
     urls = [original(im) for im in v.get("images") or [] if (im.get("links") or {}).get("medium")]
     page_url = v["links"]["alternative"]
     kept = 0
