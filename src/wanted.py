@@ -141,6 +141,7 @@ def measures(gen, jobs, workers):
     if todo:
         keys_of = {j[0]: [k for k, _, _ in j[-1]] for j in todo}
         print(f"wanted: measuring {sum(len(j[-1]) for j in todo)} label photos of {len(todo)} prints", flush=True)
+        os.makedirs(os.path.dirname(cache_file), exist_ok=True)
         with multiprocessing.Pool(workers) as pool:
             for i, (pid, measured, _) in enumerate(pool.imap_unordered(optimize.measure, todo)):
                 for k in keys_of[pid]:
@@ -150,7 +151,6 @@ def measures(gen, jobs, workers):
                 if (i + 1) % 500 == 0:
                     steps.write_json(cache_file, cache)
                     print(f"wanted: {i + 1} of {len(todo)} prints measured", flush=True)
-        os.makedirs(os.path.dirname(cache_file), exist_ok=True)
         steps.write_json(cache_file, cache)
     return out
 
