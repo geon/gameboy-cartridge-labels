@@ -1,6 +1,10 @@
-# optimize: review-prints' Optimize tab's measures and would-be restores (the user, 2026-11-22). Not a step: run by
-# review-prints in background processes, cached in <generated>/review-prints/optimize/ (no step reads or writes it).
-# Per label photo of a restored print, against the restored image (generated/restore/<print>.avif), its straightened image
+# optimize: the label photos' measures against their print's image, and review-prints' Optimize tab's would-be restores
+# (the user, 2026-11-22). Not a step. The measures are taken by publish (for wanted.py's credit) and by review-prints in
+# background processes, into one cache (the user, 2026-12-01: two were kept until then): <generated>/measures/
+# measures.json, {key: {"against", "measures"}}, a label photo measured again when what it was measured against
+# changes (against(): the image, its crop, the shape, the straightened image and its cut, and the measuring code).
+# The would-be restores are cached in <generated>/review-prints/optimize/would-be/ (folder()).
+# Per label photo of a print with an image, against it (restore's, generated/restore/<print>.avif, or the frozen one), its straightened image
 # cropped and masked as restore does, its colours evened to the restored image (restore.even_to):
 #   - detail: how much of the restored image's fine detail (lightness, a difference of Gaussians of DETAIL_SIGMAS px)
 #     the label photo carries: the gain of its fine detail projected on the restored image's, 0..1. Low resolution and
@@ -29,6 +33,116 @@ WORST = 2.0
 
 def folder(gen):
     return os.path.join(gen, "review-prints", "optimize")
+
+
+def cache_file(gen):
+    return os.path.join(gen, "measures", "measures.json")
+
+
+def load(gen):
+    """The measures cache: {key: {"against", "measures"}}. (Started as <generated>/wanted/measures.json, 2026-12-01:
+    read from there while the new file doesn't exist.)"""
+    for path in (cache_file(gen), os.path.join(gen, "wanted", "measures.json")):
+        if os.path.exists(path):
+            try:
+                return json.load(open(path))
+            except ValueError:  # being written: start from what the other has, or nothing
+                continue
+    return {}
+
+
+def save(gen, cache):
+    """Writes the cache, keeping what another process (publish, review-prints) saved meanwhile for label photos this
+    one hasn't measured."""
+    for k, v in load(gen).items():
+        cache.setdefault(k, v)
+    os.makedirs(os.path.dirname(cache_file(gen)), exist_ok=True)
+    tmp = cache_file(gen) + ".tmp"
+    with open(tmp, "w") as f:
+        json.dump(cache, f)
+    os.replace(tmp, cache_file(gen))
+
+
+LEGACY_CODE = "a6c47b16a783"  # the first cache's (<generated>/wanted/, 2026-12-01): optimize.py's SHA-1; the
+# measuring code is unchanged since, and it didn't record whether a cut is approximate
+
+
+def code_version():
+    """The measuring code's fingerprint: measure, badness's inputs, and restore's functions it uses."""
+    import inspect
+    h = hashlib.sha1(inspect.getsource(measure).encode())
+    for f in (restore.to_oklab, restore.even_to, restore.filled, cuts.mask, straighten.canvas, straighten.load_cut):
+        h.update(inspect.getsource(f).encode())
+    h.update(repr((DETAIL_SIGMAS, DIVERGENCE_MM, MIN_COVER, EDGE_PX, cuts.INSET, restore.APPROXIMATE_INSET,
+                   straighten.PX_PER_MM)).encode())
+    return h.hexdigest()[:12]
+
+
+def _stat(path):
+    try:
+        st = os.stat(path)
+        return [st.st_size, st.st_mtime]
+    except OSError:
+        return None
+
+
+def against(gen, image, crop, shape, key, approximate, code):
+    """What a label photo's measures depend on (compared with the cache's)."""
+    path = os.path.join(gen, "straighten", straighten.file_name(key))
+    return [code, image, _stat(image), crop, shape, _stat(path), _stat(straighten.cut_file(path)), bool(approximate)]
+
+
+def lookup(gen, cache, jobs, approximate, code=None):
+    """For jobs [(print id, image path, crop, shape, keys)]: ({key: measures} found up to date in the cache, the
+    measure() jobs for the rest, {key: against})."""
+    code = code or code_version()
+    found, todo, ag = {}, [], {}
+    for pid, image, crop, shape, keys in jobs:
+        rest = []
+        for k in keys:
+            ag[k] = against(gen, image, crop, shape, k, k in approximate, code)
+            c = cache.get(k)
+            if c and c["against"] == ag[k]:
+                found[k] = c["measures"]
+            elif c and c["against"][0] == LEGACY_CODE and c["against"][1:] == ag[k][1:-1]:  # the first cache's
+                found[k] = c["measures"]
+                c["against"] = ag[k]
+            else:
+                rest.append((k, os.path.join(gen, "straighten", straighten.file_name(k)), k in approximate))
+        if rest:
+            todo.append((pid, image, crop, shape, rest))
+    return found, todo, ag
+
+
+def record(cache, job, measured, ag):
+    """measure()'s answer for a job into the cache; {key: measures}. Nothing kept if the image couldn't be read
+    (measured None: measured again next time)."""
+    if measured is None:
+        return {}
+    out = {}
+    for k, _, _ in job[4]:
+        out[k] = measured.get(k)
+        cache[k] = {"against": ag[k], "measures": out[k]}
+    return out
+
+
+def measure_all(gen, jobs, approximate, workers, saved_every=500):
+    """{key: measures} for every label photo of the jobs, measuring what isn't up to date in the cache (blocking,
+    workers processes; the cache saved every saved_every prints and at the end)."""
+    cache = load(gen)
+    out, todo, ag = lookup(gen, cache, jobs, approximate)
+    if todo:
+        by_id = {j[0]: j for j in todo}
+        print(f"measures: measuring {sum(len(j[4]) for j in todo)} label photos of {len(todo)} prints", flush=True)
+        with multiprocessing.Pool(workers) as pool:
+            for i, (pid, measured, _) in enumerate(pool.imap_unordered(measure, todo), 1):
+                out.update(record(cache, by_id[pid], measured, ag))
+                if i % saved_every == 0:
+                    save(gen, cache)
+                    print(f"measures: {i} of {len(todo)} prints measured", flush=True)
+    if todo or not os.path.exists(cache_file(gen)):  # the latter: the first cache's entries moved over
+        save(gen, cache)
+    return out
 
 
 def badness(m):

@@ -20,10 +20,10 @@
 #   - Search: a serial, a stem or an id (its start), or a tag (anywhere in it), up to SEARCH_MAX prints.
 #   - Recent changes: the store's change log, the latest first; Undo on the latest manual change (Store.undo).
 #   - Optimize (the user, 2026-11-22): the restored prints, the most total badness first (src/optimize.py: each label
-#     photo's detail and divergence against its print's restored image, measured once per label photo in background
-#     processes and kept in <generated>/review-prints/optimize/measures.json, {key: measures}: a print's divergences
-#     drift a little as it changes, which doesn't matter for finding the worst; a print's total is summed when shown;
-#     "n of N prints measured" while that runs). One print a page:
+#     photo's detail and divergence against its print's restored image, measured in background processes where not
+#     up to date in the measures cache shared with publish (optimize.py, <generated>/measures/; measured again when
+#     the image or the label photo changes); a print's total is summed when shown; "n of N prints measured" while
+#     that runs). One print a page:
 #     the restored image now and the would-be one side by side, the full width; under them every label photo of the
 #     print in rows of at most 10, the best first, scaled to fit. The would-be one starts from optimize.proposal (the worse half
 #     left out); clicking a label photo toggles it, and the would-be image is restored again (restore.restore_print, a
@@ -370,9 +370,9 @@ class Tool:
         gp = os.path.join(GEN, "prints", "prints.json")
         self.generated_prints = {p["id"]: p for p in json.load(open(gp))["prints"]} if os.path.exists(gp) else {}
         self.px_per_mm, self.poor, self.approximate, self.image_of, self.shape_of = restore.fit_info(GEN, self.solved)
-        self.measures_file = os.path.join(self.opt_dir, "measures.json")
-        self.measures = json.load(open(self.measures_file)) if os.path.exists(self.measures_file) else {}
-        self.unmeasurable = set()
+        self.measure_cache = optimize.load(GEN)  # shared with publish (optimize.py)
+        self.measure_code = optimize.code_version()
+        self.against = {}  # key -> what it's being measured against (optimize.against)
         self.measure_pool = ProcessPoolExecutor(MEASURE_WORKERS, initializer=optimize.nice)
         self.pending = {}  # print id -> (key hash, optimize.Restore): its latest would-be restore, killed when superseded
         self.measuring = [0, 0]
@@ -407,30 +407,33 @@ class Tool:
             return "other shape"
         return "poor fit" if k in self.poor else "ok"
 
-    def measure_job(self, pid):
-        """optimize.measure's job for the print's label photos not measured yet, or None."""
+    def lookup(self, pid):
+        """optimize.lookup for a restored, unfrozen print's label photos against its restored image: ({key: measures}
+        up to date, the measure() job for the rest or None), or None if it has no restored image."""
         p = self.store.prints.get(pid)
         if not p or p.get("frozen"):
             return None
-        keys = [k for k in sorted(p["label_photos"]) if k not in self.measures and k not in self.unmeasurable]
-        desc = self.restored_desc(pid) if keys else None
-        if desc is None:
+        desc = self.restored_desc(pid)
+        if desc is None or not desc.get("crop"):
             return None
-        return (pid, self.restore_base(pid) + ".avif", desc["crop"], self.print_shape(pid, sorted(p["label_photos"])),
-                [(k, self.image_of(k), k in self.approximate) for k in keys])
+        keys = sorted(p["label_photos"])
+        job = (pid, self.restore_base(pid) + ".avif", desc["crop"], self.print_shape(pid, keys), keys)
+        found, todo, ag = optimize.lookup(GEN, self.measure_cache, [job], self.approximate, self.measure_code)
+        self.against.update(ag)
+        return found, (todo[0] if todo else None)
+
+    def measure_job(self, pid):
+        """optimize.measure's job for the print's label photos not measured (up to date) yet, or None."""
+        r = self.lookup(pid)
+        return r and r[1]
 
     def measured(self, pid):
         """{"keys", "measures": {key: measures or None}} if the print is restored and every label photo of it measured
-        (or found unmeasurable: no straightened image), else None."""
-        p = self.store.prints.get(pid)
-        if not p or p.get("frozen"):
+        against its image as it is now (None: no straightened image), else None."""
+        r = self.lookup(pid)
+        if r is None or r[1] is not None:
             return None
-        keys = sorted(p["label_photos"])
-        if any(k not in self.measures and k not in self.unmeasurable for k in keys):
-            return None
-        if not os.path.exists(self.restore_base(pid) + ".avif"):
-            return None
-        return {"keys": keys, "measures": {k: self.measures.get(k) for k in keys}}
+        return {"keys": sorted(r[0]), "measures": r[0]}
 
     def measure_all(self):
         """Measures the label photos not measured yet, in the background, the prints with the most of them first."""
@@ -452,13 +455,9 @@ class Tool:
             with lock:
                 self.measuring[0] += 1
                 if m is not None:
-                    for k, v in m.items():
-                        if v is None:  # no straightened image (yet): tried again next start
-                            self.unmeasurable.add(k)
-                        else:
-                            self.measures[k] = v
+                    optimize.record(self.measure_cache, by_id[pid], m, self.against)
                 if n % MEASURES_SAVED_EVERY == 0 or n == len(futures):
-                    steps.write_json(self.measures_file, self.measures)
+                    optimize.save(GEN, self.measure_cache)
                     self.compute_optimize()
         print("optimize: measured", flush=True)
 

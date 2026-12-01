@@ -8,7 +8,8 @@
 #   10/50/90 %; their best, 2nd and 3rd photos 0.41, 0.50, 0.59 at the median; 64 % of them reach TARGET.
 #   A print with no image has nothing to measure against: each of its usable label photos counts UNMEASURED_CREDIT
 #   (the credit of the frozen prints' median photo).
-#   Measured in publish (measures(): optimize.measure per print with an image, cached in <generated>/wanted/).
+#   Measured in publish (optimize.measure_all per print with an image, cached with review-prints' in
+#   <generated>/measures/).
 # A group is a game (the database's game id) and a region group: Japan, USA, Europe (the user, 2026-12-01: the art
 #   often differs; USA and Europe were one group from 2026-11-16), any other region its own (REGION_GROUP). A group
 #   whose best print reaches TARGET is covered; else each of its prints is wanted, frozen ones too (the user,
@@ -34,13 +35,13 @@
 # with its count, and the total, listed as on index.html (the user, 2026-11-17, 2026-11-18); in each, one row per game and region group (the user, 2026-11-17: a game's prints of
 # one region group were rows that looked alike), at its best print's rank: the label photo Google Lens searches by (above
 # the title, half its width; the user, 2026-12-01), title, serials, search links (games()).
-import hashlib, html, json, math, multiprocessing, os, re, sys, unicodedata
+import html, json, math, multiprocessing, os, re, sys, unicodedata
 import urllib.parse
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import solve, shapes, serials as serials_module
-import ebay_photos, optimize, steps, straighten
+import ebay_photos, optimize, straighten
 
 MIN_PHOTOS, MIN_PRECISE = 3, 1  # as restore's (not imported: restore loads much more)
 TARGET = 3.0
@@ -107,58 +108,10 @@ def game(release):
     return release["system"], re.sub(r"[^a-z0-9]", "", unicodedata.normalize("NFKC", release["title"]).casefold())
 
 
-def measures(gen, jobs, workers):
-    """{key: optimize.measure's measures or None} for the label photos of the prints with an image. jobs: [(print id,
-    image path, crop, shape, keys)]. Cached in <generated>/wanted/measures.json per label photo, with what it was
-    measured against: the image (path, size, mtime), the crop, the shape, the straightened image and its cut (size,
-    mtime) and optimize.py's code."""
-    cache_file = os.path.join(gen, "wanted", "measures.json")
-    cache = json.load(open(cache_file)) if os.path.exists(cache_file) else {}
-    code = hashlib.sha1(open(optimize.__file__, "rb").read()).hexdigest()[:12]
-
-    def stat(path):
-        try:
-            st = os.stat(path)
-            return [st.st_size, st.st_mtime]
-        except OSError:
-            return None
-
-    solved = json.load(open(os.path.join(gen, "solve", "solve.json")))["label_photos"]
-    out, todo, against = {}, [], {}
-    for pid, image, crop, shape, keys in jobs:
-        rest = []
-        for k in keys:
-            path = os.path.join(gen, "straighten", straighten.file_name(k))
-            a = [code, image, stat(image), crop, shape, stat(path), stat(straighten.cut_file(path))]
-            against[k] = a
-            c = cache.get(k)
-            if c and c["against"] == a:
-                out[k] = c["measures"]
-            else:
-                rest.append((k, path, k in solved and solve.approximate_cut(solved[k])))
-        if rest:
-            todo.append((pid, image, crop, shape, rest))
-    if todo:
-        keys_of = {j[0]: [k for k, _, _ in j[-1]] for j in todo}
-        print(f"wanted: measuring {sum(len(j[-1]) for j in todo)} label photos of {len(todo)} prints", flush=True)
-        os.makedirs(os.path.dirname(cache_file), exist_ok=True)
-        with multiprocessing.Pool(workers) as pool:
-            for i, (pid, measured, _) in enumerate(pool.imap_unordered(optimize.measure, todo)):
-                for k in keys_of[pid]:
-                    m = (measured or {}).get(k)
-                    out[k] = m
-                    cache[k] = {"against": against[k], "measures": m}
-                if (i + 1) % 500 == 0:
-                    steps.write_json(cache_file, cache)
-                    print(f"wanted: {i + 1} of {len(todo)} prints measured", flush=True)
-        steps.write_json(cache_file, cache)
-    return out
-
-
 def entries(prints, images, solved, serials, releases, sources, pair_differences, measured):
     """The wanted entries, best first. prints: prints.json's; images: print ids with an image (restore's or frozen);
     serials: read-serials' serials.json; releases: database id -> record; sources: SHA-1 -> {source, page_url,
-    image_url}; pair_differences: (key, key) -> differing tiles (either order); measured: measures()'s."""
+    image_url}; pair_differences: (key, key) -> differing tiles (either order); measured: optimize.measure_all's."""
     groups = {}  # (game id, region group) -> [(print, release, region, credit)]
     for p in prints:
         r = releases.get(p["release"])

@@ -15,7 +15,7 @@
 #   <file>.json.ts beside each JSON file: TypeScript types for its content, from src/publish-types/ (the user,
 #     2026-11-23: easy to use in TypeScript projects). Every JSON file written must have one.
 #   wanted.html, wanted.json: the cartridges that need photos (src/wanted.py: its label photos measured against each
-#     image, cached in <generated>/wanted/), linked from index.html.
+#     image, src/optimize.py, cached in <generated>/measures/), linked from index.html.
 #   index.html: per platform (linked from the top, with its image count) every print with an image, by game title,
 #     with its label photos' sources.
 # Prints of a single label photo (poor fits counted) are left out, with their label photo (the user, 2026-11-15).
@@ -26,7 +26,8 @@ import argparse, html, json, os, re, shutil, sys
 import cv2
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import photos, steps, shapes, straighten, frozen, wanted
+import photos, steps, shapes, straighten, frozen, wanted, optimize
+import solve as solve_step
 import prints as prints_step
 import serials as serials_module
 
@@ -137,7 +138,7 @@ def main():
     for name, tiles in prints_step.load_pairs(os.path.join(gen, "prints", "pairs.npz"), prints_step.comparison_version()).items():
         a, b = name.split("|")[:2]
         differences[a, b] = differences[b, a] = int(tiles.sum())
-    measured = wanted.measures(gen, measure_jobs, args.workers)
+    measured = optimize.measure_all(gen, measure_jobs, {k for k, r in solved.items() if solve_step.approximate_cut(r)}, args.workers)
     wanted_list = wanted.entries(prints["prints"], has_image, solved, serials, releases, src, differences, measured)
     lens = wanted.add_lens(out_dir, wanted_list, {p["id"]: p["keys"] for p in prints["prints"]}, solved, gen, args.workers)
     steps.write_json(os.path.join(out_dir, "wanted.json"), wanted_list)
