@@ -27,7 +27,8 @@
 # wanted.json per entry: print (null for a group with none), release, game, title, system, tag (the user's, or null),
 # region, serials (the print's own as read; else the release's in its region group), credit, short, needed (good
 # photos still needed, about), the photos it has (their sources), the numbers ranked by, and search links (eBay by
-# title, Google Lens by its label photo (add_lens: published for it, LENS_DIR), Google Images by serial).
+# title, Google Lens by its label photo (add_lens: only the best print of each row of wanted.html, published in
+# LENS_DIR), Google Images by serial).
 # wanted.html: plain, for the people helping: a section per system (Game Boy, Color, Advance), linked from the top
 # with its count, and the total, listed as on index.html (the user, 2026-11-17, 2026-11-18); in each, one row per game and region group (the user, 2026-11-17: a game's prints of
 # one region group were rows that looked alike), at its best print's rank: title, serials, search links (games()).
@@ -257,12 +258,16 @@ def lens_image(job):
 
 
 def add_lens(out_dir, wanted, keys_of, solved, gen, workers):
-    """Each wanted print's label photo published (<out_dir>/LENS_DIR/<print>.jpg: lens_key's, straightened, LENS_WIDTH
-    px wide) and a Google Lens search by it added to its search links, after eBay (the user, 2026-12-01: the
-    only label photos published; see publish.py). keys_of: print id -> its label photos. Returns how many written."""
+    """For each row of wanted.html (games()), its best print's label photo published (<out_dir>/LENS_DIR/<print>.jpg:
+    lens_key's, straightened, LENS_WIDTH px wide) and a Google Lens search by it added to that print's search links,
+    after eBay (the user, 2026-12-01: the only label photos published, see publish.py; one per row, not every wanted
+    print's). wanted: best first. keys_of: print id -> its label photos. Returns how many written."""
     os.makedirs(os.path.join(out_dir, LENS_DIR), exist_ok=True)
-    jobs, found = [], {}
+    jobs, found, rows = [], {}, set()
     for e in wanted:
+        if (e["system"], e["game"], e["region"]) in rows:
+            continue
+        rows.add((e["system"], e["game"], e["region"]))
         k = e["print"] and lens_key(keys_of.get(e["print"], []), solved, gen)
         if k:
             name = f"{LENS_DIR}/{e['print']}.jpg"
@@ -293,10 +298,6 @@ def games(wanted):
         for l in e["search"]:
             if l not in row["search"]:
                 row["search"].append(l)
-    for row in rows.values():  # a row of several prints: one Google Lens link each, numbered
-        lens = [l for l in row["search"] if l["label"] == "Google Lens"]
-        if len(lens) > 1:
-            row["search"] = [{**l, "label": f"Google Lens {lens.index(l) + 1}"} if l in lens else l for l in row["search"]]
     return list(rows.values())
 
 
