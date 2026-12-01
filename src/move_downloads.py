@@ -3,6 +3,8 @@
 # entries (merged into the listing.json there). The downloaders keep saving into downloaded-photos/, so a download
 # running meanwhile never lands in an add-photos run (the user, 2026-11-12). Only photos whose listing entry is written
 # are moved (a photo still downloading has none yet), under the folder's lock (ebay_photos.locked).
+# Every photo is checked first (src/check_downloads.py: a cartridge with its serial read, else deleted), and only
+# photos checked and kept are moved.
 # Usage: move_downloads.py
 import os, sys
 
@@ -21,7 +23,7 @@ def move(downloaded=DOWNLOADED, target=TARGET):
             continue
         with locked(src):
             listing = load(os.path.join(src, "listing.json"))
-            names = [n for n in listing if os.path.exists(os.path.join(src, n))]
+            names = [n for n in listing if os.path.exists(os.path.join(src, n)) and listing[n].get("checked")]
             if not names:
                 continue
             dst = os.path.join(target, sub)
@@ -37,6 +39,10 @@ def move(downloaded=DOWNLOADED, target=TARGET):
 
 
 def main():
+    import check_downloads
+    counts = check_downloads.run()  # every download checked first (the user, 2026-12-01)
+    if counts["kept"] or counts["deleted"]:
+        print(f"check-downloads: {counts['kept']} kept, {counts['deleted']} deleted (no cartridge with its serial read)")
     moved = move()
     for sub, n in moved.items():
         print(f"{n} photos moved to {os.path.join(TARGET, sub)}/")

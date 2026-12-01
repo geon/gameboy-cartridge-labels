@@ -13,8 +13,12 @@
 #   subfolder's name and listing.json) in photo-sources.json (src/add_photos.py).
 #
 #   make move-downloads
-#   Moves the photos the eBay, Mercari and Yahoo (Jauce) downloaders saved in downloaded-photos/ to
+#   Checks the photos the downloaders saved in downloaded-photos/ (make check-downloads), then moves those kept to
 #   save-new-images-here/, with their listing.json entries, for make add-photos (src/move_downloads.py).
+#
+#   make check-downloads
+#   Checks every downloaded photo not checked yet: kept if it shows a cartridge with its serial read, else deleted
+#   (src/check_downloads.py; downloaded-photos/checked.json).
 #
 #   make all
 #   Runs every step below in order, remove-low-resolution through build (not add-photos or publish), each skipping what it has
@@ -112,7 +116,7 @@ PYTHON := .venv/bin/python
 GENERATED := $(if $(SAMPLE),generated-sample,generated)
 SAMPLE_FLAG := $(if $(SAMPLE),--sample,)
 
-.PHONY: help setup test all todo-report add-photos move-downloads remove-low-resolution read-text clean-read-text features clean-features edges clean-edges match clean-match find clean-find solve clean-solve straighten clean-straighten read-serials clean-read-serials prints clean-prints restore clean-restore select-visually-distinct clean-select-visually-distinct build clean-build publish remove-photos review-prints refreeze fit-by-hand
+.PHONY: help setup test all todo-report add-photos move-downloads check-downloads remove-low-resolution read-text clean-read-text features clean-features edges clean-edges match clean-match find clean-find solve clean-solve straighten clean-straighten read-serials clean-read-serials prints clean-prints restore clean-restore select-visually-distinct clean-select-visually-distinct build clean-build publish remove-photos review-prints refreeze fit-by-hand
 help:
 	@awk '/^#   /{line = substr($$0, 5); if (line ~ /^make / && n++) print ""; print line}' Makefile
 
@@ -128,6 +132,9 @@ add-photos:
 
 move-downloads:
 	$(PYTHON) src/move_downloads.py
+
+check-downloads:
+	$(PYTHON) src/check_downloads.py
 
 todo-report:
 	$(PYTHON) src/todo_report.py $(if $(NAME),$(NAME) --note "$(NOTE)",--page)
