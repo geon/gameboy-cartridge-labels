@@ -2,6 +2,10 @@
 // window.EB_PASS (the pass name, as ingest's: wanted2-uk), window.EB_SLOT = [i, n, ms]: this tab is tab i of n sharing
 // eBay's rate limit (shared across its country sites), searching at the start of slot i of each n × ms cycle (the
 // user, 2026-11-23: one eBay search every ms in all). window.EB_QUEUE: the queries, when loaded with the script.
+// window.EB_ALL_PHOTOS = n (the user, 2026-12-01): every photo of the first n candidates, read from their listing pages
+// (the gallery, .ux-image-carousel-item: the page's other images are other listings'), one page every 4 to 7 s after
+// the search; each candidate gets "images" (its photos' ids in the gallery's order; its search image alone if the page
+// fails).
 (function () {
 const site = window.EB_SITE, pass = window.EB_PASS || 'wanted1-' + site, key = 'EB.results.' + pass;
 const [slotI, slotN, slotMs] = window.EB_SLOT || [0, 1, 75000];
@@ -35,7 +39,21 @@ EB.search = async function (q) {
     if (plain.concat(boxed).some(o => o.image === image || o.item === item)) continue;
     (EB.CIB.test(title) ? boxed : plain).push({item, title, image});
   }
-  return plain.concat(boxed).slice(0, 10);
+  const out = plain.concat(boxed).slice(0, 10);
+  for (const it of out.slice(0, window.EB_ALL_PHOTOS || 0)) {
+    await EB.sleep(4000 + Math.random() * 3000);
+    it.images = [it.image];
+    try {
+      const p = await fetch(location.origin + '/itm/' + it.item, {credentials: 'include'});
+      if (!p.ok) { EB.pageErrors = (EB.pageErrors || 0) + 1; continue; }
+      const d = new DOMParser().parseFromString(await p.text(), 'text/html');
+      const src = [...d.querySelectorAll('.ux-image-carousel-item img')].map(i => [i.getAttribute('src'), i.getAttribute('data-src'), i.getAttribute('data-zoom-src')].join(' ')).join(' ');
+      const ids = [...new Set([...src.matchAll(/i\.ebayimg\.com\/images\/g\/([A-Za-z0-9~_-]+)\//g)].map(m => m[1]))];
+      if (ids.length) it.images = ids;
+      EB.pages = (EB.pages || 0) + 1;
+    } catch (e) { EB.pageErrors = (EB.pageErrors || 0) + 1; }
+  }
+  return out;
 };
 EB.flushed = new Set(); EB.batch = 0;
 EB.flush = function () {

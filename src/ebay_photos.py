@@ -139,8 +139,11 @@ def size(path):
 
 
 def ingest(results_file, queries_file, pass_name=None):
-    """results: {release: [{item, title, image}]}, items already filtered and ranked in the eBay tab. With a pass name,
-    a release searched before is searched again: the pass is recorded under its "passes"."""
+    """results: {release: [{item, title, image, images?}]}, items already filtered and ranked in the eBay tab; with
+    "images" (the tab's EB_ALL_PHOTOS), every photo of the listing is downloaded (ebay-<item>.jpg, then
+    ebay-<item>-<n>.jpg; "photo", "photos" in their records), each checked by check-downloads before it's moved.
+    PER_RELEASE counts listings. With a pass name, a release searched before is searched again: the pass is recorded
+    under its "passes"."""
     sources, searches = load(SOURCES), load(SEARCHES)
     query_of = {q["release"]: q for q in json.load(open(queries_file))}
     have_items = {v["listing"].rsplit("/", 1)[1] for v in sources.values()}
@@ -163,29 +166,34 @@ def ingest(results_file, queries_file, pass_name=None):
                 break
             if it["item"] in have_items:
                 continue
-            name = f"ebay-{it['item']}.jpg"
-            os.makedirs(DROP, exist_ok=True)
-            path = os.path.join(DROP, name)
-            url = f"https://i.ebayimg.com/images/g/{it['image']}/s-l1600.jpg"
-            if subprocess.run(["curl", "-sSf", "-o", path, url]).returncode != 0:
-                continue
-            time.sleep(1)
-            wh = size(path)
-            if max(wh) < MIN_SIDE:
-                os.remove(path)
-                small += 1
-                continue
-            sources[name] = {"release": res["release"], "serial": res["serial"], "query": res["query"],
-                             "listing": f"https://www.ebay.com/itm/{it['item']}", "listing_title": it["title"],
-                             "image": url, "size": wh, "fetched": today}
-            with locked(DROP):
-                listing = load(LISTING)
-                listing[name] = {"page_url": sources[name]["listing"], "image_url": url, "title_on_page": it["title"],
-                                 "searched_release": res["release"], "searched_serial": res["serial"],
-                                 "query": res["query"], "fetched": today}
-                save(LISTING, listing)
+            images = it.get("images") or [it["image"]]  # every photo of the listing (EB_ALL_PHOTOS), else its first
+            got = 0
+            for n, image in enumerate(images, 1):
+                name = f"ebay-{it['item']}.jpg" if n == 1 else f"ebay-{it['item']}-{n}.jpg"
+                os.makedirs(DROP, exist_ok=True)
+                path = os.path.join(DROP, name)
+                url = f"https://i.ebayimg.com/images/g/{image}/s-l1600.jpg"
+                if subprocess.run(["curl", "-sSf", "-o", path, url]).returncode != 0:
+                    continue
+                time.sleep(1)
+                wh = size(path)
+                if max(wh) < MIN_SIDE:
+                    os.remove(path)
+                    small += 1
+                    continue
+                photo = {} if len(images) == 1 else {"photo": n, "photos": len(images)}
+                sources[name] = {"release": res["release"], "serial": res["serial"], "query": res["query"],
+                                 "listing": f"https://www.ebay.com/itm/{it['item']}", "listing_title": it["title"],
+                                 "image": url, "size": wh, "fetched": today, **photo}
+                with locked(DROP):
+                    listing = load(LISTING)
+                    listing[name] = {"page_url": sources[name]["listing"], "image_url": url, "title_on_page": it["title"],
+                                     "searched_release": res["release"], "searched_serial": res["serial"],
+                                     "query": res["query"], "fetched": today, **photo}
+                    save(LISTING, listing)
+                got += 1
             have_items.add(it["item"])
-            kept += 1
+            kept += bool(got)
         record = {"query": res["query"], "candidates": len(res["items"]), "kept": kept, "too_small": small, "date": today}
         if pass_name is None:
             searches[res["release"]] = record
