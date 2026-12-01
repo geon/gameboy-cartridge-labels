@@ -27,7 +27,7 @@
 # wanted.json per entry: print (null for a group with none), release, game, title, system, tag (the user's, or null),
 # region, serials (the print's own as read; else the release's in its region group), credit, short, needed (good
 # photos still needed, about), the photos it has (their sources), the numbers ranked by, and search links (eBay by
-# title, Google Images by serial).
+# title, Google Lens by its label photo (add_lens: published for it, LENS_DIR), Google Images by serial).
 # wanted.html: plain, for the people helping: a section per system (Game Boy, Color, Advance), linked from the top
 # with its count, and the total, listed as on index.html (the user, 2026-11-17, 2026-11-18); in each, one row per game and region group (the user, 2026-11-17: a game's prints of
 # one region group were rows that looked alike), at its best print's rank: title, serials, search links (games()).
@@ -230,6 +230,54 @@ def search_links(release, serial_list, group):
     return [{"label": l, "url": u} for l, u in links]
 
 
+SITE = "https://geon.github.io/gameboy-cartridge-labels/"  # where make publish puts generated/publish (gh-pages)
+LENS_DIR = "label-photos"
+LENS_SIDE, LENS_QUALITY = 512, 80  # low resolution is enough for a reverse image search (the user, 2026-12-01)
+
+
+def lens_key(keys, solved, gen):
+    """The label photo to search by: of the print's usable label photos with a straightened image, the one the edge
+    models are surest of (as src/lens_photos.py picks), or None."""
+    keys = [k for k in keys if k in solved and not solve.poor_fit(solved[k])
+            and os.path.exists(os.path.join(gen, "straighten", straighten.file_name(k)))]
+    return max(keys, key=lambda k: ((solved[k].get("edge") or {}).get("label_confidence") or 0, k), default=None)
+
+
+def lens_image(job):
+    """Writes one label photo's straightened image as a small JPEG: job (source, destination). False if unreadable."""
+    import cv2
+    src, dst = job
+    img = cv2.imread(src)
+    if img is None:
+        return False
+    k = LENS_SIDE / max(img.shape[:2])
+    if k < 1:
+        img = cv2.resize(img, None, fx=k, fy=k, interpolation=cv2.INTER_AREA)
+    return cv2.imwrite(dst, img, [cv2.IMWRITE_JPEG_QUALITY, LENS_QUALITY])
+
+
+def add_lens(out_dir, wanted, keys_of, solved, gen, workers):
+    """Each wanted print's label photo published (<out_dir>/LENS_DIR/<print>.jpg: lens_key's, straightened, long side
+    LENS_SIDE px) and a Google Lens search by it added to its search links, after eBay (the user, 2026-12-01: the
+    only label photos published; see publish.py). keys_of: print id -> its label photos. Returns how many written."""
+    os.makedirs(os.path.join(out_dir, LENS_DIR), exist_ok=True)
+    jobs, found = [], {}
+    for e in wanted:
+        k = e["print"] and lens_key(keys_of.get(e["print"], []), solved, gen)
+        if k:
+            name = f"{LENS_DIR}/{e['print']}.jpg"
+            jobs.append((os.path.join(gen, "straighten", straighten.file_name(k)), os.path.join(out_dir, name)))
+            found[e["print"]] = name
+    with multiprocessing.Pool(workers) as pool:
+        ok = dict(zip((j[1] for j in jobs), pool.map(lens_image, jobs, chunksize=16)))
+    for e in wanted:
+        name = found.get(e["print"])
+        if name and ok.get(os.path.join(out_dir, name)):
+            url = "https://lens.google.com/uploadbyurl?" + urllib.parse.urlencode({"url": SITE + urllib.parse.quote(name)})
+            e["search"].insert(1, {"label": "Google Lens", "url": url})
+    return sum(ok.values())
+
+
 def games(wanted):
     """The wanted entries as rows, one per game and region group, at its best print's place: title (the best print's),
     system, region, serials (all its prints', best first), search links, prints."""
@@ -245,6 +293,10 @@ def games(wanted):
         for l in e["search"]:
             if l not in row["search"]:
                 row["search"].append(l)
+    for row in rows.values():  # a row of several prints: one Google Lens link each, numbered
+        lens = [l for l in row["search"] if l["label"] == "Google Lens"]
+        if len(lens) > 1:
+            row["search"] = [{**l, "label": f"Google Lens {lens.index(l) + 1}"} if l in lens else l for l in row["search"]]
     return list(rows.values())
 
 

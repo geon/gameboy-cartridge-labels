@@ -16,7 +16,7 @@ export interface Source {
 }
 
 export interface SearchLink {
-  /** e.g. "eBay", "Google Images: AGB-AAKJ-JPN". */
+  /** e.g. "eBay", "Google Lens" (by the print's label photo, published in label-photos/), "Google Images: AGB-AAKJ-JPN". */
   label: string;
   url: string;
 }
