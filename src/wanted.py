@@ -232,7 +232,7 @@ def search_links(release, serial_list, group):
 
 SITE = "https://geon.github.io/gameboy-cartridge-labels/"  # where make publish puts generated/publish (gh-pages)
 LENS_DIR = "label-photos"
-LENS_SIDE, LENS_QUALITY = 512, 80  # low resolution is enough for a reverse image search (the user, 2026-12-01)
+LENS_WIDTH, LENS_QUALITY = 300, 80  # low resolution is enough for a reverse image search (the user, 2026-12-01)
 
 
 def lens_key(keys, solved, gen):
@@ -250,15 +250,15 @@ def lens_image(job):
     img = cv2.imread(src)
     if img is None:
         return False
-    k = LENS_SIDE / max(img.shape[:2])
+    k = LENS_WIDTH / img.shape[1]
     if k < 1:
         img = cv2.resize(img, None, fx=k, fy=k, interpolation=cv2.INTER_AREA)
     return cv2.imwrite(dst, img, [cv2.IMWRITE_JPEG_QUALITY, LENS_QUALITY])
 
 
 def add_lens(out_dir, wanted, keys_of, solved, gen, workers):
-    """Each wanted print's label photo published (<out_dir>/LENS_DIR/<print>.jpg: lens_key's, straightened, long side
-    LENS_SIDE px) and a Google Lens search by it added to its search links, after eBay (the user, 2026-12-01: the
+    """Each wanted print's label photo published (<out_dir>/LENS_DIR/<print>.jpg: lens_key's, straightened, LENS_WIDTH
+    px wide) and a Google Lens search by it added to its search links, after eBay (the user, 2026-12-01: the
     only label photos published; see publish.py). keys_of: print id -> its label photos. Returns how many written."""
     os.makedirs(os.path.join(out_dir, LENS_DIR), exist_ok=True)
     jobs, found = [], {}
