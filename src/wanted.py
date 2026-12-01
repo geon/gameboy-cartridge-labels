@@ -26,9 +26,10 @@
 #   lowest resolution among them (photo px per mm at the label).
 # wanted.json per entry: print (null for a group with none), release, game, title, system, tag (the user's, or null),
 # region, serials (the print's own as read; else the release's in its region group), credit, short, needed (good
-# photos still needed, about), the photos it has (their sources), the numbers ranked by, and search links (eBay by
-# title, Google Lens by its label photo (add_lens: only the best print of each row of wanted.html, published in
-# LENS_DIR), Google Images by serial).
+# photos still needed, about), the photos it has (their sources), the numbers ranked by, and search links: Google Lens
+# by its label photo, only for the best print of each row of wanted.html (add_lens, published in LENS_DIR; the
+# user, 2026-12-01: Lens does better than the eBay search by title and Google Images by serial, removed); none for the
+# others, nor for a group with no print.
 # wanted.html: plain, for the people helping: a section per system (Game Boy, Color, Advance), linked from the top
 # with its count, and the total, listed as on index.html (the user, 2026-11-17, 2026-11-18); in each, one row per game and region group (the user, 2026-11-17: a game's prints of
 # one region group were rows that looked alike), at its best print's rank: title, serials, search links (games()).
@@ -203,7 +204,7 @@ def entry(pid, r, group, serial_list, c, tag, agree, res, srcs):
     return {"print": pid, "release": r["id"], "game": r.get("gameId") or r["id"], "title": r["title"],
             "system": r["system"], "tag": tag, "region": group, "serials": serial_list, "credit": round(c, 2),
             "short": short, "needed": max(1, math.ceil(short - 1e-9)), "photos": len(srcs), "agree": agree, "px_per_mm": res,
-            "sources": srcs, "search": search_links(r, serial_list, group)}
+            "sources": srcs, "search": []}
 
 
 def agreeing(keys, reads, pair_differences):
@@ -220,15 +221,6 @@ def rank(keys, solved, reads, pair_differences):
     then the lowest resolution among them. Also used by review-prints for its same-serial groups."""
     return (needed(keys, solved), agreeing(keys, reads, pair_differences) is not True,
             -min(px_per_mm(solved[k]) for k in keys))
-
-
-def search_links(release, serial_list, group):
-    query = " ".join(w for w in (ebay_photos.query_title(ebay_photos.search_title(release)), ebay_photos.SYSTEM[release["system"]],
-                                 {"JPN": "Japan", "EUR": "PAL"}.get(group, ""), "cartridge") if w)
-    links = [("eBay", "https://www.ebay.com/sch/i.html?" + urllib.parse.urlencode({"_nkw": query}))]
-    links += [(f"Google Images: {s}", "https://www.google.com/search?" + urllib.parse.urlencode({"tbm": "isch", "q": f'"{s}"'}))
-              for s in serial_list]
-    return [{"label": l, "url": u} for l, u in links]
 
 
 SITE = "https://geon.github.io/gameboy-cartridge-labels/"  # where make publish puts generated/publish (gh-pages)
@@ -259,8 +251,7 @@ def lens_image(job):
 
 def add_lens(out_dir, wanted, keys_of, solved, gen, workers):
     """For each row of wanted.html (games()), its best print's label photo published (<out_dir>/LENS_DIR/<print>.jpg:
-    lens_key's, straightened, LENS_WIDTH px wide) and a Google Lens search by it added to that print's search links,
-    after eBay (the user, 2026-12-01: the only label photos published, see publish.py; one per row, not every wanted
+    lens_key's, straightened, LENS_WIDTH px wide) and a Google Lens search by it as that print's search link (the user, 2026-12-01: the only label photos published, see publish.py; one per row, not every wanted
     print's). wanted: best first. keys_of: print id -> its label photos. Returns how many written."""
     os.makedirs(os.path.join(out_dir, LENS_DIR), exist_ok=True)
     jobs, found, rows = [], {}, set()
@@ -279,7 +270,7 @@ def add_lens(out_dir, wanted, keys_of, solved, gen, workers):
         name = found.get(e["print"])
         if name and ok.get(os.path.join(out_dir, name)):
             url = "https://lens.google.com/uploadbyurl?" + urllib.parse.urlencode({"url": SITE + urllib.parse.quote(name)})
-            e["search"].insert(1, {"label": "Google Lens", "url": url})
+            e["search"].append({"label": "Google Lens", "url": url})
     return sum(ok.values())
 
 
