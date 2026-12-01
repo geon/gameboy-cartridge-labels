@@ -18,7 +18,8 @@
 #
 #   make check-downloads
 #   Checks every downloaded photo not checked yet: kept if it shows a cartridge with its serial read, else deleted
-#   (src/check_downloads.py; downloaded-photos/checked.json).
+#   (src/check_downloads.py; downloaded-photos/checked.json). With WATCH=1 it keeps checking new downloads as they
+#   come, alongside the downloaders.
 #
 #   make all
 #   Runs every step below in order, remove-low-resolution through build (not add-photos or publish), each skipping what it has
@@ -134,7 +135,7 @@ move-downloads:
 	$(PYTHON) src/move_downloads.py
 
 check-downloads:
-	$(PYTHON) src/check_downloads.py
+	$(PYTHON) src/check_downloads.py $(if $(WATCH),--watch,)
 
 todo-report:
 	$(PYTHON) src/todo_report.py $(if $(NAME),$(NAME) --note "$(NOTE)",--page)

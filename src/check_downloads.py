@@ -12,8 +12,11 @@
 # Every photo checked is recorded in downloaded-photos/checked.json: {"<folder>/<file>": {"date", "sha1", "kept",
 # "serials", "why"}}; a photo is checked once (by folder and file name and its SHA-1). Its edges and text are worked
 # out in generated/check-downloads/ (cache, by SHA-1).
-# Usage: check_downloads.py [--workers N]
-import argparse, contextlib, datetime, hashlib, io, json, os, sys
+# With --watch (make check-downloads WATCH=1), it keeps checking new downloads as they come, alongside the downloaders
+# (the user, 2026-12-01: the check takes about 5 s a photo with 4 workers, the downloads 1-8 s each), so make
+# move-downloads finds them checked.
+# Usage: check_downloads.py [--workers N] [--watch]
+import argparse, contextlib, datetime, hashlib, io, json, os, sys, time
 from multiprocessing import Pool
 import numpy as np
 
@@ -22,6 +25,7 @@ import photos, steps, serials, find, solve, edges, outlines, read_text
 from ebay_photos import DOWNLOADED, load, locked, save
 
 RECORD = os.path.join(DOWNLOADED, "checked.json")
+WATCH_S = 30
 WORK = os.path.join("generated", "check-downloads")
 _release_of = None
 
@@ -134,9 +138,15 @@ def run(workers=4, downloaded=DOWNLOADED, work=WORK):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--watch", action="store_true", help="keep checking new downloads as they come (every WATCH_S s)")
     args = ap.parse_args()
-    counts = run(args.workers)
-    print(f"check-downloads: {counts['kept']} kept, {counts['deleted']} deleted (no cartridge with its serial read)")
+    while True:
+        counts = run(args.workers)
+        if counts["kept"] or counts["deleted"] or not args.watch:
+            print(f"check-downloads: {counts['kept']} kept, {counts['deleted']} deleted (no cartridge with its serial read)", flush=True)
+        if not args.watch:
+            break
+        time.sleep(WATCH_S)
 
 
 if __name__ == "__main__":
