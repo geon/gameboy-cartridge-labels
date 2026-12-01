@@ -118,7 +118,9 @@ def queries(releases, pass_name=None, short=False):
 
 
 def ingest(results_file, queries_file, pass_name=None):
-    """results: {release: [{id, title, image (the path after auctions.c.yimg.jp/), w, h}]}, filtered in the tab. With
+    """results: {release: [{id, title, image (the path after auctions.c.yimg.jp/), w, h, images?}]}, filtered in the
+    tab; with "images" (JC_ALL_PHOTOS) every photo of the listing is downloaded (yahoo-<id>-<n>.jpg after the first),
+    each checked by check-downloads before it's moved. With
     a pass name, a release searched before is searched again: the pass is recorded under its "passes"."""
     sources, searches = load(SOURCES), load(SEARCHES)
     query_of = {q["release"]: q for q in json.load(open(queries_file))}
@@ -138,31 +140,38 @@ def ingest(results_file, queries_file, pass_name=None):
                 break
             if it["id"] in have:
                 continue
-            if max(it.get("w") or 0, it.get("h") or 0) < MIN_SIDE:
-                small += 1
-                continue
-            name = f"yahoo-{it['id']}.jpg"
-            os.makedirs(DROP, exist_ok=True)
-            path = os.path.join(DROP, name)
-            if subprocess.run(["curl", "-sSf", "-o", path, PROXY + it["image"]]).returncode != 0:
-                continue
-            time.sleep(1)
-            wh = size(path)
-            if max(wh) < MIN_SIDE:
-                os.remove(path)
+            if not it.get("images") and max(it.get("w") or 0, it.get("h") or 0) < MIN_SIDE:
                 small += 1
                 continue
             page_url = f"https://page.auctions.yahoo.co.jp/jp/auction/{it['id']}"
-            image_url = "https://auctions.c.yimg.jp/" + it["image"]
-            sources[name] = {"release": release, "serial": q["serial"], "query": q["query"], "auction": it["id"],
-                             "listing": page_url, "via": f"https://www.jauce.com/auction/{it['id']}",
-                             "listing_title": it["title"], "image": image_url, "size": wh, "fetched": today}
-            with locked(DROP):
-                listing = load(LISTING)
-                listing[name] = {"page_url": page_url, "image_url": image_url, "title_on_page": it["title"],
-                                 "via": sources[name]["via"], "searched_release": release,
-                                 "searched_serial": q["serial"], "query": q["query"], "fetched": today}
-                save(LISTING, listing)
+            images = it.get("images") or [it["image"]]  # every photo of the listing (JC_ALL_PHOTOS), else its first
+            got = 0
+            for n, image in enumerate(images, 1):
+                name = f"yahoo-{it['id']}.jpg" if n == 1 else f"yahoo-{it['id']}-{n}.jpg"
+                os.makedirs(DROP, exist_ok=True)
+                path = os.path.join(DROP, name)
+                if subprocess.run(["curl", "-sSf", "-o", path, PROXY + image]).returncode != 0:
+                    continue
+                time.sleep(1)
+                wh = size(path)
+                if max(wh) < MIN_SIDE:
+                    os.remove(path)
+                    small += 1
+                    continue
+                image_url = "https://auctions.c.yimg.jp/" + image
+                photo = {} if len(images) == 1 else {"photo": n, "photos": len(images)}
+                sources[name] = {"release": release, "serial": q["serial"], "query": q["query"], "auction": it["id"],
+                                 "listing": page_url, "via": f"https://www.jauce.com/auction/{it['id']}",
+                                 "listing_title": it["title"], "image": image_url, "size": wh, "fetched": today, **photo}
+                with locked(DROP):
+                    listing = load(LISTING)
+                    listing[name] = {"page_url": page_url, "image_url": image_url, "title_on_page": it["title"],
+                                     "via": sources[name]["via"], "searched_release": release,
+                                     "searched_serial": q["serial"], "query": q["query"], "fetched": today, **photo}
+                    save(LISTING, listing)
+                got += 1
+            if not got:
+                continue
             have.add(it["id"])
             kept += 1
         record = {"query": q["query"], "candidates": len(items), "kept": kept, "too_small": small, "date": today}

@@ -3,6 +3,8 @@
 // (the tab must have passed Jauce's "Loading..." cookie page once, by one search typed in its own search box); 404 with
 // "No results found." is zero results. Results: {release: [{id, title, image (the path after auctions.c.yimg.jp/), w, h}]},
 // at most 10, boxed listings (box, manual, unopened) last; batches downloaded as jauce-<pass>-batch-<n>.json.
+// window.JC_ALL_PHOTOS = n (the user, 2026-12-01): the first n results also get "images", every photo of the listing
+// (its page, one every 4 to 6 s).
 (function () {
 const pass = window.JC_PASS, key = 'JC.results.' + pass;
 const JC = window.JC = {pass, results: {}, queue: [], running: false, done: 0};
@@ -32,7 +34,19 @@ JC.search = async function (q) {
     if (plain.concat(boxed).some(o => o.id === id)) continue;
     (JC.BOXED.test(t) ? boxed : plain).push({id, title, image, w: +wh[1] || 0, h: +wh[2] || 0});
   }
-  return plain.concat(boxed).slice(0, 10);
+  const out = plain.concat(boxed).slice(0, 10);
+  for (const it of out.slice(0, window.JC_ALL_PHOTOS || 0)) {  // every photo, from the listing page (as listing_photos_tab.js)
+    await JC.sleep(4000 + Math.random() * 2000);
+    try {
+      const p = await fetch('/auction/' + it.id, {credentials: 'include'});
+      if (!p.ok) { JC.pageErrors = (JC.pageErrors || 0) + 1; continue; }
+      const h = await p.text();
+      it.images = [...new Set((h.match(/auctions\.c\.yimg\.jp\/images\.auctions\.yahoo\.co\.jp\/image\/[^"'?\s)\\]+/g) || []))]
+        .map(u => u.split('auctions.c.yimg.jp/')[1]);
+      JC.pages = (JC.pages || 0) + 1;
+    } catch (e) { JC.pageErrors = (JC.pageErrors || 0) + 1; }
+  }
+  return out;
 };
 JC.flushed = new Set(); JC.batch = 0;
 JC.flush = function () {

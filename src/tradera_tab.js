@@ -3,6 +3,8 @@
 // &itemStatus=Sold) is fetched, its Next.js flight data (the strings of self.__next_f.push([1, "..."]), each decoded
 // as JSON) joined, and its "items":[...] array read: at most 60 items each, the fields ingest uses. Filtering is
 // done in ingest. One release every 8 to 12 s; batches downloaded as tradera-<pass>-batch-<n>.json every 2 minutes.
+// window.TR_ALL_PHOTOS = n (the user, 2026-12-01): the first n items also get "images" (every photo's path after
+// img.tradera.net/images/), from their listing pages, one every 4 to 6 s.
 (function () {
 const pass = window.TR_PASS, key = 'TR.results.' + pass;
 const TR = window.TR = {pass, results: {}, queue: [], running: false, done: 0};
@@ -26,13 +28,30 @@ TR.page = async function (url) {
   return (items || []).slice(0, 60).map(v => ({itemId: v.itemId, categoryId: v.categoryId, shortDescription: v.shortDescription,
     itemUrl: v.itemUrl, imageUrlTemplate: v.imageUrlTemplate, imageWidth: v.imageWidth, imageHeight: v.imageHeight, isActive: v.isActive}));
 };
+TR.photos = async function (id) {  // every photo of a listing, from its page (as listing_photos_tab.js)
+  const r = await fetch('/item/0/' + id + '/x', {credentials: 'include'});
+  if (!r.ok) return null;
+  const t = [...(await r.text()).matchAll(/self\.__next_f\.push\(\[1,("(?:[^"\\]|\\.)*")\]\)/g)].map(m => JSON.parse(m[1])).join('');
+  const m = t.indexOf('"itemMainImageTemplate"');
+  if (m < 0) return null;
+  const a = t.indexOf('"images":[', m);
+  let d = 0, j = a + 9;
+  for (; j < t.length; j++) { const c = t[j]; if (c === '[') d++; else if (c === ']') { d--; if (!d) break; } }
+  return JSON.parse(t.slice(a + 9, j + 1)).map(x => (x.fullSize || x.normal || '').split('img.tradera.net/images/')[1]).filter(Boolean);
+};
 TR.search = async function (q) {
   const base = '/search?q=' + encodeURIComponent(q.query);
   const active = await TR.page(base);
   await TR.sleep(3000);
   const sold = await TR.page(base + '&itemStatus=Sold');
   const seen = new Set(active.map(v => v.itemId));
-  return active.concat(sold.filter(v => !seen.has(v.itemId)));
+  const out = active.concat(sold.filter(v => !seen.has(v.itemId)));
+  for (const v of out.slice(0, window.TR_ALL_PHOTOS || 0)) {
+    await TR.sleep(4000 + Math.random() * 2000);
+    try { const ph = await TR.photos(v.itemId); if (ph && ph.length) v.images = ph; TR.pages = (TR.pages || 0) + 1; }
+    catch (e) { TR.pageErrors = (TR.pageErrors || 0) + 1; }
+  }
+  return out;
 };
 TR.flushed = new Set(); TR.batch = 0;
 TR.flush = function () {

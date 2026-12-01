@@ -73,32 +73,50 @@ SEARCHES = os.path.join(OUT, "blocket-searches.json")
 SEARCH = "https://www.blocket.se/recommerce/forsale/search?q={q}"
 
 
+def listing_photos(v):
+    """Every photo of a listing (the user, 2026-12-01), from its page (plain curl): their URLs at WIDTH, in the page's
+    order (item/<id>/<uuid>, each once); its search image alone if the page fails or shows none."""
+    page = subprocess.run(["curl", "-sS", v["url"]], capture_output=True, text=True)
+    time.sleep(2)
+    uuids = list(dict.fromkeys(re.findall(rf"images\.blocketcdn\.se/dynamic/\w+/item/{v['id']}/([0-9a-f-]{{36}})", page.stdout)))
+    if page.returncode or not uuids:
+        return [v["image"].replace("/dynamic/default/", f"/dynamic/{WIDTH}/")]
+    return [f"https://images.blocketcdn.se/dynamic/{WIDTH}/item/{v['id']}/{u}" for u in uuids]
+
+
 def fetch(v, sources, today, extra=None):
-    """Downloads one listing's first photo: "kept", "small" or "failed"; records it in sources (not saved)."""
-    name = f"blocket-{v['id']}.jpg"
-    image_url = v["image"].replace("/dynamic/default/", f"/dynamic/{WIDTH}/")
-    os.makedirs(DROP, exist_ok=True)
-    path = os.path.join(DROP, name)
-    if subprocess.run(["curl", "-sSf", "-o", path, image_url], stderr=subprocess.DEVNULL).returncode != 0:
-        if os.path.exists(path):
+    """Downloads every photo of one listing (listing_photos: blocket-<id>.jpg, then blocket-<id>-<n>.jpg), each checked
+    by check-downloads before it's moved: "kept" (any kept), "small" or "failed"; records them in sources (not saved)."""
+    urls = listing_photos(v)
+    results = []
+    for n, image_url in enumerate(urls, 1):
+        name = f"blocket-{v['id']}.jpg" if n == 1 else f"blocket-{v['id']}-{n}.jpg"
+        photo = {} if len(urls) == 1 else {"photo": n, "photos": len(urls)}
+        os.makedirs(DROP, exist_ok=True)
+        path = os.path.join(DROP, name)
+        if subprocess.run(["curl", "-sSf", "-o", path, image_url], stderr=subprocess.DEVNULL).returncode != 0:
+            if os.path.exists(path):
+                os.remove(path)
+            results.append("failed")
+            continue
+        time.sleep(1)
+        wh = size(path)
+        record = {"listing": v["url"], "listing_title": v["title"], "image": image_url, "size": wh,
+                  "search": v["search"], **(extra or {}), "fetched": today, **photo}
+        if max(wh) < MIN_SIDE:
             os.remove(path)
-        return "failed"
-    time.sleep(1)
-    wh = size(path)
-    record = {"listing": v["url"], "listing_title": v["title"], "image": image_url, "size": wh,
-              "search": v["search"], **(extra or {}), "fetched": today}
-    if max(wh) < MIN_SIDE:
-        os.remove(path)
-        sources[name] = {**record, "too_small": True}
-        return "small"
-    sources[name] = record
-    with locked(DROP):
-        listing = load(LISTING)
-        listing[name] = {"page_url": v["url"], "image_url": image_url, "title_on_page": v["title"],
-                         **({"searched_release": extra["release"], "searched_serial": extra["serial"], "query": extra["query"]}
-                            if extra else {}), "fetched": today}
-        save(LISTING, listing)
-    return "kept"
+            sources[name] = {**record, "too_small": True}
+            results.append("small")
+            continue
+        sources[name] = record
+        with locked(DROP):
+            listing = load(LISTING)
+            listing[name] = {"page_url": v["url"], "image_url": image_url, "title_on_page": v["title"],
+                             **({"searched_release": extra["release"], "searched_serial": extra["serial"], "query": extra["query"]}
+                                if extra else {}), "fetched": today, **photo}
+            save(LISTING, listing)
+        results.append("kept")
+    return "kept" if "kept" in results else "small" if "small" in results else "failed"
 
 
 def search(queries_file):

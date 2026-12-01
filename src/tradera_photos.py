@@ -99,35 +99,44 @@ def search_queries(releases, pass_name, searches):
 
 
 def fetch(v, sources, today, extra=None):
-    """Downloads one listing's first photo: "kept", "small" or "failed"; records it in sources (not saved)."""
-    name = f"tradera-{v['itemId']}.jpg"
-    image_url = v["imageUrlTemplate"].replace("{format}", "images")
-    os.makedirs(DROP, exist_ok=True)
-    path = os.path.join(DROP, name)
-    ok = subprocess.run(["curl", "-sSf", "-A", "Mozilla/5.0", "-o", path, image_url],
-                        stderr=subprocess.DEVNULL).returncode == 0
-    time.sleep(1)
-    if not ok:
-        if os.path.exists(path):
+    """Downloads one listing's photos: every one in "images" (tradera_tab.js's TR_ALL_PHOTOS: tradera-<id>.jpg, then
+    tradera-<id>-<n>.jpg), else its first: "kept" (any kept), "small" or "failed"; records them in sources (not
+    saved)."""
+    urls = ["https://img.tradera.net/images/" + p for p in v["images"]] if v.get("images") else \
+        [v["imageUrlTemplate"].replace("{format}", "images")]
+    results = []
+    for n, image_url in enumerate(urls, 1):
+        name = f"tradera-{v['itemId']}.jpg" if n == 1 else f"tradera-{v['itemId']}-{n}.jpg"
+        photo = {} if len(urls) == 1 else {"photo": n, "photos": len(urls)}
+        os.makedirs(DROP, exist_ok=True)
+        path = os.path.join(DROP, name)
+        ok = subprocess.run(["curl", "-sSf", "-A", "Mozilla/5.0", "-o", path, image_url],
+                            stderr=subprocess.DEVNULL).returncode == 0
+        time.sleep(1)
+        if not ok:
+            if os.path.exists(path):
+                os.remove(path)
+            print("failed", v["itemId"], image_url, flush=True)
+            results.append("failed")
+            continue
+        wh = size(path)
+        record = {"item": v["itemId"], "category": v["categoryId"], "listing": v["itemUrl"],
+                  "listing_title": v["shortDescription"], "image": image_url, "size": wh,
+                  "cib": is_cib(v["shortDescription"]), **(extra or {}), "fetched": today, **photo}
+        if max(wh) < MIN_SIDE:
             os.remove(path)
-        print("failed", v["itemId"], image_url, flush=True)
-        return "failed"
-    wh = size(path)
-    record = {"item": v["itemId"], "category": v["categoryId"], "listing": v["itemUrl"],
-              "listing_title": v["shortDescription"], "image": image_url, "size": wh,
-              "cib": is_cib(v["shortDescription"]), **(extra or {}), "fetched": today}
-    if max(wh) < MIN_SIDE:
-        os.remove(path)
-        sources[name] = {**record, "too_small": True}
-        return "small"
-    sources[name] = record
-    with locked(DROP):
-        listing = load(LISTING)
-        listing[name] = {"page_url": v["itemUrl"], "image_url": image_url, "title_on_page": v["shortDescription"],
-                         "category": v["categoryId"], **({"searched_release": extra["release"], "searched_serial": extra["serial"],
-                                                          "query": extra["query"]} if extra else {}), "fetched": today}
-        save(LISTING, listing)
-    return "kept"
+            sources[name] = {**record, "too_small": True}
+            results.append("small")
+            continue
+        sources[name] = record
+        with locked(DROP):
+            listing = load(LISTING)
+            listing[name] = {"page_url": v["itemUrl"], "image_url": image_url, "title_on_page": v["shortDescription"],
+                             "category": v["categoryId"], **({"searched_release": extra["release"], "searched_serial": extra["serial"],
+                                                              "query": extra["query"]} if extra else {}), "fetched": today, **photo}
+            save(LISTING, listing)
+        results.append("kept")
+    return "kept" if "kept" in results else "small" if "small" in results else "failed"
 
 
 def download(listings_file):
@@ -171,7 +180,7 @@ def ingest(results_file, queries_file):
                 break
             if f"tradera-{v['itemId']}.jpg" in have:
                 continue
-            if max(v.get("imageWidth") or 0, v.get("imageHeight") or 0) and max(v["imageWidth"], v["imageHeight"]) < MIN_SIDE:
+            if not v.get("images") and max(v.get("imageWidth") or 0, v.get("imageHeight") or 0) and max(v["imageWidth"], v["imageHeight"]) < MIN_SIDE:
                 small += 1
                 continue
             r = fetch(v, sources, today, {"release": release, "serial": q["serial"], "query": q["query"]})

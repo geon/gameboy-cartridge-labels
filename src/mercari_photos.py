@@ -35,7 +35,8 @@ SOURCES = os.path.join(OUT, "mercari-sources.json")
 SEARCHES = os.path.join(OUT, "mercari-searches.json")
 PER_RELEASE = 5
 MIN_SIDE = 1200
-PHOTO = "https://u-mercari-images.mercdn.net/photos/{id}_1.jpg"
+PHOTO = "https://u-mercari-images.mercdn.net/photos/{id}_{n}.jpg"  # a listing's photos numbered from 1 (403 past the last)
+MAX_PHOTOS = 12
 
 
 def queries(releases, pass_name):
@@ -50,7 +51,9 @@ def queries(releases, pass_name):
 
 
 def ingest(results_file, queries_file):
-    """results: {release: [{id, title}]}, filtered in the tab."""
+    """results: {release: [{id, title}]}, filtered in the tab. Every photo of each listing is downloaded (the user,
+    2026-12-01): mercari-<id>.jpg, then mercari-<id>-<n>.jpg, until the first number missing; each checked by
+    check-downloads before it's moved. PER_RELEASE counts listings."""
     sources, searches = load(SOURCES), load(SEARCHES)
     query_of = {q["release"]: q for q in json.load(open(queries_file))}
     have = {v["item"] for v in sources.values()}
@@ -66,32 +69,38 @@ def ingest(results_file, queries_file):
             if it["id"] in have:
                 continue
             have.add(it["id"])
-            name = f"mercari-{it['id']}.jpg"
             page_url = f"https://www.mercari.com/us/item/{it['id']}/"
-            image_url = PHOTO.format(id=it["id"])
-            os.makedirs(DROP, exist_ok=True)
-            path = os.path.join(DROP, name)
-            ok = subprocess.run(["curl", "-sSf", "-A", "Mozilla/5.0", "-o", path, image_url],
-                                stderr=subprocess.DEVNULL).returncode == 0
-            time.sleep(1)
-            wh = size(path) if ok else [0, 0]
-            if max(wh) < MIN_SIDE:
-                if os.path.exists(path):
+            got = 0
+            for n in range(1, MAX_PHOTOS + 1):  # every photo of the listing: _1, _2, ... until the first missing
+                name = f"mercari-{it['id']}.jpg" if n == 1 else f"mercari-{it['id']}-{n}.jpg"
+                image_url = PHOTO.format(id=it["id"], n=n)
+                os.makedirs(DROP, exist_ok=True)
+                path = os.path.join(DROP, name)
+                ok = subprocess.run(["curl", "-sSf", "-A", "Mozilla/5.0", "-o", path, image_url],
+                                    stderr=subprocess.DEVNULL).returncode == 0
+                time.sleep(1)
+                if not ok:
+                    if os.path.exists(path):
+                        os.remove(path)
+                    break
+                wh = size(path)
+                if max(wh) < MIN_SIDE:
                     os.remove(path)
-                small += 1
-                sources[name] = {"release": release, "item": it["id"], "listing": page_url, "size": wh,
-                                 "too_small": True, "fetched": today}
-                continue
-            sources[name] = {"release": release, "serial": q["serial"], "query": q["query"], "item": it["id"],
-                             "listing": page_url, "listing_title": it["title"], "image": image_url, "size": wh,
-                             "fetched": today}
-            with locked(DROP):
-                listing = load(LISTING)
-                listing[name] = {"page_url": page_url, "image_url": image_url, "title_on_page": it["title"],
-                                 "searched_release": release, "searched_serial": q["serial"], "query": q["query"],
-                                 "fetched": today}
-                save(LISTING, listing)
-            kept += 1
+                    small += 1
+                    sources[name] = {"release": release, "item": it["id"], "listing": page_url, "size": wh,
+                                     "too_small": True, "fetched": today, "photo": n}
+                    continue
+                sources[name] = {"release": release, "serial": q["serial"], "query": q["query"], "item": it["id"],
+                                 "listing": page_url, "listing_title": it["title"], "image": image_url, "size": wh,
+                                 "fetched": today, "photo": n}
+                with locked(DROP):
+                    listing = load(LISTING)
+                    listing[name] = {"page_url": page_url, "image_url": image_url, "title_on_page": it["title"],
+                                     "searched_release": release, "searched_serial": q["serial"], "query": q["query"],
+                                     "fetched": today, "photo": n}
+                    save(LISTING, listing)
+                got += 1
+            kept += bool(got)
         searches.setdefault(release, {})[q["pass"]] = {"query": q["query"], "candidates": len(items), "kept": kept,
                                                         "too_small": small, "date": today}
         save(SOURCES, sources)
