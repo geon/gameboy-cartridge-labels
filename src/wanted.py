@@ -239,22 +239,31 @@ def lens_key(keys, solved, gen):
     return max(keys, key=lambda k: ((solved[k].get("edge") or {}).get("label_confidence") or 0, k), default=None)
 
 
+def lens_size(shape):
+    """A Lens image's width and height in px: the label (shapes.LABEL_MM) LENS_WIDTH px wide."""
+    lw, lh = shapes.LABEL_MM[shape]
+    return [LENS_WIDTH, round(lh * LENS_WIDTH / lw)]
+
+
 def lens_image(job):
-    """Writes one label photo's straightened image as a small JPEG: job (source, destination). False if unreadable."""
+    """Writes one label photo's straightened image cropped to the label (shapes.LABEL_MM, nothing more: the user,
+    2026-12-01) as a small JPEG, lens_size: job (source, destination, shape). False if unreadable."""
     import cv2
-    src, dst = job
+    src, dst, shape = job
     img = cv2.imread(src)
     if img is None:
         return False
-    k = LENS_WIDTH / img.shape[1]
-    if k < 1:
-        img = cv2.resize(img, None, fx=k, fy=k, interpolation=cv2.INTER_AREA)
-    return cv2.imwrite(dst, img, [cv2.IMWRITE_JPEG_QUALITY, LENS_QUALITY])
+    lw, lh = shapes.LABEL_MM[shape]
+    m = round(straighten.MARGIN * straighten.PX_PER_MM)
+    img = img[m:m + round(lh * straighten.PX_PER_MM), m:m + round(lw * straighten.PX_PER_MM)]
+    return cv2.imwrite(dst, cv2.resize(img, tuple(lens_size(shape)), interpolation=cv2.INTER_AREA),
+                       [cv2.IMWRITE_JPEG_QUALITY, LENS_QUALITY])
 
 
 def add_lens(out_dir, wanted, keys_of, solved, gen, workers):
     """For each row of wanted.html (games()), its best print's label photo published (<out_dir>/LENS_DIR/<print>.jpg:
-    lens_key's, straightened, LENS_WIDTH px wide) and a Google Lens search by it as that print's search link (the user, 2026-12-01: the only label photos published, see publish.py; one per row, not every wanted
+    lens_key's, straightened, cropped to the label, LENS_WIDTH px wide) and a Google Lens search by it as that print's
+    search link (the user, 2026-12-01: the only label photos published, see publish.py; one per row, not every wanted
     print's). wanted: best first. keys_of: print id -> its label photos. Returns how many written."""
     os.makedirs(os.path.join(out_dir, LENS_DIR), exist_ok=True)
     jobs, found, rows = [], {}, set()
@@ -265,28 +274,29 @@ def add_lens(out_dir, wanted, keys_of, solved, gen, workers):
         k = e["print"] and lens_key(keys_of.get(e["print"], []), solved, gen)
         if k:
             name = f"{LENS_DIR}/{e['print']}.jpg"
-            jobs.append((os.path.join(gen, "straighten", straighten.file_name(k)), os.path.join(out_dir, name)))
-            found[e["print"]] = name
+            jobs.append((os.path.join(gen, "straighten", straighten.file_name(k)), os.path.join(out_dir, name), solved[k]["shape"]))
+            found[e["print"]] = name, lens_size(solved[k]["shape"])
     with multiprocessing.Pool(workers) as pool:
         ok = dict(zip((j[1] for j in jobs), pool.map(lens_image, jobs, chunksize=16)))
     for e in wanted:
-        name = found.get(e["print"])
+        name, size = found.get(e["print"], (None, None))
         if name and ok.get(os.path.join(out_dir, name)):
             url = "https://lens.google.com/uploadbyurl?" + urllib.parse.urlencode({"url": SITE + urllib.parse.quote(name)})
             e["search"].append({"label": "Google Lens", "url": url})
-            e["lens_image"] = name
+            e["lens_image"], e["lens_size"] = name, size
     return sum(ok.values())
 
 
 def games(wanted):
     """The wanted entries as rows, one per game and region group, at its best print's place: title (the best print's),
-    system, region, serials (all its prints', best first), search links, prints, lens_image (its best print's, or None)."""
+    system, region, serials (all its prints', best first), search links, prints, lens_image and lens_size (its best print's, or None)."""
     rows = {}
     for e in wanted:
         row = rows.setdefault((e["system"], e["game"], e["region"]),
                               {"title": e["title"], "system": e["system"], "region": e["region"], "serials": [],
-                               "search": [], "prints": [], "lens_image": None})
-        row["lens_image"] = row["lens_image"] or e.get("lens_image")
+                               "search": [], "prints": [], "lens_image": None, "lens_size": None})
+        if not row["lens_image"] and e.get("lens_image"):
+            row["lens_image"], row["lens_size"] = e["lens_image"], e["lens_size"]
         row["prints"].append(e)
         for s in e["serials"]:
             if s not in row["serials"]:
@@ -307,7 +317,8 @@ def page(out_dir, wanted):
             if e["system"] != system:
                 continue
             links = " · ".join(f'<a href="{html.escape(l["url"])}">{html.escape(l["label"])}</a>' for l in e["search"])
-            img = (f'<img src="{html.escape(urllib.parse.quote(e["lens_image"]))}" width="{LENS_WIDTH // 2}" loading="lazy" alt=""><br>'
+            img = (f'<img src="{html.escape(urllib.parse.quote(e["lens_image"]))}" width="{e["lens_size"][0]}" height="{e["lens_size"][1]}" '
+                   f'style="width:{e["lens_size"][0] // 2}px;height:auto" loading="lazy" alt=""><br>'
                    if e["lens_image"] else "")
             rows.append(f'<tr><td>{img}<b>{html.escape(e["title"])}</b></td>'
                         f'<td>{"<br>".join(html.escape(s) for s in e["serials"])}</td><td>{links}</td></tr>')

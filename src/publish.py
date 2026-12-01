@@ -1,7 +1,7 @@
 # publish (make build): the outputs collected into the folder given (generated/publish; make publish pushes it to gh-pages):
 #   prints/<print>.avif: each restored print, restore's image as it is (paper white where found, else median colours),
 #     named by the print's persistent id (it starts with the serial: DMG-APSJ-JPN-lisa.avif)
-#   label-photos/<print>.jpg: one small straightened label photo per row of wanted.html (its best print), for wanted.html's Google Lens links
+#   label-photos/<print>.jpg: one small straightened label photo, cropped to the label, per row of wanted.html (its best print), for wanted.html's Google Lens links
 #     (wanted.add_lens; the user, 2026-12-01). The only label photo images published:
 #   No other label photo images (the user, 2026-11-10: the straightened photos aren't worth distributing, over 1 GB): each
 #     label photo is in index.json, with where it came from. Poor fits (solve.poor_fit) are listed with
@@ -190,7 +190,8 @@ def page(out_dir, index, wanted_count, shown, file):
                  if lp[k]["page_url"] or lp[k]["image_url"] else html.escape(lp[k]["source"] or "?"))
                 + (' <span class="poor">(poor fit)</span>' if lp[k]["poor_fit"] else "") for k in p["label_photos"])
             w = (p.get("size") or [680])[0] / 2
-            figs.append(f'<figure><img loading="lazy" src="{p["image"]}" style="max-width:{w:.0f}px">'
+            wh = f' width="{p["size"][0]}" height="{p["size"][1]}"' if p.get("size") else ""  # no jump as it loads
+            figs.append(f'<figure><img loading="lazy" src="{p["image"]}"{wh} style="max-width:{w:.0f}px">'
                         f'<figcaption><b>{html.escape(p["title"] or "(no title)")}</b><br>{html.escape(str(p["serial"] or p["release"] or "?"))}{html.escape(" [" + p["tag"] + "]" if p.get("tag") else "")}, '
                         f'Recreated from {used(p)} photo{"" if used(p) == 1 else "s"}'
                         f'<div class="src">{sources}</div></figcaption></figure>')
