@@ -21,6 +21,11 @@
 #   (src/check_downloads.py; downloaded-photos/checked.json). With WATCH=1 it keeps checking new downloads as they
 #   come, alongside the downloaders.
 #
+#   make search SITE=<site> N=<n>
+#   Plans the site's next n title searches from the current wanted.json and the search log (src/search_log.py:
+#   downloaded-photos/search-log.json) and writes their run folder, downloaded-photos/runs/<date>-<site>/
+#   (src/search_run.py). Sites: ebay.com ebay.de mercari jauce tradera ricardo (in a browser tab) blocket huuto (curl).
+#
 #   make all
 #   Runs every step below in order, remove-low-resolution through build (not add-photos or publish), each skipping what it has
 #   already done.
@@ -115,7 +120,7 @@ PYTHON := .venv/bin/python
 GENERATED := $(if $(SAMPLE),generated-sample,generated)
 SAMPLE_FLAG := $(if $(SAMPLE),--sample,)
 
-.PHONY: help setup test all todo-report add-photos move-downloads check-downloads remove-low-resolution read-text clean-read-text features clean-features edges clean-edges match clean-match find clean-find solve clean-solve straighten clean-straighten read-serials clean-read-serials prints clean-prints restore clean-restore select-visually-distinct clean-select-visually-distinct build clean-build publish remove-photos review-prints fit-by-hand
+.PHONY: help setup test all todo-report add-photos move-downloads check-downloads search remove-low-resolution read-text clean-read-text features clean-features edges clean-edges match clean-match find clean-find solve clean-solve straighten clean-straighten read-serials clean-read-serials prints clean-prints restore clean-restore select-visually-distinct clean-select-visually-distinct build clean-build publish remove-photos review-prints fit-by-hand
 help:
 	@awk '/^#   /{line = substr($$0, 5); if (line ~ /^make / && n++) print ""; print line}' Makefile
 
@@ -134,6 +139,9 @@ move-downloads:
 
 check-downloads:
 	$(PYTHON) src/check_downloads.py $(if $(WATCH),--watch,)
+
+search:
+	$(PYTHON) src/search_run.py $(SITE) $(or $(N),300)
 
 todo-report:
 	$(PYTHON) src/todo_report.py $(if $(NAME),$(NAME) --note "$(NOTE)",--page)

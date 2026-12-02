@@ -5,16 +5,16 @@ a form post to /directory_list.php, its results in the HTML); this script makes 
 results, downloading each listing's first photo. Yahoo refuses downloads outside a browser (HTTP 403, its image and
 thumbnail servers alike), so photos come through Jauce's image proxy (/read_yafile/...), one a second.
 
-    python3 src/jauce_photos.py queries releases.json > queries.json   (the Japanese ones among them, by Japanese title)
+    python3 src/jauce_photos.py queries releases.json > queries.json   
     python3 src/jauce_photos.py ingest results.json queries.json
-    python3 src/jauce_photos.py queries releases.json <pass> short > queries.json   (searched again, a named pass;
-        short: the title's first word and its numbers, GBA/GBC/GB)
-    python3 src/jauce_photos.py ingest results.json queries.json <pass>
+
+A release is searched by its Japanese title, or short (the title's first word and its numbers, GBA/GBC/GB) when its
+last Jauce search was by the full title and found nothing.
 
 Photos go to downloaded-photos/jauce-search/ with a listing.json there (page_url: the Yahoo listing), moved to
 save-new-images-here/ by make move-downloads for make add-photos. Records, as ebay_photos':
 downloaded-photos/jauce-sources.json (every downloaded file, also those deleted by hand afterwards: never downloaded
-again), downloaded-photos/jauce-searches.json (every release searched).
+again). Every search is recorded in downloaded-photos/search-log.json (src/search_log.py).
 """
 import datetime
 import json
@@ -28,13 +28,13 @@ import unicodedata
 sys.path.insert(0, os.path.dirname(__file__))
 import serials  # noqa: E402
 import ebay_photos  # noqa: E402
+import search_log  # noqa: E402
 from ebay_photos import load, locked, save, size  # noqa: E402
 
 OUT = os.environ.get("JAUCE_OUT", ebay_photos.DOWNLOADED)
 DROP = os.environ.get("JAUCE_DROP", os.path.join(ebay_photos.DOWNLOADED, "jauce-search"))
 LISTING = os.path.join(DROP, "listing.json")
 SOURCES = os.path.join(OUT, "jauce-sources.json")
-SEARCHES = os.path.join(OUT, "jauce-searches.json")
 PER_RELEASE = 5
 MIN_SIDE = 1200  # px, longest side (Yahoo's photo names say their size: i-img1200x900-...)
 PROXY = "https://www.jauce.com/read_yafile/https://auc-pctr.c.yimg.jp/i/auctions.c.yimg.jp/"
@@ -87,54 +87,66 @@ def short_parts(title):
     return taken + numbers
 
 
-def searched_in(searches, release, pass_name):
-    done = searches.get(release, {})
-    return bool(done) if pass_name is None else pass_name in done.get("passes", {})
-
-
-def queries(releases, pass_name=None, short=False):
-    """The queries for the Japanese releases among the given ones, not yet searched (in the named pass): by the
+def queries(releases, short=None, run=None):
+    """The queries for the given releases (search_log.plan's, in that order); a Japanese one by the
     Japanese-script title and the system's Japanese name; short, by the title's first word and the numbers in it and
-    the system's short name (GBA, GBC, GB), a release without a Japanese-script title by its romanized one."""
+    the system's short name (GBA, GBC, GB), a release without a Japanese-script title by its romanized one; others by
+    their English title and the system's short name."""
     db = {r["id"]: r for r in serials.releases()}
-    searched = load(SEARCHES)
+    run = run or search_log.run_id("jauce")
+    log = load(search_log.LOG) if short is None else {}
     out = []
-    for i in releases:
+    for t in releases:
+        i = t["release"] if isinstance(t, dict) else t
         r = db.get(i)
-        if r is None or searched_in(searched, i, pass_name) or not i.endswith("J"):
+        if r is None:
             continue
-        title = japanese_title(r) or (r["title"].split(" - ")[0] if short else None)
+        if not i.endswith("J"):  # imported (the user, 2026-12-02: collectors import): by the English title
+            serial, region = ebay_photos.region_of(r)
+            if isinstance(t, dict) and t.get("serial"):
+                serial, region = t["serial"], t.get("region") or region
+            title = ebay_photos.search_title(r)
+            if not re.search(r"[A-Za-z]", title):
+                continue
+            out.append({"release": i, "serial": serial, "region": region, "title": title, "parts": parts(title),
+                        "query": f"{ebay_photos.query_title(title)} {SHORT_SYSTEM[r['system']]}", "exclude": NOT_GAME_BOY,
+                        "bad": NOT_A_CARTRIDGE, "site": "jauce", "run": run})
+            continue
+        if short is None:  # short when the last search, by the full title, found nothing
+            last = [e for e in log.get(i, []) if e["site"] == "jauce"][-1:]
+            is_short = bool(last) and not last[0].get("candidates") and not re.search(r"\b(GBA|GBC|GB)$", last[0].get("query") or "")
+        else:
+            is_short = short
+        title = japanese_title(r) or (r["title"].split(" - ")[0] if is_short else None)
         if title is None:
             continue
         serial = next((s for s in serials.cartridge_serials(r) if s.endswith("-JPN")), i)
-        if short:
+        if is_short:
             words = short_parts(title)
             q = {"parts": [w.lower() for w in words], "query": f"{' '.join(words)} {SHORT_SYSTEM[r['system']]}"}
         else:
             q = {"parts": parts(title), "query": f"{query_title(title)} {SYSTEM[r['system']]}"}
-        out.append({"release": i, "serial": serial, "title": title, **q, "exclude": NOT_GAME_BOY, "bad": NOT_A_CARTRIDGE,
-                    "pass": pass_name})
+        out.append({"release": i, "serial": serial, "region": "JPN", "title": title, **q, "exclude": NOT_GAME_BOY,
+                    "bad": NOT_A_CARTRIDGE,
+                    "site": "jauce", "run": run})
     return out
 
 
-def ingest(results_file, queries_file, pass_name=None):
+def ingest(results_file, queries_file):
     """results: {release: [{id, title, image (the path after auctions.c.yimg.jp/), w, h, images?}]}, filtered in the
     tab; with "images" (JC_ALL_PHOTOS) every photo of the listing is downloaded (yahoo-<id>-<n>.jpg after the first),
-    each checked by check-downloads before it's moved. With
-    a pass name, a release searched before is searched again: the pass is recorded under its "passes"."""
-    sources, searches = load(SOURCES), load(SEARCHES)
+    each checked by check-downloads before it's moved. Each search is recorded in the search log, once per run."""
+    sources = load(SOURCES)
     query_of = {q["release"]: q for q in json.load(open(queries_file))}
     have = {v["auction"] for v in sources.values()}
     today = datetime.date.today().isoformat()
-    given = pass_name
     for release, items in json.load(open(results_file)).items():
         if release not in query_of:
             continue
         q = query_of[release]
-        pass_name = q.get("pass", given)
-        if searched_in(searches, release, pass_name):
+        if search_log.searched(release, "jauce", q["run"]):
             continue
-        kept, small = 0, 0
+        kept, small, files = 0, 0, []
         for it in items:
             if kept >= PER_RELEASE:
                 break
@@ -169,24 +181,21 @@ def ingest(results_file, queries_file, pass_name=None):
                                      "via": sources[name]["via"], "searched_release": release,
                                      "searched_serial": q["serial"], "query": q["query"], "fetched": today, **photo}
                     save(LISTING, listing)
+                files.append(f"{os.path.basename(DROP)}/{name}")
                 got += 1
             if not got:
                 continue
             have.add(it["id"])
             kept += 1
-        record = {"query": q["query"], "candidates": len(items), "kept": kept, "too_small": small, "date": today}
-        if pass_name is None:
-            searches[release] = record
-        else:
-            searches.setdefault(release, {}).setdefault("passes", {})[pass_name] = record
         save(SOURCES, sources)
-        save(SEARCHES, searches)
+        search_log.record(release, {"site": "jauce", "date": today, "run": q["run"], "region": q.get("region"),
+                                    "query": q["query"], "results": None,
+                                    "candidates": len(items), "listings": kept, "too_small": small, "files": files})
         print(release, len(items), "candidates,", kept, "kept,", small, "too small", flush=True)
 
 
 if __name__ == "__main__":
-    if sys.argv[1] == "queries":  # queries <releases.json> [<pass name> [short]]
-        json.dump(queries(json.load(open(sys.argv[2])), sys.argv[3] if len(sys.argv) > 3 else None,
-                          len(sys.argv) > 4 and sys.argv[4] == "short"), sys.stdout, ensure_ascii=False)
-    elif sys.argv[1] == "ingest":  # ingest <results> <queries> [<pass name>]
-        ingest(sys.argv[2], sys.argv[3], sys.argv[4] if len(sys.argv) > 4 else None)
+    if sys.argv[1] == "queries":  # queries <releases.json>
+        json.dump(queries(json.load(open(sys.argv[2]))), sys.stdout, ensure_ascii=False)
+    elif sys.argv[1] == "ingest":  # ingest <results> <queries>
+        ingest(sys.argv[2], sys.argv[3])

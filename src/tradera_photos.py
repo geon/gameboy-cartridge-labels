@@ -19,9 +19,10 @@ A photo under MIN_SIDE on its long side is not kept.
 
 Title searches (2026-11-25, the user: search for specific titles), one per release: the search page (/search?q=...,
 for sale and sold) fetched in a tradera.com tab (src/tradera_tab.js; plain curl now gets a "Client Challenge" page),
-its items taken in here, at most PER_RELEASE photos per release; searches recorded in downloaded-photos/tradera-searches.json.
+its items taken in here, at most PER_RELEASE listings per release; searches recorded in downloaded-photos/search-log.json
+(src/search_log.py, which also plans them).
 
-    python3 src/tradera_photos.py queries releases.json <pass> > queries.json
+    python3 src/tradera_photos.py queries releases.json > queries.json
     python3 src/tradera_photos.py ingest results.json queries.json
 
 Photos go to downloaded-photos/tradera-category/ as tradera-<itemId>.jpg with a listing.json there, moved to
@@ -39,6 +40,7 @@ import time
 
 sys.path.insert(0, os.path.dirname(__file__))
 import ebay_photos  # noqa: E402
+import search_log  # noqa: E402
 from ebay_photos import load, locked, save, size  # noqa: E402
 
 OUT = os.environ.get("TRADERA_OUT", ebay_photos.DOWNLOADED)
@@ -61,7 +63,6 @@ NOT_CARTRIDGE = re.compile(r"\b(manual only|box only|empty box|endast (manual|ka
                            r"tom (kartong|ask|box)|kartong utan|annons|reklam|affisch|poster|"
                            r"guide|strategy|guidebok|repro|reproduction|sticker|dekal|custom|fan ?made|homebrew|bootleg|"
                            r"pin|figur|kort|tröja|t-shirt|flipper|flipperspel)\b", re.I)
-SEARCHES = os.path.join(OUT, "tradera-searches.json")
 PER_RELEASE = 5
 
 
@@ -86,16 +87,20 @@ def wanted_listing(want, title):
             and not re.search(ebay_photos.NOT_GAME_BOY, title, re.I))
 
 
-def search_queries(releases, pass_name, searches):
-    """One query per release (database ids, in that order), those not searched in the named pass: the title eBay's
-    queries use (romanized for Japanese-script titles), without punctuation, no system or region words."""
+def search_queries(releases, site="tradera", run=None):
+    """One query per release (database ids, in that order; search_log.plan's): the title eBay's queries use (romanized
+    for Japanese-script titles), without punctuation, no system or region words. Also Blocket's (site "blocket")."""
     out = []
-    for q in ebay_photos.queries(None, releases, "-", searched={}):
-        if pass_name in searches.get(q["release"], {}):
-            continue
+    for q in ebay_photos.queries(releases, site, run or search_log.run_id(site)):
         query = re.sub(r"\s+", " ", re.sub(r"[:!?&,/()]", " ", ebay_photos.query_title(q["title"]))).strip()
-        out.append({"release": q["release"], "serial": q["serial"], "title": q["title"], "query": query, "pass": pass_name})
+        out.append({"release": q["release"], "serial": q["serial"], "region": q["region"], "title": q["title"],
+                    "query": query, "site": site, "run": q["run"]})
     return out
+
+
+def new_files(before, sources, drop):
+    """The photos downloaded since (sources' names then): their downloaded-photos/<folder>/<file>."""
+    return [f"{os.path.basename(drop)}/{n}" for n in sources if n not in before and not sources[n].get("too_small")]
 
 
 def fetch(v, sources, today, extra=None):
@@ -163,15 +168,16 @@ def download(listings_file):
 def ingest(results_file, queries_file):
     """results: {release: [the search page's items, for sale and sold]}, from the tradera.com tab (src/tradera_tab.js).
     Per release, the listings wanted_listing keeps, complete-in-box last, until PER_RELEASE photos are kept; photos
-    the page says are small aren't downloaded. Every release searched is recorded in SEARCHES under its pass."""
-    sources, searches = load(SOURCES), load(SEARCHES)
+    the page says are small aren't downloaded. Each search is recorded in the search log, once per run."""
+    sources = load(SOURCES)
     query_of = {q["release"]: q for q in json.load(open(queries_file))}
     have = {f"tradera-{v['item']}.jpg" for v in sources.values() if "item" in v} | set(sources)
     today = datetime.date.today().isoformat()
     for release, items in json.load(open(results_file)).items():
         q = query_of.get(release)
-        if q is None or q["pass"] in searches.get(release, {}):
+        if q is None or search_log.searched(release, "tradera", q["run"]):
             continue
+        before = set(sources)
         cands = [v for v in items if v.get("imageUrlTemplate") and wanted_listing(q["title"], v["shortDescription"])]
         cands.sort(key=lambda v: boxed_last(v["shortDescription"]))
         kept = small = 0
@@ -187,17 +193,18 @@ def ingest(results_file, queries_file):
             have.add(f"tradera-{v['itemId']}.jpg")
             kept += r == "kept"
             small += r == "small"
-        searches.setdefault(release, {})[q["pass"]] = {"query": q["query"], "results": len(items), "candidates": len(cands),
-                                                        "kept": kept, "too_small": small, "date": today}
         save(SOURCES, sources)
-        save(SEARCHES, searches)
+        search_log.record(release, {"site": "tradera", "date": today, "run": q["run"], "region": q.get("region"),
+                                    "query": q["query"],
+                                    "results": len(items), "candidates": len(cands), "listings": kept, "too_small": small,
+                                    "files": new_files(before, sources, DROP)})
         print(release, len(items), "results,", len(cands), "candidates,", kept, "kept,", small, "too small", flush=True)
 
 
 if __name__ == "__main__":
     if sys.argv[1] == "download":  # download <listings.json>
         download(sys.argv[2])
-    elif sys.argv[1] == "queries":  # queries <releases.json> <pass name>
-        json.dump(search_queries(json.load(open(sys.argv[2])), sys.argv[3], load(SEARCHES)), sys.stdout, ensure_ascii=False)
+    elif sys.argv[1] == "queries":  # queries <releases.json>
+        json.dump(search_queries(json.load(open(sys.argv[2]))), sys.stdout, ensure_ascii=False)
     elif sys.argv[1] == "ingest":  # ingest <results> <queries>
         ingest(sys.argv[2], sys.argv[3])

@@ -1,5 +1,5 @@
 // eBay crawl in one eBay site's tab (any country, ebay.com too). Set before loading: window.EB_SITE (com, uk, fr, ...),
-// window.EB_PASS (the pass name, as ingest's: wanted2-uk), window.EB_SLOT = [i, n, ms]: this tab is tab i of n sharing
+// window.EB_RUN (the run id, src/search_run.py), window.EB_SLOT = [i, n, ms]: this tab is tab i of n sharing
 // eBay's rate limit (shared across its country sites), searching at the start of slot i of each n × ms cycle (the
 // user, 2026-11-23: one eBay search every ms in all). window.EB_QUEUE: the queries, when loaded with the script.
 // window.EB_ALL_PHOTOS = n (the user, 2026-12-01): every photo of the first n candidates, read from their listing pages
@@ -7,9 +7,9 @@
 // the search; each candidate gets "images" (its photos' ids in the gallery's order; its search image alone if the page
 // fails).
 (function () {
-const site = window.EB_SITE, pass = window.EB_PASS || 'wanted1-' + site, key = 'EB.results.' + pass;
+const site = window.EB_SITE, run = window.EB_RUN, key = 'EB.results.' + run;
 const [slotI, slotN, slotMs] = window.EB_SLOT || [0, 1, 75000];
-const EB = window.EB = {site, pass, results: {}, queue: [], running: false, blocks: [], done: 0};
+const EB = window.EB = {site, run, results: {}, queue: [], running: false, blocks: [], done: 0};
 try { EB.results = JSON.parse(localStorage.getItem(key) || '{}'); } catch (e) {}
 // left out: not a cartridge photo (box/manual only, guides, repros); lots and other regions kept (the user, 2026-11-17)
 EB.BAD = /\b(manual only|box only|empty box|empty|repro|reproduction|custom|sticker|replacement|label only|poster|guide|strategy|insert only|cover art|shell only|artwork|fan ?made|fan-made|homebrew|bootleg|case only|nur anleitung|nur ovp|leerverpackung|lösungsbuch|berater|spieleberater|notice seule|boîte seule|bo[iî]te vide|solo manuale|solo scatola|scatola vuota|solo caja|caja vacía|alleen doos|alleen handleiding|lege doos|tylko pudełko|tylko instrukcja|reprodukcja)\b/i;
@@ -63,7 +63,7 @@ EB.flush = function () {
   EB.batch++;
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([JSON.stringify(part)], {type: 'application/json'}));
-  a.download = 'ebay-' + site + '-batch-' + pass + '-' + String(EB.batch).padStart(3, '0') + '.json'; document.body.appendChild(a); a.click(); a.remove();
+  a.download = 'ebay-' + site + '-batch-' + run + '-' + String(EB.batch).padStart(3, '0') + '.json'; document.body.appendChild(a); a.click(); a.remove();
   return Object.keys(part).length;
 };
 EB.slot = function () {  // waits for this tab's next slot

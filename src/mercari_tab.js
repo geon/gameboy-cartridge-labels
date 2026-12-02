@@ -1,9 +1,9 @@
-// Mercari US crawl in a www.mercari.com tab, for mercari_photos.py. Set before loading: window.MC_PASS (the pass name),
+// Mercari US crawl in a www.mercari.com tab, for mercari_photos.py. Set before loading: window.MC_RUN (the run id, src/search_run.py),
 // window.MC_QUEUE (the queries). It types each query into the search box and presses Enter (the page stays, so the
-// script survives) and reads the listings shown. Batches downloaded as mercari-<pass>-batch-<n>.json.
+// script survives) and reads the listings shown. Batches downloaded as mercari-<run>-batch-<n>.json.
 (function () {
-const pass = window.MC_PASS, key = 'MC.results.' + pass;
-const MC = window.MC = {results: {}, queue: [], running: false, pass};
+const run = window.MC_RUN, key = 'MC.results.' + run;
+const MC = window.MC = {results: {}, queue: [], running: false, run};
 try { MC.results = JSON.parse(localStorage.getItem(key) || '{}'); } catch (e) {}
 // left out: not a cartridge photo; lots kept, boxed/complete/manual/sealed kept but ordered last (the user, 2026-11-17)
 MC.BAD = /\b(manual only|box only|empty box|empty|case only|repro|reproduction|custom|sticker|replacement|label only|poster|guide|strategy|insert only|cover art|shell only|artwork|fan ?made|fan-made|homebrew|bootleg)\b/i;
@@ -54,7 +54,7 @@ MC.flush = function () {
   MC.batch++;
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([JSON.stringify(part)], {type: 'application/json'}));
-  a.download = 'mercari-' + pass + '-batch-' + String(MC.batch).padStart(3, '0') + '.json'; document.body.appendChild(a); a.click(); a.remove();
+  a.download = 'mercari-' + run + '-batch-' + String(MC.batch).padStart(3, '0') + '.json'; document.body.appendChild(a); a.click(); a.remove();
   return Object.keys(part).length;
 };
 MC.run = async function () {

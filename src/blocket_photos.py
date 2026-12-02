@@ -9,7 +9,7 @@ original up is not known. First crawled 2026-11-22: "gameboy" in Spel (product_c
 
     python3 src/blocket_photos.py list '<search URL>' > listings.json
     python3 src/blocket_photos.py download listings.json
-    python3 src/blocket_photos.py search queries.json   (title searches, one per release: tradera_photos.py queries)
+    python3 src/blocket_photos.py search queries.json   (title searches: tradera_photos.search_queries(..., "blocket"))
 
 Listings whose title says complete in box come last (tradera_photos.CIB); lots are kept (the user, 2026-11-17).
 Only each listing's first photo, one a second. A photo under MIN_SIDE on its long side is not kept.
@@ -30,6 +30,7 @@ import time
 sys.path.insert(0, os.path.dirname(__file__))
 import ebay_photos  # noqa: E402
 import tradera_photos  # noqa: E402
+import search_log  # noqa: E402
 from ebay_photos import load, locked, save, size  # noqa: E402
 
 OUT = os.environ.get("BLOCKET_OUT", ebay_photos.DOWNLOADED)
@@ -69,7 +70,6 @@ def list_search(url):
     return out
 
 
-SEARCHES = os.path.join(OUT, "blocket-searches.json")
 SEARCH = "https://www.blocket.se/recommerce/forsale/search?q={q}"
 
 
@@ -122,13 +122,15 @@ def fetch(v, sources, today, extra=None):
 def search(queries_file):
     """Title searches (2026-11-25, the user: search for specific titles), one per release (tradera_photos.search_queries):
     the search's first page (plain curl, one search every 3 s), the listings tradera_photos.wanted_listing keeps,
-    complete-in-box last, until tradera_photos.PER_RELEASE photos are kept. Every search recorded in SEARCHES under its pass."""
+    complete-in-box last, until tradera_photos.PER_RELEASE listings are kept. Each search is recorded in the search log
+    (src/search_log.py), once per run."""
     import urllib.parse
-    sources, searches = load(SOURCES), load(SEARCHES)
+    sources = load(SOURCES)
     today = datetime.date.today().isoformat()
     for q in json.load(open(queries_file)):
-        if q["pass"] in searches.get(q["release"], {}):
+        if search_log.searched(q["release"], "blocket", q["run"]):
             continue
+        before = set(sources)
         url = SEARCH.format(q=urllib.parse.quote_plus(q["query"]))
         page = subprocess.run(["curl", "-sS", url], capture_output=True, text=True)
         if page.returncode != 0:
@@ -148,11 +150,11 @@ def search(queries_file):
             r = fetch(v, sources, today, {"release": q["release"], "serial": q["serial"], "query": q["query"]})
             kept += r == "kept"
             small += r == "small"
-        searches.setdefault(q["release"], {})[q["pass"]] = {"query": q["query"], "results": len(items),
-                                                             "candidates": len(cands), "kept": kept, "too_small": small,
-                                                             "date": today}
         save(SOURCES, sources)
-        save(SEARCHES, searches)
+        search_log.record(q["release"], {"site": "blocket", "date": today, "run": q["run"], "region": q.get("region"),
+                                         "query": q["query"],
+                                         "results": len(items), "candidates": len(cands), "listings": kept,
+                                         "too_small": small, "files": tradera_photos.new_files(before, sources, DROP)})
         print(q["release"], len(items), "results,", len(cands), "candidates,", kept, "kept,", small, "too small", flush=True)
         time.sleep(3)
 

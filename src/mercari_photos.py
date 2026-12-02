@@ -9,13 +9,13 @@ each listing's first photo from u-mercari-images.mercdn.net without parameters: 
 for some uploads; asking for a larger width only scales it up). A photo under MIN_SIDE is not kept.
 (Mercari Japan, jp.mercari.com, tried 2026-11-12: its photos are at most 1080 px, and this server refuses them.)
 
-    python3 src/mercari_photos.py queries releases.json <pass> > queries.json
+    python3 src/mercari_photos.py queries releases.json > queries.json
     python3 src/mercari_photos.py ingest results.json queries.json
 
 Photos go to downloaded-photos/mercari-search/ with a listing.json there (page_url: the listing), moved to
 save-new-images-here/ by make move-downloads for make add-photos. Records: downloaded-photos/mercari-sources.json
 (every listing whose photo was downloaded or found too small, also those deleted by hand afterwards: never downloaded
-again), downloaded-photos/mercari-searches.json (every release searched, per pass).
+again). Every search is recorded in downloaded-photos/search-log.json (src/search_log.py).
 """
 import datetime
 import json
@@ -26,43 +26,38 @@ import time
 
 sys.path.insert(0, os.path.dirname(__file__))
 import ebay_photos  # noqa: E402
+import search_log  # noqa: E402
 from ebay_photos import load, locked, save, size  # noqa: E402
 
 OUT = os.environ.get("MERCARI_OUT", ebay_photos.DOWNLOADED)
 DROP = os.environ.get("MERCARI_DROP", os.path.join(ebay_photos.DOWNLOADED, "mercari-search"))
 LISTING = os.path.join(DROP, "listing.json")
 SOURCES = os.path.join(OUT, "mercari-sources.json")
-SEARCHES = os.path.join(OUT, "mercari-searches.json")
 PER_RELEASE = 5
 MIN_SIDE = 1200
 PHOTO = "https://u-mercari-images.mercdn.net/photos/{id}_{n}.jpg"  # a listing's photos numbered from 1 (403 past the last)
 MAX_PHOTOS = 12
 
 
-def queries(releases, pass_name):
-    """eBay's queries for the given releases (database ids, in that order), those not yet searched on Mercari in the
-    named pass."""
-    searched = load(SEARCHES)
-    out = []
-    for q in ebay_photos.queries(None, releases, "-", searched={}):
-        if pass_name not in searched.get(q["release"], {}):
-            out.append({**q, "query": q["query"].replace(" cartridge", ""), "pass": pass_name})
-    return out
+def queries(releases, run=None):
+    """eBay's queries for the given releases (database ids, in that order; search_log.plan's), without "cartridge"."""
+    return [{**q, "query": q["query"].replace(" cartridge", "")}
+            for q in ebay_photos.queries(releases, "mercari", run or search_log.run_id("mercari"))]
 
 
 def ingest(results_file, queries_file):
     """results: {release: [{id, title}]}, filtered in the tab. Every photo of each listing is downloaded (the user,
     2026-12-01): mercari-<id>.jpg, then mercari-<id>-<n>.jpg, until the first number missing; each checked by
     check-downloads before it's moved. PER_RELEASE counts listings."""
-    sources, searches = load(SOURCES), load(SEARCHES)
+    sources = load(SOURCES)
     query_of = {q["release"]: q for q in json.load(open(queries_file))}
     have = {v["item"] for v in sources.values()}
     today = datetime.date.today().isoformat()
     for release, items in json.load(open(results_file)).items():
         q = query_of.get(release)
-        if q is None or q["pass"] in searches.get(release, {}):
+        if q is None or search_log.searched(release, "mercari", q["run"]):
             continue
-        kept, small = 0, 0
+        kept, small, files = 0, 0, []
         for it in items:
             if kept >= PER_RELEASE:
                 break
@@ -99,17 +94,18 @@ def ingest(results_file, queries_file):
                                      "searched_release": release, "searched_serial": q["serial"], "query": q["query"],
                                      "fetched": today, "photo": n}
                     save(LISTING, listing)
+                files.append(f"{os.path.basename(DROP)}/{name}")
                 got += 1
             kept += bool(got)
-        searches.setdefault(release, {})[q["pass"]] = {"query": q["query"], "candidates": len(items), "kept": kept,
-                                                        "too_small": small, "date": today}
         save(SOURCES, sources)
-        save(SEARCHES, searches)
+        search_log.record(release, {"site": "mercari", "date": today, "run": q["run"], "region": q.get("region"),
+                                    "query": q["query"], "results": None,
+                                    "candidates": len(items), "listings": kept, "too_small": small, "files": files})
         print(release, len(items), "candidates,", kept, "kept,", small, "too small", flush=True)
 
 
 if __name__ == "__main__":
-    if sys.argv[1] == "queries":  # queries <releases.json> <pass name>
-        json.dump(queries(json.load(open(sys.argv[2])), sys.argv[3]), sys.stdout, ensure_ascii=False)
+    if sys.argv[1] == "queries":  # queries <releases.json>
+        json.dump(queries(json.load(open(sys.argv[2]))), sys.stdout, ensure_ascii=False)
     elif sys.argv[1] == "ingest":  # ingest <results> <queries>
         ingest(sys.argv[2], sys.argv[3])

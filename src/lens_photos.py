@@ -6,7 +6,7 @@ added to the image, e.g. "gameboy cartridge") and reads the matches from its HTM
 and size, page address and page title. It saves them in batches to ~/Downloads/lens-batch-<n>.json; this script takes
 a batch in and downloads the matches that are the right game:
 
-    python3 src/lens_photos.py images <dir>                  (one JPEG per wanted print to search, into <dir>)
+    python3 src/lens_photos.py images <dir> [n]              (one JPEG per release to search, into <dir>)
     python3 src/lens_photos.py ingest <batch.json>
     python3 src/lens_photos.py retry                         (the failed Yahoo Auctions images again, through Jauce)
 
@@ -22,7 +22,8 @@ jauce_photos'. One image every 5 to 8 s.
 Photos go to downloaded-photos/google-lens/ with a listing.json (page_url, image_url, title_on_page, searched_print,
 ...), moved to save-new-images-here/ by make move-downloads for make add-photos. Records, as ebay_photos':
 downloaded-photos/google-lens-sources.json (every downloaded file, also those deleted by hand afterwards: never
-downloaded again), downloaded-photos/google-lens-searches.json (every print searched, with the label photo and text).
+downloaded again); every search in downloaded-photos/search-log.json (src/search_log.py: site "lens", with the print
+and label photo searched). A release is searched again (search_log.plan) with a label photo not searched before.
 """
 import datetime
 import hashlib
@@ -39,13 +40,13 @@ sys.path.insert(0, os.path.dirname(__file__))
 import serials  # noqa: E402
 import ebay_photos  # noqa: E402
 import jauce_photos  # noqa: E402
+import search_log  # noqa: E402
 from ebay_photos import load, locked, save  # noqa: E402
 
 OUT = ebay_photos.DOWNLOADED
 DROP = os.path.join(OUT, "google-lens")
 LISTING = os.path.join(DROP, "listing.json")
 SOURCES = os.path.join(OUT, "google-lens-sources.json")
-SEARCHES = os.path.join(OUT, "google-lens-searches.json")
 WANTED = "generated/publish/wanted.json"
 PRINTS = "prints.json"
 STRAIGHTENED = "generated/straighten"
@@ -72,19 +73,30 @@ def straightened(key):
     return os.path.join(STRAIGHTENED, key.replace("@", "_").replace(",", "_") + ".avif")
 
 
-def images(out_dir):
-    """One JPEG per wanted print not yet searched: its label photo with the highest edge-model label confidence,
+def images(out_dir, n=None):
+    """One JPEG per release to search (search_log.plan's for "lens", the first n): the label photo of its wanted print
+    (wanted.json's row with a print, the most short) not searched before, with the highest edge-model label confidence,
     straightened (generated/straighten/), long side at most 1024 px. Writes <out_dir>/queue.json (print -> label
-    photo), in wanted order (best chances first)."""
+    photo), best first."""
     os.makedirs(out_dir, exist_ok=True)
     prints = json.load(open(PRINTS))["prints"]
-    searched = load(SEARCHES)
-    queue = {}
+    log = load(search_log.LOG)
+    rows = {}
     for e in json.load(open(WANTED)):
-        if e["print"] in searched:
+        k = (e["release"], e.get("region"))
+        if e.get("print") and (k not in rows or e["short"] > rows[k]["short"]):
+            rows[k] = e
+    queue = {}
+    for t in search_log.plan("lens"):
+        if n is not None and len(queue) >= n:
+            break
+        release = t["release"]
+        e = rows.get((release, t["region"]))
+        if e is None:
             continue
+        used = {x.get("label_photo") for x in log.get(release, []) if x["site"] == "lens"}
         lp = prints.get(e["print"], {}).get("label_photos", {})
-        keys = [k for k in lp if os.path.exists(straightened(k))]
+        keys = [k for k in lp if k not in used and os.path.exists(straightened(k))]
         if not keys:
             continue
         k = max(keys, key=lambda k: lp[k]["pose"].get("edge", {}).get("label_confidence") or 0)
@@ -147,8 +159,8 @@ def ingest(batch_file):
     known = open("photo-sources.json").read()
     today = datetime.date.today().isoformat()
     todo = []
+    entries = []
     with locked(OUT):
-        searches = load(SEARCHES)
         sources = load(SOURCES)
         known += json.dumps(sources)
         known_ebay = set(EBAY_ID.findall(known))
@@ -172,23 +184,32 @@ def ingest(batch_file):
                     continue
                 known += json.dumps(u)
                 picked.append((i, u, m))
-            searches[p] = {"searched": s.get("searched", today), "text": s.get("text"), "label_photo": s.get("label_photo"),
-                           "serial": (e.get("serials") or [None])[0], "release": e.get("release"),
-                           "visual_matches": len(s["matches"]), "picked": len(picked),
-                           **({"error": s["error"]} if s.get("error") else {})}
+            if e.get("release"):
+                entries.append((e["release"], {"site": "lens", "date": (s.get("searched") or today)[:10],
+                                               "region": e.get("region"),
+                                               "run": batch_file and os.path.basename(batch_file), "query": s.get("text"),
+                                               "label_photo": s.get("label_photo"), "print": p,
+                                               "results": len(s["matches"]), "candidates": len(picked),
+                                               "listings": len(picked), "files": [],
+                                               **({"error": s["error"]} if s.get("error") else {})}))
             todo += [(p, i, u, m, s, e) for i, u, m in picked]
-        save(SEARCHES, searches)
+    for release, entry in entries:  # files: the photos downloaded below, added as they come
+        search_log.record(release, entry)
     print(f"{len(batch)} searches, {len(todo)} photos to download", flush=True)
+    got = {}
     for n, (p, i, u, m, s, e) in enumerate(todo):
         ext = os.path.splitext(u.split("?")[0])[1].lower()
         ext = ext if ext in (".jpg", ".jpeg", ".png", ".webp", ".avif") else ".jpg"
-        name = f"lens-{p}-{i:02d}{ext}"
+        name = f"lens-{p}-{today}-{i:02d}{ext}"
         record = {"page_url": m.get("page_url"), "image_url": u, "title_on_page": m.get("title"),
                   "size_on_google": [m["width"], m["height"]], "searched_print": p,
                   "searched_serial": (e.get("serials") or [None])[0], "searched_release": e.get("release"),
                   "query_label_photo": s.get("label_photo"), "query_text": s.get("text"), "fetched": today}
-        fetch(name, record, f"{n + 1}/{len(todo)}")
+        if fetch(name, record, f"{n + 1}/{len(todo)}"):
+            got.setdefault(e.get("release"), []).append(f"{os.path.basename(DROP)}/{name}")
         time.sleep(random.uniform(5, 8))
+    for release, entry in entries:
+        search_log.update(release, "lens", entry["run"], files=got.get(release, []))
 
 
 def via(u):
@@ -201,7 +222,7 @@ def via(u):
 
 def fetch(name, record, label):
     """Downloads record's image_url into DROP as name, with its listing.json entry; records it in SOURCES (ok or
-    failed)."""
+    failed). Whether it was downloaded."""
     tmp = os.path.join(DROP, name + ".part")
     os.makedirs(DROP, exist_ok=True)
     u = via(record["image_url"])
@@ -221,12 +242,15 @@ def fetch(name, record, label):
                 save(LISTING, listing)
             sources[name] = {**record, "sha1": hashlib.sha1(data).hexdigest(), "bytes": len(data)}
             print(f"{label} ok {name}", flush=True)
+            ok = True
         else:
             if os.path.exists(tmp):
                 os.remove(tmp)
             sources[name] = {**record, "failed": f"curl {rc}, {kind or 'no file'}"}
             print(f"{label} FAILED {name} curl {rc} {kind}", flush=True)
+            ok = False
         save(SOURCES, sources)
+    return ok
 
 
 def retry():
@@ -240,7 +264,7 @@ def retry():
 
 if __name__ == "__main__":
     if sys.argv[1] == "images":
-        images(sys.argv[2])
+        images(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else None)
     elif sys.argv[1] == "ingest":
         ingest(sys.argv[2])
     elif sys.argv[1] == "retry":

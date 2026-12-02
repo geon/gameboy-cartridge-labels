@@ -1,19 +1,18 @@
-"""Cartridge photos from eBay searches, for releases no label photo has.
+"""Cartridge photos from eBay title searches, for the releases short of good photos (src/search_log.py plans them).
 
-The searches run inside an eBay tab (driven through the Claude in Chrome extension); this script makes the
-query list and takes in the search results, downloading each listing's first photo at eBay's largest size.
+The searches run inside an eBay tab (driven through the Claude in Chrome extension; src/ebay_country_tab.js); this
+script makes the query list and takes in the search results, downloading the listings' photos at eBay's largest size.
+src/search_run.py does both for a site's next searches.
 
-    python3 src/ebay_photos.py queries USA > queries.json
+    python3 src/ebay_photos.py queries <site: ebay.com or ebay.de> releases.json > queries.json
     python3 src/ebay_photos.py ingest results.json queries.json
-    python3 src/ebay_photos.py queries USA releases.json <pass> > queries.json   (given releases, a named pass)
-    python3 src/ebay_photos.py ingest results.json queries.json <pass>
     python3 src/ebay_photos.py store <listings.json> <store name>   (every listing of one seller's store)
 
 Photos go to downloaded-photos/ebay-search/ with a listing.json there; make move-downloads moves them to save-new-images-here/
 for make add-photos, when the user is ready to add them (the user, 2026-11-12: a running download must not land in an
 add-photos run).
 downloaded-photos/sources.json: one record per downloaded file (kept, or deleted by hand afterwards: never downloaded again) (release, query, listing, image URL, size, date).
-downloaded-photos/searches.json: every release searched, so a run can be stopped and resumed.
+Every search is recorded in downloaded-photos/search-log.json (src/search_log.py).
 """
 import contextlib
 import datetime
@@ -34,8 +33,6 @@ OUT = os.environ.get("EBAY_OUT", DOWNLOADED)  # the downloader's own records
 DROP = os.environ.get("EBAY_DROP", os.path.join(DOWNLOADED, "ebay-search"))
 LISTING = os.path.join(DROP, "listing.json")
 SOURCES = os.path.join(OUT, "sources.json")
-SEARCHES = os.path.join(OUT, "searches.json")
-MISSING = "generated/read-serials/missing.json"
 PER_RELEASE = 5
 MIN_SIDE = 1200  # px, longest side (2026-11-11: at 1000 px most labels came out under 10 px/mm)
 OTHER_REGIONS = {  # listing titles naming another region than the release's
@@ -80,35 +77,30 @@ def query_title(title):
     return re.sub(r"\s+", " ", t.replace(" - ", " ")).strip()
 
 
-def queries(region, releases=None, pass_name=None, searched=None):
-    """The queries for the region's releases no label photo has (missing.json), not yet searched; or for the given
-    releases (a list of database ids, in that order), not yet searched in the named pass. searched: the record of
-    searches done (eBay's when not given; mercari_photos gives an empty one and keeps its own)."""
-    db = serials.releases()
-    searched = load(SEARCHES) if searched is None else searched
-    if releases is None:
-        missing = set(json.load(open(MISSING)))
-        wanted = [r for r in db if r["id"] in missing and r["id"] not in searched]
-    else:
-        by_id = {r["id"]: r for r in db}
-        wanted = [by_id[i] for i in releases if i in by_id and pass_name not in searched.get(i, {}).get("passes", {})]
+def queries(releases, site="ebay.com", run=None):
+    """The queries for the given releases (database ids, or search_log.plan's {release, serial}, in that order): the English or romanized
+    title, the system, a region word (REGIONS) and, on ebay.com, "cartridge". Releases with no region, or no Latin word
+    the title check can use, are left out. run: the run they're searched in (search_log.run_id)."""
+    import search_log  # here: it imports this module
+    by_id = {r["id"]: r for r in serials.releases()}
+    run = run or search_log.run_id(site)
     out = []
-    for r in wanted:
-        if releases is None:
-            cart = [s for s in serials.cartridge_serials(r) if s.endswith("-" + region)]
-            if not cart:
-                continue
-            serial, group = cart[0], "USA" if region == "USA" else None
-        else:
-            serial, group = region_of(r)
-            if group is None or not re.search(r"[A-Za-z]", search_title(r)):  # no group, or no word the title check can use
-                continue
-        g = REGIONS.get(group, {"query": ""})
+    for t in releases:
+        i = t["release"] if isinstance(t, dict) else t
+        r = by_id.get(i)
+        if r is None:
+            continue
+        serial, group = region_of(r)
+        if isinstance(t, dict) and t.get("serial") and REGION_GROUP.get(t["serial"].rsplit("-", 1)[-1]):
+            serial, group = t["serial"], REGION_GROUP[t["serial"].rsplit("-", 1)[-1]]  # the planned region's serial
+        if group is None or not re.search(r"[A-Za-z]", search_title(r)):
+            continue
         title = search_title(r)
-        out.append({"release": r["id"], "serial": serial, "title": title, "region": group,
-                    "query": " ".join(w for w in (query_title(title), SYSTEM[r["system"]], g["query"], "cartridge") if w),
-                    "exclude": OTHER_SYSTEMS[r["system"]] if releases is None else NOT_GAME_BOY,
-                    **({} if releases is None else {"require_region": "", "exclude_region": ""})})
+        words = (query_title(title), SYSTEM[r["system"]], REGIONS.get(group, {"query": ""})["query"],
+                 "cartridge" if site == "ebay.com" else "")
+        out.append({"release": i, "serial": serial, "title": title, "region": group, "site": site, "run": run,
+                    "query": " ".join(w for w in words if w), "exclude": NOT_GAME_BOY, "require_region": "",
+                    "exclude_region": ""})
     return out
 
 
@@ -138,13 +130,13 @@ def size(path):
     return [w, h]
 
 
-def ingest(results_file, queries_file, pass_name=None):
+def ingest(results_file, queries_file):
     """results: {release: [{item, title, image, images?}]}, items already filtered and ranked in the eBay tab; with
     "images" (the tab's EB_ALL_PHOTOS), every photo of the listing is downloaded (ebay-<item>.jpg, then
     ebay-<item>-<n>.jpg; "photo", "photos" in their records), each checked by check-downloads before it's moved.
-    PER_RELEASE counts listings. With a pass name, a release searched before is searched again: the pass is recorded
-    under its "passes"."""
-    sources, searches = load(SOURCES), load(SEARCHES)
+    PER_RELEASE counts listings. Each search is recorded in the search log (src/search_log.py), once per run."""
+    import search_log  # here: it imports this module
+    sources = load(SOURCES)
     query_of = {q["release"]: q for q in json.load(open(queries_file))}
     have_items = {v["listing"].rsplit("/", 1)[1] for v in sources.values()}
     today = datetime.date.today().isoformat()
@@ -152,10 +144,12 @@ def ingest(results_file, queries_file, pass_name=None):
         if release not in query_of:  # taken in before the query file was made again
             continue
         res = dict(query_of[release], items=items)
-        done = searches.get(res["release"], {})
-        if (pass_name is None and done) or (pass_name is not None and pass_name in done.get("passes", {})):
+        if "site" not in res:  # query files from before the search log: the site from the batch's name
+            res["site"] = "ebay." + os.path.basename(results_file).split("-")[1]
+            res["run"] = os.path.basename(queries_file)
+        if search_log.searched(release, res["site"], res["run"]):
             continue
-        kept, small = 0, 0
+        kept, small, files = 0, 0, []
         pattern = res["exclude_region"] if "exclude_region" in res else OTHER_REGIONS[res["serial"].rsplit("-", 1)[1]]
         other_region = re.compile(pattern, re.I) if pattern else None
         this_region = re.compile(res["require_region"], re.I) if res.get("require_region") else None
@@ -191,16 +185,15 @@ def ingest(results_file, queries_file, pass_name=None):
                                      "searched_release": res["release"], "searched_serial": res["serial"],
                                      "query": res["query"], "fetched": today, **photo}
                     save(LISTING, listing)
+                files.append(f"{os.path.basename(DROP)}/{name}")
                 got += 1
             have_items.add(it["item"])
             kept += bool(got)
-        record = {"query": res["query"], "candidates": len(res["items"]), "kept": kept, "too_small": small, "date": today}
-        if pass_name is None:
-            searches[res["release"]] = record
-        else:
-            searches.setdefault(res["release"], {}).setdefault("passes", {})[pass_name] = record
         save(SOURCES, sources)
-        save(SEARCHES, searches)
+        search_log.record(release, {"site": res["site"], "date": today, "run": res["run"], "region": res.get("region"),
+                                    "query": res["query"],
+                                    "results": None, "candidates": len(res["items"]), "listings": kept,
+                                    "too_small": small, "files": files})
         print(res["release"], len(res["items"]), "candidates,", kept, "kept,", small, "too small", flush=True)
 
 
@@ -262,10 +255,9 @@ def store(listings_file, store_name):
 
 
 if __name__ == "__main__":
-    if sys.argv[1] == "queries":  # queries <region> [<releases.json> <pass name>]
-        releases = json.load(open(sys.argv[3])) if len(sys.argv) > 3 else None
-        json.dump(queries(sys.argv[2], releases, sys.argv[4] if len(sys.argv) > 4 else None), sys.stdout, ensure_ascii=False)
-    elif sys.argv[1] == "ingest":  # ingest <results> <queries> [<pass name>]
-        ingest(sys.argv[2], sys.argv[3], sys.argv[4] if len(sys.argv) > 4 else None)
+    if sys.argv[1] == "queries":  # queries <site> <releases.json>
+        json.dump(queries(json.load(open(sys.argv[3])), sys.argv[2]), sys.stdout, ensure_ascii=False)
+    elif sys.argv[1] == "ingest":  # ingest <results> <queries>
+        ingest(sys.argv[2], sys.argv[3])
     elif sys.argv[1] == "store":  # store <listings.json> <store name>
         store(sys.argv[2], sys.argv[3])

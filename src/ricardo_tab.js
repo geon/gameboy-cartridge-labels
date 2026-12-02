@@ -1,32 +1,39 @@
-// Ricardo (www.ricardo.ch) whole-category crawl in a ricardo.ch tab, for ricardo_photos.py ingest (the user, 2026-12-01:
-// the Game Boy games category). Plain curl gets HTTP 403 there; the tab's own fetches don't. Set before loading (the run
-// file, ricardo_photos.py run): window.RC_PASS, RC_CATEGORY (the category path), RC_OTHER (titles naming another system:
-// ebay_photos.NOT_GAME_BOY), RC_CIB (complete in box: tradera_photos.CIB, fetched last), RC_SKIP (item ids downloaded
-// before).
-// First the category pages (?page=<n>, 60 listings each, one every 3 to 5 s) until a page brings no new listing (past the
-// last page, Ricardo keeps serving listings); the listing's id and title come from its link (/de/a/<title>-<id>/). Then
-// each listing page (one every 4 to 6 s): its schema.org Product (<script type="application/ld+json">) has the title
-// (name) and every photo (image: https://img.ricardostatic.ch/images/<uuid>/t_1800x1350/<slug>). Batches downloaded as
-// ricardo-<pass>-batch-<n>.json ({id: {url, title, images}}) every 2 minutes; ids batched are kept in localStorage, so a
-// reloaded tab carries on.
+// Ricardo (www.ricardo.ch) title searches in a ricardo.ch tab, for ricardo_photos.py ingest. Plain curl gets HTTP 403
+// there; the tab's own fetches don't. Set before loading (the run file, src/search_run.py): window.RC_RUN (the run id),
+// RC_QUEUE (ricardo_photos.queries: release, query, words), RC_CATEGORY (the category path searched in), RC_OTHER
+// (titles naming another system: ebay_photos.NOT_GAME_BOY), RC_STOP (words the title match leaves out:
+// tradera_photos.STOP), RC_PER_RELEASE (listing pages read per release).
+// Per release, the search in the category (<category><query>/, its first page, up to 60 listings): a listing's title
+// comes from its link (/de/a/<title>-<id>/); those holding 3/4 of the query's words (RC_STOP left out) and naming no
+// other system are candidates; the first RC_PER_RELEASE candidates' listing pages are read (one every 4 to 6 s) for
+// their schema.org Product: the title (name) and every photo (image). One search every 8 to 12 s. Batches downloaded as
+// ricardo-<run>-batch-<n>.json ({release: {results, candidates: [{id, url, title, images}]}}) every 2 minutes; releases
+// batched are kept in localStorage, so a reloaded tab carries on.
 (function () {
-const pass = window.RC_PASS, key = 'RC.done.' + pass;
-const RC = window.RC = {pass, listings: [], pending: {}, done: new Set(), pages: 0, items: 0, running: false, batch: 0};
+const run = window.RC_RUN, key = 'RC.done.' + run;
+const RC = window.RC = {run, queue: window.RC_QUEUE || [], pending: {}, done: new Set(), searches: 0, pages: 0,
+                        running: false, batch: 0};
 try { RC.done = new Set(JSON.parse(localStorage.getItem(key) || '[]')); } catch (e) {}
-const skip = new Set((window.RC_SKIP || []).map(String));
-const other = new RegExp(window.RC_OTHER, 'i'), cib = new RegExp(window.RC_CIB, 'i');
+const other = new RegExp(window.RC_OTHER, 'i'), stop = new Set(window.RC_STOP || []);
 RC.sleep = ms => new Promise(r => setTimeout(r, ms));
+RC.words = s => s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9 ]/g, ' ')
+  .split(/\s+/).filter(w => w && !stop.has(w));
+RC.matches = function (want, title) {
+  const w = RC.words(want), have = new Set(RC.words(title));
+  return w.filter(x => have.has(x)).length / Math.max(1, w.length) >= 0.75 && !other.test(title);
+};
 RC.get = async function (url) {
   const r = await fetch(url, {credentials: 'include'});
   if (!r.ok) { const e = new Error('HTTP ' + r.status); e.http = r.status; throw e; }
   return r.text();
 };
-RC.list = async function (n) {
-  const d = new DOMParser().parseFromString(await RC.get(window.RC_CATEGORY + '?page=' + n), 'text/html');
+RC.list = async function (query) {
+  const d = new DOMParser().parseFromString(await RC.get(window.RC_CATEGORY + encodeURIComponent(query) + '/'), 'text/html');
   const out = new Map();
   for (const a of d.querySelectorAll('a[href*="/a/"]')) {
     const m = a.getAttribute('href').match(/\/a\/([^/]+)-(\d{6,})\/?$/);
-    if (m && !out.has(m[2])) out.set(m[2], {id: m[2], url: new URL(a.getAttribute('href'), location.origin).href, slug: m[1]});
+    if (m && !out.has(m[2])) out.set(m[2], {id: m[2], url: new URL(a.getAttribute('href'), location.origin).href,
+                                            slug: m[1].replace(/-/g, ' ')});
   }
   return [...out.values()];
 };
@@ -36,10 +43,22 @@ RC.item = async function (v) {
     let j; try { j = JSON.parse(s.textContent); } catch (e) { continue; }
     for (const p of [].concat(j['@graph'] || j)) {
       if (p['@type'] === 'Product' && p.image && ((p.url || '') + (p['@id'] || '')).includes(v.id))
-        return {url: v.url, title: p.name, images: [].concat(p.image)};
+        return {id: v.id, url: v.url, title: p.name, images: [].concat(p.image)};
     }
   }
   return null;
+};
+RC.search = async function (q) {
+  const found = await RC.list(q.query);
+  const cands = found.filter(v => RC.matches(q.query, v.slug));
+  const out = [];
+  for (const v of cands.slice(0, window.RC_PER_RELEASE || 5)) {
+    await RC.sleep(4000 + Math.random() * 2000);
+    const it = await RC.retry(() => RC.item(v));
+    RC.pages++;
+    if (it) out.push(it);
+  }
+  return {results: found.length, candidates: out};
 };
 RC.flush = function () {
   const ids = Object.keys(RC.pending);
@@ -47,7 +66,7 @@ RC.flush = function () {
   RC.batch++;
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([JSON.stringify(RC.pending)], {type: 'application/json'}));
-  a.download = 'ricardo-' + pass + '-batch-' + String(RC.batch).padStart(3, '0') + '-' + Date.now() + '.json';
+  a.download = 'ricardo-' + run + '-batch-' + String(RC.batch).padStart(3, '0') + '-' + Date.now() + '.json';
   document.body.appendChild(a); a.click(); a.remove();
   ids.forEach(id => RC.done.add(id)); RC.pending = {};
   try { localStorage.setItem(key, JSON.stringify([...RC.done])); } catch (e) {}
@@ -62,29 +81,13 @@ RC.retry = async function (f) {
 RC.run = async function () {
   if (RC.running) return; RC.running = true; RC.error = null; RC.stop = false;
   try {
-    if (!RC.listed) {
-      const seen = new Set();
-      for (let n = 1; n < 1000 && !RC.stop; n++) {
-        const got = await RC.retry(() => RC.list(n));
-        const fresh = got.filter(v => !seen.has(v.id));
-        if (!fresh.length) break;
-        fresh.forEach(v => { seen.add(v.id); RC.listings.push(v); });
-        RC.pages = n;
-        await RC.sleep(3000 + Math.random() * 2000);
-      }
-      if (RC.stop) return;
-      RC.listed = true;
-      RC.listings = RC.listings.filter(v => !other.test(v.slug.replace(/-/g, ' ')));
-      RC.listings.sort((a, b) => cib.test(a.slug.replace(/-/g, ' ')) - cib.test(b.slug.replace(/-/g, ' ')));
-    }
-    for (const v of RC.listings) {
+    for (const q of RC.queue) {
       if (RC.stop) break;
-      if (skip.has(v.id) || RC.done.has(v.id) || v.id in RC.pending) continue;
-      RC.current = v.id;
-      const r = await RC.retry(() => RC.item(v));
-      RC.pending[v.id] = r || {url: v.url, title: v.slug, images: []};
-      RC.items++;
-      await RC.sleep(4000 + Math.random() * 2000);
+      if (RC.done.has(q.release) || q.release in RC.pending) continue;
+      RC.current = q.release;
+      RC.pending[q.release] = await RC.retry(() => RC.search(q));
+      RC.searches++;
+      await RC.sleep(8000 + Math.random() * 4000);
     }
     RC.finished = !RC.stop;
   } catch (e) { RC.error = (RC.current || '') + ': ' + e.message; RC.errorAt = new Date().toISOString(); }

@@ -1,13 +1,13 @@
-// Jauce (Yahoo! Auctions Japan) crawl in a www.jauce.com tab, for jauce_photos.py. Set before loading: window.JC_PASS
-// (the pass name, as the queries'), window.JC_QUEUE (the queries). A search is a fetch() of /search/<words joined by +>
+// Jauce (Yahoo! Auctions Japan) crawl in a www.jauce.com tab, for jauce_photos.py. Set before loading: window.JC_RUN
+// (the run id, src/search_run.py), window.JC_QUEUE (the queries). A search is a fetch() of /search/<words joined by +>
 // (the tab must have passed Jauce's "Loading..." cookie page once, by one search typed in its own search box); 404 with
 // "No results found." is zero results. Results: {release: [{id, title, image (the path after auctions.c.yimg.jp/), w, h}]},
-// at most 10, boxed listings (box, manual, unopened) last; batches downloaded as jauce-<pass>-batch-<n>.json.
+// at most 10, boxed listings (box, manual, unopened) last; batches downloaded as jauce-<run>-batch-<n>.json.
 // window.JC_ALL_PHOTOS = n (the user, 2026-12-01): the first n results also get "images", every photo of the listing
 // (its page, one every 4 to 6 s).
 (function () {
-const pass = window.JC_PASS, key = 'JC.results.' + pass;
-const JC = window.JC = {pass, results: {}, queue: [], running: false, done: 0};
+const run = window.JC_RUN, key = 'JC.results.' + run;
+const JC = window.JC = {run, results: {}, queue: [], running: false, done: 0};
 try { JC.results = JSON.parse(localStorage.getItem(key) || '{}'); } catch (e) {}
 // left out: not a cartridge (box or manual only, no cartridge, guides, consoles, accessories, repros); lots kept (the user, 2026-11-17)
 JC.BAD = /外箱のみ|箱のみ|空箱|説明書のみ|ソフト(なし|無し)|攻略本|ガイドブック|ケースのみ|ポスター|チラシ|本体|アダプタ|ケーブル|リプロ|互換/;
@@ -56,7 +56,7 @@ JC.flush = function () {
   JC.batch++;
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([JSON.stringify(part)], {type: 'application/json'}));
-  a.download = 'jauce-' + pass + '-batch-' + String(JC.batch).padStart(3, '0') + '.json'; document.body.appendChild(a); a.click(); a.remove();
+  a.download = 'jauce-' + run + '-batch-' + String(JC.batch).padStart(3, '0') + '.json'; document.body.appendChild(a); a.click(); a.remove();
   return Object.keys(part).length;
 };
 JC.run = async function () {

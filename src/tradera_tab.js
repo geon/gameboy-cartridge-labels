@@ -1,13 +1,13 @@
-// Tradera title searches in a www.tradera.com tab, for tradera_photos.py ingest. Set before loading: window.TR_PASS,
+// Tradera title searches in a www.tradera.com tab, for tradera_photos.py ingest. Set before loading: window.TR_RUN,
 // window.TR_QUEUE (tradera_photos.py queries). Per release, the search page for sale and sold (/search?q=...,
 // &itemStatus=Sold) is fetched, its Next.js flight data (the strings of self.__next_f.push([1, "..."]), each decoded
 // as JSON) joined, and its "items":[...] array read: at most 60 items each, the fields ingest uses. Filtering is
-// done in ingest. One release every 8 to 12 s; batches downloaded as tradera-<pass>-batch-<n>.json every 2 minutes.
+// done in ingest. One release every 8 to 12 s; batches downloaded as tradera-<run>-batch-<n>.json every 2 minutes.
 // window.TR_ALL_PHOTOS = n (the user, 2026-12-01): the first n items also get "images" (every photo's path after
 // img.tradera.net/images/), from their listing pages, one every 4 to 6 s.
 (function () {
-const pass = window.TR_PASS, key = 'TR.results.' + pass;
-const TR = window.TR = {pass, results: {}, queue: [], running: false, done: 0};
+const run = window.TR_RUN, key = 'TR.results.' + run;
+const TR = window.TR = {run, results: {}, queue: [], running: false, done: 0};
 try { TR.results = JSON.parse(localStorage.getItem(key) || '{}'); } catch (e) {}
 TR.sleep = ms => new Promise(r => setTimeout(r, ms));
 TR.items = function (html) {
@@ -61,7 +61,7 @@ TR.flush = function () {
   TR.batch++;
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([JSON.stringify(part)], {type: 'application/json'}));
-  a.download = 'tradera-' + pass + '-batch-' + String(TR.batch).padStart(3, '0') + '.json'; document.body.appendChild(a); a.click(); a.remove();
+  a.download = 'tradera-' + run + '-batch-' + String(TR.batch).padStart(3, '0') + '.json'; document.body.appendChild(a); a.click(); a.remove();
   return Object.keys(part).length;
 };
 TR.run = async function () {
