@@ -57,6 +57,10 @@
 #      print's id), never poor fits, never carried; they take part in stage 2's links (a new photo of a frozen print joins
 #      its family), and their family's ink frame is moved onto the frame they were frozen in (anchor_to_frozen), so the
 #      family's other label photos line up with them.
+#      With --redo-frozen (make solve REDO_FROZEN=1; the user, 2026-12-02: their poses made before a fix): refined as a
+#      stored print's from their accepted poses, still never poor fits, still marked their print's ("frozen"), and
+#      solve.json says "redo_frozen", so the prints step writes the poses back into the frozen prints (their label
+#      photos unchanged: never joined). Their images stay until make refreeze.
 #      A label photo find tagged with a match to a frozen print's image and no good pose of its own gets its pose from
 #      that match where the pixels agree, and joins that print's family (from_frozen_match).
 #   3. An approximate cut alone in its family: its pose carried from a precise label photo it matches, where their
@@ -1911,7 +1915,7 @@ def mark_stored(lps, frozen_records, stored_records):
 
 
 def solve(found, matches, edges_dir, photo_paths=None, frozen_records=None, frozen_entries=None, stored_records=None,
-          print_groups=None, print_serial=None):
+          print_groups=None, print_serial=None, redo_frozen=None):
     lps = found["label_photos"]
     keys = [lp["key"] for lp in lps]
     if len(set(keys)) < len(keys):  # find makes keys unique (find.unique_keys); two alike would both be merged away
@@ -1945,7 +1949,7 @@ def solve(found, matches, edges_dir, photo_paths=None, frozen_records=None, froz
     for d, k in merged.items():
         merged_into.setdefault(k, []).append(d)
     offsets, family_of, poor, links_info, corrections, groups = stage2(lps, fits, candidates, photo_paths or {}, print_serial)
-    poor -= set(frozen_records)  # a frozen label photo is never a poor fit
+    poor -= set(frozen_records) | set(redo_frozen or {})  # a frozen label photo is never a poor fit
     links_info["shapes chosen by the fit"] = shapes_chosen
     links_info["carried from their print"] = carried_in
     links_info["strings off the label, dropped"] = strings_off
@@ -2006,6 +2010,9 @@ def solve(found, matches, edges_dir, photo_paths=None, frozen_records=None, froz
                   "print_correction_mm": None if print_moved is None else round(print_moved, 3),
                   "edge": f.get("edge"), "merged": sorted(merged_into.get(k, [])), "carried_in_print": f.get("carried_in_print")}
     anchor_to_frozen(out, frozen_records, groups)
+    for k, pid in (redo_frozen or {}).items():  # REDO_FROZEN=1: refined, still its frozen print's (never carried)
+        if k in out:
+            out[k]["frozen"] = pid
     links_info["from frozen print matches"] = from_frozen_match(out, lps, failed, photo_paths or {}, frozen_entries or {})
     carry_alone(out, lps, matches, photo_paths or {}, links_info)
     links_info["carried into their print's shape or out of a poor fit"] = carry_left_out(out, lps, matches, print_groups)
@@ -2267,6 +2274,7 @@ def page(out_dir, chosen, result, sizes):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--sample", action="store_true")
+    ap.add_argument("--redo-frozen", action="store_true", help="frozen prints' label photos refined as stored ones (REDO_FROZEN=1)")
     args = ap.parse_args()
     chosen = photos.chosen(args.sample)
     gen = photos.generated(args.sample)
@@ -2282,7 +2290,8 @@ def main():
     code = [__file__, edge_fit.__file__] + [os.path.join(edge_fit.MODELS, f) for f in os.listdir(edge_fit.MODELS) if f.endswith(".onnx")]
     # done again for a deleted photo too (remove-photos): a deletion makes no input newer, and find isn't redone for it
     deleted = os.path.exists(out) and any(r["photo"] not in chosen for r in json.load(open(out))["label_photos"].values())
-    if deleted or any(steps.stale(out, c) for c in code) or os.path.getmtime(out) < max(os.path.getmtime(p) for p in inputs):
+    redo = args.redo_frozen and not (os.path.exists(out) and json.load(open(out)).get("redo_frozen"))
+    if redo or deleted or any(steps.stale(out, c) for c in code) or os.path.getmtime(out) < max(os.path.getmtime(p) for p in inputs):
         found = json.load(open(found_file))
         found["label_photos"] = [lp for lp in found["label_photos"] if lp["photo"] in chosen]  # deleted since find ran: left out
         entries = frozen.load()
@@ -2291,11 +2300,18 @@ def main():
         stored = {k: r["pose"] for p in store["prints"].values() if not p.get("frozen") for k, r in p["label_photos"].items()
                   if (r.get("pose") or {}).get("plastic_to_photo") is not None}
         print_groups = [sorted(p["label_photos"]) for p in store["prints"].values() if not p.get("frozen")]
+        redo_frozen = {}
+        if args.redo_frozen:  # REDO_FROZEN=1: their accepted poses the start, as a stored print's; membership unchanged
+            redo_frozen = {k: r["frozen"] for k, r in fz.items() if r.get("plastic_to_photo") is not None}
+            stored.update({k: fz[k] for k in redo_frozen})
+            print_groups += [sorted(p["label_photos"]) for p in store["prints"].values() if p.get("frozen")]
         print_serial = {k: p["serial"] for p in store["prints"].values() if p.get("serial") for k in p["label_photos"]}
         print_serial.update({k: re.match(r"[A-Z]+-[A-Z0-9]+-[A-Z]+", r["frozen"]).group(0) for k, r in fz.items()
                              if k not in print_serial and re.match(r"[A-Z]+-[A-Z0-9]+-[A-Z]+", r["frozen"])})
-        result = solve(found, match.read_matches(os.path.join(gen, "match"), list(chosen)), os.path.join(gen, "edges"), chosen, fz, entries, stored,
-                       print_groups, print_serial)
+        result = solve(found, match.read_matches(os.path.join(gen, "match"), list(chosen)), os.path.join(gen, "edges"), chosen,
+                       {} if args.redo_frozen else fz, entries, stored, print_groups, print_serial, redo_frozen)
+        if args.redo_frozen:
+            result["redo_frozen"] = True  # the prints step writes these poses back into the frozen prints
         steps.write_json(out, result)
     result = json.load(open(out))
     sizes = {s: json.load(open(os.path.join(gen, "read-text", s + ".json")))["size"] or [1, 1] for s in chosen}

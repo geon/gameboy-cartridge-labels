@@ -48,9 +48,11 @@
 #   The label photos in every photo, from serials read and matches, into generated/find/label-photos.json; the page
 #   generated/find/index.html. Needs make read-text and make match.
 #
-#   make solve
+#   make solve [REDO_FROZEN=1]
 #   Every label photo's homography into ink coordinates (the sticker's cut fitted to the edges, the linked sets aligned
 #   by their matches) into generated/solve/solve.json; the page generated/solve/index.html. Needs make find and edges.
+#   REDO_FROZEN=1 (also on make all): frozen prints' label photos refined too, from their accepted poses, and the prints
+#   step writes the new poses into them; they stay frozen and get no new label photos. Then make refreeze for their images.
 #
 #   make straighten
 #   Every solved label photo in ink coordinates (20 px/mm, 5 mm around the label) and its sticker's cut edges found in
@@ -179,7 +181,7 @@ clean-edges:
 	rm -rf $(GENERATED)/edges
 
 solve:
-	$(PYTHON) src/solve.py $(SAMPLE_FLAG)
+	$(PYTHON) src/solve.py $(SAMPLE_FLAG) $(if $(REDO_FROZEN),--redo-frozen,)
 
 clean-solve:
 	rm -rf $(GENERATED)/solve

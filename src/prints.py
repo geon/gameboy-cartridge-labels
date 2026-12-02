@@ -297,6 +297,17 @@ def main():
         for pid in sorted(store.prints):
             if not store.prints[pid].get("frozen"):
                 store.write_back(pid, {k: record(k) for k in store.prints[pid]["label_photos"]})
+        # a solve with REDO_FROZEN=1: the frozen prints' refined poses written back (the user's say, so manual: they stay
+        # frozen, their label photos and outlines as accepted; never joined by new label photos)
+        if json.load(open(solve_file)).get("redo_frozen"):
+            redone = 0
+            for pid in sorted(store.prints):
+                p = store.prints[pid]
+                if p.get("frozen"):
+                    poses = {k: {**r, "pose": solved[k]} for k, r in p["label_photos"].items() if solved.get(k, {}).get("frozen") == pid}
+                    store.write_back(pid, poses, manual=True)
+                    redone += len(poses)
+            print(f"REDO_FROZEN: {redone} frozen label photos' poses written back", flush=True)
         # 3. new label photos
         stored = store.print_of()
         new = sorted(k for k in solved if k not in stored)
