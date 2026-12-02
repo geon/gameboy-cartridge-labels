@@ -676,84 +676,6 @@
   "source": "otakaraou",
   "title_on_page": "とっとこハム太郎 ハムハムスポーツ ゲームボーイアドバンスソフト"
  },
- "00a185a0a635fb497fcbcc4c026a3fff8b973115": {
-  "also": [
-   {
-    "checked": {
-     "date": "2026-12-01",
-     "serials": [
-      "AGB-BPKP-EUR"
-     ]
-    },
-    "fetched": "2026-12-01",
-    "file": "ebay-278314194109-5.jpg",
-    "image_url": "https://i.ebayimg.com/images/g/3FIAAeSwGFpqjyhV/s-l1600.jpg",
-    "page_url": "https://www.ebay.com/itm/278314194109",
-    "photo": 5,
-    "photos": 8,
-    "query": "Payback GBA PAL",
-    "searched_release": "AGB-BPKP",
-    "searched_serial": "AGB-BPKP",
-    "source": "ebay-search",
-    "title_on_page": "Payback Nintendo Gameboy Advance ModulWird in neuem Fenster oder Tab geöffnet"
-   },
-   {
-    "checked": {
-     "date": "2026-12-01",
-     "serials": [
-      "AGB-BPKP-EUR"
-     ]
-    },
-    "fetched": "2026-12-01",
-    "file": "ebay-278314194109-7.jpg",
-    "image_url": "https://i.ebayimg.com/images/g/D7oAAeSw0fJqjyhc/s-l1600.jpg",
-    "page_url": "https://www.ebay.com/itm/278314194109",
-    "photo": 7,
-    "photos": 8,
-    "query": "Payback GBA PAL",
-    "searched_release": "AGB-BPKP",
-    "searched_serial": "AGB-BPKP",
-    "source": "ebay-search",
-    "title_on_page": "Payback Nintendo Gameboy Advance ModulWird in neuem Fenster oder Tab geöffnet"
-   },
-   {
-    "checked": {
-     "date": "2026-12-01",
-     "serials": [
-      "AGB-BPKP-EUR"
-     ]
-    },
-    "fetched": "2026-12-01",
-    "file": "ebay-278314194109.jpg",
-    "image_url": "https://i.ebayimg.com/images/g/2~AAAeSw~gJqjyhI/s-l1600.jpg",
-    "page_url": "https://www.ebay.com/itm/278314194109",
-    "photo": 1,
-    "photos": 8,
-    "query": "Payback GBA PAL",
-    "searched_release": "AGB-BPKP",
-    "searched_serial": "AGB-BPKP",
-    "source": "ebay-search",
-    "title_on_page": "Payback Nintendo Gameboy Advance ModulWird in neuem Fenster oder Tab geöffnet"
-   }
-  ],
-  "checked": {
-   "date": "2026-12-01",
-   "serials": [
-    "AGB-BPKP-EUR"
-   ]
-  },
-  "fetched": "2026-12-01",
-  "file": "ebay-278314194109-3.jpg",
-  "image_url": "https://i.ebayimg.com/images/g/LzIAAeSwNRJqjyhP/s-l1600.jpg",
-  "page_url": "https://www.ebay.com/itm/278314194109",
-  "photo": 3,
-  "photos": 8,
-  "query": "Payback GBA PAL",
-  "searched_release": "AGB-BPKP",
-  "searched_serial": "AGB-BPKP",
-  "source": "ebay-search",
-  "title_on_page": "Payback Nintendo Gameboy Advance ModulWird in neuem Fenster oder Tab geöffnet"
- },
  "00a3138166318de8676557e0282217f63b435729": {
   "fetched": "2026-11-22",
   "file": "ebay-227240381811.jpg",
@@ -4434,17 +4356,6 @@
   "source": "mercari-search",
   "title_on_page": "Nintendo Game Boy Advance GBA Games LEGO Star Wars II & Defender Lot of 2 Carts"
  },
- "039ec996951aaad183b4cd0ad3738527ca8021f7": {
-  "fetched": "2026-11-30",
-  "file": "mercari-m84063900630.jpg",
-  "image_url": "https://u-mercari-images.mercdn.net/photos/m84063900630_1.jpg",
-  "page_url": "https://www.mercari.com/us/item/m84063900630/",
-  "query": "The New Adventures of Mary-Kate & Ashley Game Boy PAL",
-  "searched_release": "DMG-AXFP",
-  "searched_serial": "DMG-AXFP-EUR",
-  "source": "mercari-search",
-  "title_on_page": "New Adventures of Mary-Kate & Ashley (Game Boy Color) Authentic"
- },
  "03a8fb36d0ac7d0e4a83333ebc6311c32019d6ec": {
   "fetched": "2026-11-11",
   "file": "yahoo-l1251677480.jpg",
@@ -7704,25 +7615,6 @@
   "searched_serial": "AGB-BGXJ",
   "source": "ebay-search",
   "title_on_page": "Gunstar Super Heroes (Nintendo Game Boy Advance, 2005)"
- },
- "066a8ef6ad29f30374bda69843eb54cbe5147556": {
-  "checked": {
-   "date": "2026-12-01",
-   "serials": [
-    "CGB-BYTE-USA"
-   ]
-  },
-  "fetched": "2026-12-01",
-  "file": "ebay-198823201761.jpg",
-  "image_url": "https://i.ebayimg.com/images/g/OvkAAeSwlRNpgbrF/s-l1600.jpg",
-  "page_url": "https://www.ebay.com/itm/198823201761",
-  "photo": 1,
-  "photos": 2,
-  "query": "Pokémon Crystal Version Game Boy Color cartridge",
-  "searched_release": "CGB-BYTE",
-  "searched_serial": "CGB-BYTE-USA",
-  "source": "ebay-search",
-  "title_on_page": "Nintendo Pokémon Crystal Version Game Boy Color Cartridge saves trades tested Opens in a new window or tab"
  },
  "066bb6e67b75312351281d4124f2f0b205ba18ea": {
   "checked": {
@@ -13393,16 +13285,6 @@
   "page_url": "https://www.tradera.com/item/300306/746809447/virtual-kasparov-game-boy-advance-",
   "source": "tradera-category",
   "title_on_page": "Virtual Kasparov (Game Boy Advance)"
- },
- "0ba61260b6fd95993fef47ba0e4f1cd3ea4fe1cd": {
-  "fetched": "2026-11-18",
-  "file": "porvoonpelikauppa-347f01d9d8.jpeg",
-  "image_url": "https://porvoonpelikauppa.fi/assets/shop/images/items/ab47/shark-tale-loose-gameboy-advance.jpeg",
-  "page_url": "https://porvoonpelikauppa.fi/shark-tale-loose-gameboy-advance",
-  "shop": "Porvoonpelikauppa",
-  "source": "shop-porvoonpelikauppa",
-  "system": "GBA",
-  "title_on_page": "Shark Tale Loose Gameboy Advance"
  },
  "0ba7b4e7a3ade3e5045931186fe7f84fdf1248a6": {
   "fetched": "2026-11-11",
@@ -20464,14 +20346,6 @@
   "source": "tradera-category",
   "title_on_page": "Bamse till Nintendo Game Boy / GB - SCN"
  },
- "1272eedc9d0a4715740a69424d9f2cca69181052": {
-  "fetched": "2026-11-22",
-  "file": "blocket-25072741.jpg",
-  "image_url": "https://images.blocketcdn.se/dynamic/1600w/item/25072741/1a8aea62-0143-4c6f-a4e1-36e61ca54fe3",
-  "page_url": "https://www.blocket.se/recommerce/forsale/item/25072741",
-  "source": "blocket-search",
-  "title_on_page": "Pokémon Mystery Dungeon - Gameboy Advance"
- },
  "1273b5852561b78e445602b4fc00adde3396e7ad": {
   "fetched": "2026-11-09",
   "file": "ebay-267829933778.jpg",
@@ -24475,25 +24349,6 @@
   "searched_serial": "AGB-AMTE-USA",
   "source": "ebay-search",
   "title_on_page": "Metroid Fusion Game Boy Advance GBA Cartridge Nintendo Action"
- },
- "165dec8691f792ba8524f06fa04f23edbc5740a5": {
-  "checked": {
-   "date": "2026-12-01",
-   "serials": [
-    "AGB-BGDE-USA"
-   ]
-  },
-  "fetched": "2026-12-01",
-  "file": "ebay-237102066251.jpg",
-  "image_url": "https://i.ebayimg.com/images/g/QfIAAeSwp7tqv7Tt/s-l1600.jpg",
-  "page_url": "https://www.ebay.com/itm/237102066251",
-  "photo": 1,
-  "photos": 2,
-  "query": "Baldur's Gate: Dark Alliance GBA cartridge",
-  "searched_release": "AGB-BGDE",
-  "searched_serial": "AGB-BGDE",
-  "source": "ebay-search",
-  "title_on_page": "Baldur's Gate: Dark Alliance (Game Boy Advance, 2004) Cart Only - TestedOpens in a new window or tab"
  },
  "165f40663affd3b8cc642133cad189496706bb93": {
   "fetched": "2026-11-13",
@@ -45977,25 +45832,6 @@
   "searched_serial": "CGB-BGHE-USA",
   "source": "mercari-search",
   "title_on_page": "The Grinch Game Boy Color GBC Authentic Konami 2000 Cartridge Tested"
- },
- "29f1b901f84f90b3697c09f7c05c23fffa316ec0": {
-  "checked": {
-   "date": "2026-12-01",
-   "serials": [
-    "AGB-BJXE-USA"
-   ]
-  },
-  "fetched": "2026-12-01",
-  "file": "ebay-377681745425-5.jpg",
-  "image_url": "https://i.ebayimg.com/images/g/YDUAAeSwynBrCZ7V/s-l1600.jpg",
-  "page_url": "https://www.ebay.com/itm/377681745425",
-  "photo": 5,
-  "photos": 7,
-  "query": "Spider-Man 3 GBA PAL",
-  "searched_release": "AGB-BI3P",
-  "searched_serial": "AGB-BI3P-UKV",
-  "source": "ebay-search",
-  "title_on_page": "Spider-Man 3 GBA Spiel Nintendo Game Boy Advance nur Cartridge Wird in neuem Fenster oder Tab geöffnet"
  },
  "29f8677bfd4553e96e3213b734e983d6ce65e452": {
   "fetched": "2026-11-18",
@@ -70510,16 +70346,6 @@
   "source": "ebay-search",
   "title_on_page": "Crash Bandicoot 2: N-Tranced Nintendo Game Boy Advance GBA Authentic Cart Tested"
  },
- "3fb43ffdb30b25de8458fa30a1b862922cebee8c": {
-  "fetched": "2026-11-18",
-  "file": "dkretro-25da012bc2.jpg",
-  "image_url": "https://cdn.shopify.com/s/files/1/0856/2383/2841/files/20251210_220445.jpg",
-  "page_url": "https://www.dkretro.dk/products/payback-game-boy-advance",
-  "shop": "DKretro",
-  "source": "shop-dkretro",
-  "system": "GBA",
-  "title_on_page": "Payback (Game Boy Advance)"
- },
  "3fb6d767b3a7749ca62b55963cf1da48791b68ae": {
   "fetched": "2026-11-18",
   "file": "retro-mtl-39f90674e6.jpg",
@@ -75439,25 +75265,6 @@
   "source": "ebay-search",
   "title_on_page": "Ct Special Forces Back To Hell Gba Gameboy Advance Game Boy"
  },
- "440e826d2eafda95da2181f60940108c1b812ee4": {
-  "checked": {
-   "date": "2026-12-01",
-   "serials": [
-    "DMG-AGTP-EUR"
-   ]
-  },
-  "fetched": "2026-12-01",
-  "file": "ebay-287596302840-11.jpg",
-  "image_url": "https://i.ebayimg.com/images/g/8pIAAeSwYllqrq0h/s-l1600.jpg",
-  "page_url": "https://www.ebay.com/itm/287596302840",
-  "photo": 11,
-  "photos": 14,
-  "query": "Stargate Game Boy PAL",
-  "searched_release": "DMG-AGTP",
-  "searched_serial": "DMG-AGTP-EUR",
-  "source": "ebay-search",
-  "title_on_page": "Stargate | GameBoy Spiel Modul | Nintendo Game Boy | NEUWERTIGWird in neuem Fenster oder Tab geöffnet"
- },
  "44100b4918403950986c9a310ac1ae8d4df758ce": {
   "fetched": "2026-11-11",
   "file": "yahoo-q1240729011.jpg",
@@ -78497,15 +78304,6 @@
   "original_name": "Track & Field (USA, Europe).png",
   "serial_on_label": "DMG-KH-USA",
   "source": "launchbox-abeezy1388"
- },
- "46c2845c28913e00b889631aa500d435c0418ea3": {
-  "category": 300306,
-  "fetched": "2026-11-17",
-  "file": "tradera-740911260.jpg",
-  "image_url": "https://img.tradera.net/images/709/652621709_1f3cd56d-63ac-40dc-990a-dc06b5207289.jpg",
-  "page_url": "https://www.tradera.com/item/300306/740911260/pokémon-mystery-dungeon-red-rescue-team-spel-for-game-boy-advance",
-  "source": "tradera-category",
-  "title_on_page": "Pokémon Mystery Dungeon: Red Rescue Team spel för Game Boy Advance"
  },
  "46c771c31b9a384f8a13f92d3f981f12584293c1": {
   "category": "gameboy-advance/games",
@@ -86271,15 +86069,6 @@
   "source": "google-lens",
   "title_on_page": "Japanese Puzzle & Tantei Collection GBA Nintendo Gameboy ..."
  },
- "4e11282b7c8a4319425f240ea1474ff10b0ec65e": {
-  "category": 300306,
-  "fetched": "2026-11-17",
-  "file": "tradera-750875596.jpg",
-  "image_url": "https://img.tradera.net/images/873/660340873_f5d1f0fe-3901-498a-9300-4c4c9de92970.jpg",
-  "page_url": "https://www.tradera.com/item/300306/750875596/pokémon-mystery-dungeon-red-rescue-team-game-boy-advance-gba-",
-  "source": "tradera-category",
-  "title_on_page": "Pokémon Mystery Dungeon: Red Rescue Team (Game Boy Advance / GBA)"
- },
  "4e116a5ef66816e23d56a79c3757e8c1bc7b510c": {
   "fetched": "2026-11-11",
   "file": "ebay-287637608068.jpg",
@@ -89621,25 +89410,6 @@
   ],
   "source": "google-lens",
   "title_on_page": "Tiger woods pga tour 2004 game boy advance - Jeux vidéo"
- },
- "5129f82967fb534366b04d33c3f16982f856b8f7": {
-  "checked": {
-   "date": "2026-12-01",
-   "serials": [
-    "AGB-BGDE-USA"
-   ]
-  },
-  "fetched": "2026-12-01",
-  "file": "ebay-198808460163-2.jpg",
-  "image_url": "https://i.ebayimg.com/images/g/mCIAAeSwr8Bq7-pW/s-l1600.jpg",
-  "page_url": "https://www.ebay.com/itm/198808460163",
-  "photo": 2,
-  "photos": 6,
-  "query": "Baldur's Gate: Dark Alliance GBA cartridge",
-  "searched_release": "AGB-BGDE",
-  "searched_serial": "AGB-BGDE",
-  "source": "ebay-search",
-  "title_on_page": "Baldur's Gate: Dark Alliance, GBA, Tested and Saves, Fast Shipping!Opens in a new window or tab"
  },
  "5129ff0969ffd5b02fa75781d4dd5db4aadb0a27": {
   "file": "jnlgame/dmg/DMG-R8-USA.jpg",
@@ -113766,17 +113536,6 @@
   "source": "ebay-search",
   "title_on_page": "Nintendo GameBoy - The Chessmaster"
  },
- "67899ec51065b70d14f607f306e96c647a371dd0": {
-  "fetched": "2026-11-30",
-  "file": "mercari-m84995478218.jpg",
-  "image_url": "https://u-mercari-images.mercdn.net/photos/m84995478218_1.jpg",
-  "page_url": "https://www.mercari.com/us/item/m84995478218/",
-  "query": "The New Adventures of Mary-Kate & Ashley Game Boy PAL",
-  "searched_release": "DMG-AXFP",
-  "searched_serial": "DMG-AXFP-EUR",
-  "source": "mercari-search",
-  "title_on_page": "Vintage Nintendo Gameboy Game The New Adventures Of Mary Kate And Ashley"
- },
  "678f41c1597513c5f1b27f9fcecbec9f3179b9d1": {
   "also": [
    {
@@ -119629,15 +119388,6 @@
   "source": "unrecorded",
   "title_on_page": "Dragon Ball Z: Taiketsu Nintendo Game Boy Advance NRMT  cartridge Only"
  },
- "6c958497f6dea46e75edea26fffd40ac61275055": {
-  "category": 300306,
-  "fetched": "2026-11-17",
-  "file": "tradera-758664240.jpg",
-  "image_url": "https://img.tradera.net/images/211/666435211_72797839-9720-43f3-8815-0bdd9eadaccf.jpg",
-  "page_url": "https://www.tradera.com/item/300306/758664240/pokémon-mystery-dungeon-red-rescue-team",
-  "source": "tradera-category",
-  "title_on_page": "Pokémon Mystery Dungeon: Red Rescue Team"
- },
  "6c97f5d93915e98607d390559fe887abdd69709b": {
   "category": 300306,
   "fetched": "2026-11-17",
@@ -121132,25 +120882,6 @@
   "source": "unrecorded",
   "title_on_page": "Kill Switch for GameBoy Advance GBA  - Loose - Tested"
  },
- "6df326cc69a8a012b5029684e7d37865886722e0": {
-  "checked": {
-   "date": "2026-12-01",
-   "serials": [
-    "AGB-BGDE-USA"
-   ]
-  },
-  "fetched": "2026-12-01",
-  "file": "ebay-198808460163.jpg",
-  "image_url": "https://i.ebayimg.com/images/g/VEIAAeSw7PpqxUP6/s-l1600.jpg",
-  "page_url": "https://www.ebay.com/itm/198808460163",
-  "photo": 1,
-  "photos": 6,
-  "query": "Baldur's Gate: Dark Alliance GBA cartridge",
-  "searched_release": "AGB-BGDE",
-  "searched_serial": "AGB-BGDE",
-  "source": "ebay-search",
-  "title_on_page": "Baldur's Gate: Dark Alliance, GBA, Tested and Saves, Fast Shipping!Opens in a new window or tab"
- },
  "6df4039b713c88820ccf789d056f1ac0790a29d0": {
   "category": 300306,
   "fetched": "2026-11-17",
@@ -121806,17 +121537,6 @@
   "page_url": "https://www.tradera.com/item/300201/742352899/tetris-game-boy",
   "source": "tradera-category",
   "title_on_page": "Tetris - Game Boy"
- },
- "6e82627b310b76b905ced2fe08a89352721dab3c": {
-  "fetched": "2026-11-09",
-  "file": "ebay-168167205092.jpg",
-  "image_url": "https://i.ebayimg.com/images/g/rYEAAeSw71NplM4y/s-l1600.jpg",
-  "page_url": "https://www.ebay.com/itm/168167205092",
-  "query": "Shark Tale GBA cartridge",
-  "searched_release": "AGB-BSUE",
-  "searched_serial": "AGB-BSUE-USA",
-  "source": "unrecorded",
-  "title_on_page": "Shark Tale (Nintendo GameBoy Advance) (2004) (GBA) Cartridge Only"
  },
  "6e82fea01372ad7fbd050113d71c50ee87d26615": {
   "fetched": "2026-11-18",
@@ -125888,15 +125608,6 @@
   "source": "shop-retro-nintendo-kopen",
   "system": "GB",
   "title_on_page": "Pinocchio"
- },
- "72566903a6b19b088106004829789ff7d66a4c8d": {
-  "category": 300306,
-  "fetched": "2026-11-17",
-  "file": "tradera-744318467.jpg",
-  "image_url": "https://img.tradera.net/images/620/648662620_aed180d9-bb72-41f1-9e40-fa8b3f6e00ca.jpg",
-  "page_url": "https://www.tradera.com/item/300306/744318467/pokémon-mystery-dungeon-red-rescue-team-game-boy-advance",
-  "source": "tradera-category",
-  "title_on_page": "Pokémon Mystery Dungeon Red Rescue Team Game Boy Advance"
  },
  "726016e06540582db3be020a84bc427797533e0e": {
   "fetched": "2026-11-18",
@@ -141323,17 +141034,6 @@
   "source": "konsolenkost",
   "system": "GameBoy",
   "title_on_page": "Robocop 1 (Modul)"
- },
- "801df59425a3ea39783d3a5c4aea6dd3853a9bc0": {
-  "fetched": "2026-11-09",
-  "file": "ebay-407345349343.jpg",
-  "image_url": "https://i.ebayimg.com/images/g/N3QAAeSwpfhqndKL/s-l1600.jpg",
-  "page_url": "https://www.ebay.com/itm/407345349343",
-  "query": "Shark Tale GBA cartridge",
-  "searched_release": "AGB-BSUE",
-  "searched_serial": "AGB-BSUE-USA",
-  "source": "unrecorded",
-  "title_on_page": "Shark Tale Nintendo Game Boy Advance GBA Activision 2004 Cartridge"
  },
  "801fe63ca11734954e5be89faeeeeaf812c2ecbb": {
   "fetched": "2026-11-09",
@@ -158745,16 +158445,6 @@
   "source": "zockbar",
   "title_on_page": "Guilty Gear X Advance Edition"
  },
- "9071246f29759232e677b048033fd0984b58c076": {
-  "fetched": "2026-11-18",
-  "file": "2-hg-5b5235c114.jpg",
-  "image_url": "https://2hg.nl/145883/r-type-dx-game-only-gbc.jpg",
-  "page_url": "https://2hg.nl/en/93197-r-type-dx-game-only-gbc.html",
-  "shop": "2 HG",
-  "source": "shop-2-hg",
-  "system": "GBC",
-  "title_on_page": "R-Type DX (Game Only) - GBC"
- },
  "90743fea46efa2c20d324c7a66ad903fb3160e5b": {
   "fetched": "2026-11-18",
   "file": "2-hg-ada10fc55e.jpg",
@@ -162282,15 +161972,6 @@
   "system": "GB+GBC+GBA",
   "title_on_page": "R Type Game Boy"
  },
- "93a0b20f0a0e7af2e9b1539f124b74a85c54656a": {
-  "fetched": "2026-11-18",
-  "file": "golisto-145448.jpg",
-  "image_url": "https://golisto.fra1.cdn.digitaloceanspaces.com/img/eyJ1aWQiOiI1ZjJiMGVlNTc3YjhjZGFhIiwidHlwZSI6IkdPT0RfQVZBVEFSIiwiZGltZW5zaW9ucyI6eyJ3aWR0aCI6MTIwMCwiaGVpZ2h0Ijo4MDB9LCJibHVyaGFzaCI6IlVoUDY_VSVnfnF4XV8zaltNe2pbfnFvZkRpYXlqWWtDeHVqWyJ9.jpg",
-  "page_url": "https://golisto.com/goods/R29vZDoxNDU0NDg=/Payback(GB-Advance)",
-  "platform": "gba",
-  "source": "golisto-category",
-  "title_on_page": "Payback(GB Advance)"
- },
  "93a293b029debd970eddeb5f7997d694fdb2ca58": {
   "checked": {
    "date": "2026-12-01",
@@ -165637,25 +165318,6 @@
   "source": "unrecorded",
   "title_on_page": "Top Gun Combat Zones GBA (Nintendo Game Boy Advance, 2004) Cartridge Only"
  },
- "966de1901956980803873082da92d583e8c77009": {
-  "checked": {
-   "date": "2026-12-01",
-   "serials": [
-    "DMG-AGTP-EUR"
-   ]
-  },
-  "fetched": "2026-12-01",
-  "file": "ebay-287596302840-12.jpg",
-  "image_url": "https://i.ebayimg.com/images/g/K9AAAeSwZkVqrq0h/s-l1600.jpg",
-  "page_url": "https://www.ebay.com/itm/287596302840",
-  "photo": 12,
-  "photos": 14,
-  "query": "Stargate Game Boy PAL",
-  "searched_release": "DMG-AGTP",
-  "searched_serial": "DMG-AGTP-EUR",
-  "source": "ebay-search",
-  "title_on_page": "Stargate | GameBoy Spiel Modul | Nintendo Game Boy | NEUWERTIGWird in neuem Fenster oder Tab geöffnet"
- },
  "967218a7df66792dcb963b3e9947bd3fc3c6ab20": {
   "fetched": "2026-11-12",
   "file": "mercari-m18215811953.jpg",
@@ -167498,15 +167160,6 @@
   "source": "blocket-search",
   "title_on_page": "Nintendo Tony Hawk's Pro Skater 2 spel Game Boy Color"
  },
- "9824b9fdfa90611558997fd956e223cc2854fd72": {
-  "category": 300201,
-  "fetched": "2026-11-17",
-  "file": "tradera-747550270.jpg",
-  "image_url": "https://img.tradera.net/images/134/657745134_b2dd5741-8cc3-4cc0-be35-3e0c44db5c3e.jpg",
-  "page_url": "https://www.tradera.com/item/300201/747550270/super-mario-land-2-6-golden-coins-game-boy-",
-  "source": "tradera-category",
-  "title_on_page": "Super Mario Land 2: 6 Golden Coins (Game Boy)"
- },
  "982739738cb94fde85a73c1a1799fd5ebb60b9aa": {
   "file": "google/dmg/DMG-SP-USA-1.jpg",
   "original_name": "s-l1200 (24).jpg",
@@ -168043,17 +167696,6 @@
   "source": "konsolenkost",
   "system": "GameBoy",
   "title_on_page": "Daffy Duck Looney Tunes"
- },
- "98afef4fb7a681a9100712ff7d52b07cb89f0d7d": {
-  "fetched": "2026-11-30",
-  "file": "mercari-m71956619959.jpg",
-  "image_url": "https://u-mercari-images.mercdn.net/photos/m71956619959_1.jpg",
-  "page_url": "https://www.mercari.com/us/item/m71956619959/",
-  "query": "The New Adventures of Mary-Kate & Ashley Game Boy PAL",
-  "searched_release": "DMG-AXFP",
-  "searched_serial": "DMG-AXFP-EUR",
-  "source": "mercari-search",
-  "title_on_page": "Nintendo Game Boy The New Adventures Of Mary-Kate & Ashley & Get a Clue Games."
  },
  "98b3774c33bcc82594e76856aa5f5e9c5e1b5bc9": {
   "file": "ebay-hitjapan/dmg/DMG-GBA.webp",
@@ -172145,15 +171787,6 @@
   "source": "google-lens",
   "title_on_page": "BeatMania GB2 GotchaMix - GameBoy Color - Game Boy - Pocket ..."
  },
- "9c9e2879aba047668a95c5b6960344b4da8d2607": {
-  "category": 300306,
-  "fetched": "2026-11-17",
-  "file": "tradera-745701558.jpg",
-  "image_url": "https://img.tradera.net/images/157/656305157_778461ba-f4c7-4a73-8697-3bc0b4b34e8c.jpg",
-  "page_url": "https://www.tradera.com/item/300306/745701558/pokemon-mystery-dungeon-red-rescue-team-game-boy-advance",
-  "source": "tradera-category",
-  "title_on_page": "Pokemon Mystery Dungeon Red Rescue Team - Game Boy Advance"
- },
  "9ca012c86f56e0f9d547ffc270461f45853ad0a6": {
   "fetched": "2026-11-25",
   "file": "ebay-116958417263.jpg",
@@ -172731,17 +172364,6 @@
   "searched_serial": "CGB-AX2E-USA",
   "source": "unrecorded",
   "title_on_page": "NFL Blitz 2000 (Nintendo Game Boy Color, 1999) Cartridge Only - Tested"
- },
- "9d23cb438ba9f0f99b66f7996bfd3f0f3bbc3f4b": {
-  "fetched": "2026-11-11",
-  "file": "ebay-236511509164.jpg",
-  "image_url": "https://i.ebayimg.com/images/g/6TUAAeSwsU5pNLcR/s-l1600.jpg",
-  "page_url": "https://www.ebay.com/itm/236511509164",
-  "query": "Shark Tale GBA Japan cartridge",
-  "searched_release": "AGB-B9TJ",
-  "searched_serial": "AGB-B9TJ-JPN",
-  "source": "ebay-search",
-  "title_on_page": "Shark Tale GBA Game Boy Advance Cartridge Only -TESTED ~ Works Authentic"
  },
  "9d23e4120024ad6d5d0086209b8bbe4bda4562f3": {
   "fetched": "2026-11-18",
@@ -179488,23 +179110,6 @@
   "product_type": "Game Boy",
   "source": "superretro",
   "title_on_page": "Caesars Palace - Game Boy"
- },
- "a36ed24253162e43afee1361ddd1362b2ccac174": {
-  "fetched": "2026-11-28",
-  "file": "lens-AGB-B9TJ-JPN-paul-12.jpg",
-  "image_url": "https://m.media-amazon.com/images/I/61vaGjxKysL.jpg",
-  "page_url": "https://www.amazon.ca/ACTIVISION-80703-Shark-Tale/dp/B0002HRWAM",
-  "query_label_photo": "94159270b3fbd393326835301b4ef7f8f339ed97@53,39",
-  "query_text": "gameboy cartridge",
-  "searched_print": "AGB-B9TJ-JPN-paul",
-  "searched_release": "AGB-B9TJ",
-  "searched_serial": "AGB-B9TJ-JPN",
-  "size_on_google": [
-   1500,
-   1500
-  ],
-  "source": "google-lens",
-  "title_on_page": "Shark Tale : Amazon.ca: Video Games"
  },
  "a3717b0e5ad9c1397eda575fe6b67fd23060b783": {
   "fetched": "2026-11-18",
@@ -188690,16 +188295,6 @@
   "page": "https://gbhwdb.gekkio.fi/cartridges/AGB-BXWD-0/",
   "source": "gbhwdb"
  },
- "abf4e76b1f0d275f18efed4dabe939e951706ec9": {
-  "fetched": "2026-11-18",
-  "file": "2-hg-28e71c45ef.jpg",
-  "image_url": "https://2hg.nl/16672/shark-tale.jpg",
-  "page_url": "https://2hg.nl/en/6714-shark-tale.html",
-  "shop": "2 HG",
-  "source": "shop-2-hg",
-  "system": "GBA",
-  "title_on_page": "Shark Tale (Game Only) - GBA"
- },
  "abf7342434c2385a7574ecedc18d6645fafd2da0": {
   "fetched": "2026-11-11",
   "file": "ebay-318552770793.jpg",
@@ -190307,23 +189902,6 @@
   "source": "otakaraou",
   "title_on_page": "ハリー・ポッターと秘密の部屋 ゲームボーイアドバンスソフト"
  },
- "ad673d34ccc7ad408b14172c0d65213c57bbbf1d": {
-  "fetched": "2026-11-28",
-  "file": "lens-AGB-B9TJ-JPN-paul-06.jpg",
-  "image_url": "https://i.ebayimg.com/images/g/dFoAAOSwY5pejTHK/s-l1600.jpg",
-  "page_url": "https://www.ebay.ca/itm/333569506851",
-  "query_label_photo": "94159270b3fbd393326835301b4ef7f8f339ed97@53,39",
-  "query_text": "gameboy cartridge",
-  "searched_print": "AGB-B9TJ-JPN-paul",
-  "searched_release": "AGB-B9TJ",
-  "searched_serial": "AGB-B9TJ-JPN",
-  "size_on_google": [
-   1200,
-   900
-  ],
-  "source": "google-lens",
-  "title_on_page": "Shark Tale - Gameboy - Game Boy Advance - GBA - Game Cart | eBay"
- },
  "ad6a3649c784bf9ae798880a66b85737e4ece65a": {
   "fetched": "2026-11-18",
   "file": "la-tienda-de-videojuegos-38899e55e6.webp",
@@ -190527,23 +190105,6 @@
   "site": "zockbar.ch",
   "source": "zockbar",
   "title_on_page": "Tail 'Gator"
- },
- "ad8e03d166ea78d5c9ca83138d378fec3e259848": {
-  "checked": {
-   "date": "2026-12-01",
-   "serials": [
-    "CGB-BYTE-USA"
-   ]
-  },
-  "fetched": "2026-12-01",
-  "file": "ebay-900112955572.jpg",
-  "image_url": "https://i.ebayimg.com/images/g/fcsAAeSwGV1q5VUv/s-l1600.jpg",
-  "page_url": "https://www.ebay.com/itm/900112955572",
-  "query": "Pokémon Crystal Version Game Boy Color cartridge",
-  "searched_release": "CGB-BYTE",
-  "searched_serial": "CGB-BYTE-USA",
-  "source": "ebay-search",
-  "title_on_page": "Pokémon Crystal Version Nintendo Game Boy Color/Game Boy Video Game CartridgeOpens in a new window or tab"
  },
  "ad9024ce566cb3daf5e63dfe8fa86ff23ca65129": {
   "fetched": "2026-11-22",
@@ -191015,17 +190576,6 @@
   "original_name": "662074179_ad3afb42-9098-4ae2-a0a0-28ffd8331775.webp",
   "serial_on_label": "DMG-LE-USA",
   "source": "google"
- },
- "adebdf8a970fd67588e0513a43d003e942da84e0": {
-  "fetched": "2026-11-23",
-  "file": "ebay-267851351235.jpg",
-  "image_url": "https://i.ebayimg.com/images/g/Ww8AAeSwlT5rA4Cb/s-l1600.jpg",
-  "page_url": "https://www.ebay.com/itm/267851351235",
-  "query": "Mary-Kate and Ashley: Get A Clue Game Boy",
-  "searched_release": "DMG-BXFE",
-  "searched_serial": "DMG-BXFE-USA",
-  "source": "ebay-search",
-  "title_on_page": "The New Adventures Of Mary-Kate & Ashley & Get a Clue Games  (Nintendo Game BoyOpens in a new window or tab"
  },
  "adee1e3f0368986f4c26b7e07242f590f5d76315": {
   "fetched": "2026-11-18",
@@ -191827,15 +191377,6 @@
   "page_url": "https://www.jauce.com/auction/c1243143512",
   "source": "jauce",
   "title_on_page": "GB ゲームボーイ ハムスターパラダイス ソフトのみ 起動確認済"
- },
- "aec6933fd78488e22e14e9fe999b6fbe0ce978dc": {
-  "category": 300306,
-  "fetched": "2026-11-17",
-  "file": "tradera-745216273.jpg",
-  "image_url": "https://img.tradera.net/images/696/655934696_12aa22bc-3a36-4fd9-8125-b2623b5151c3.jpg",
-  "page_url": "https://www.tradera.com/item/300306/745216273/pokémon-mystery-dungeon-red-rescue-team-game-boy-advance-",
-  "source": "tradera-category",
-  "title_on_page": "Pokémon Mystery Dungeon: Red Rescue Team (Game Boy Advance)"
  },
  "aec8124ecb2c8d0757d71722017d3f90db506211": {
   "file": "gbhwdb/agb/AGB-B8KP-EUR.jpg",
@@ -199427,15 +198968,6 @@
   "source": "ebay-search",
   "title_on_page": "Donkey Kong Country Nintendo Game Boy Advance EUR Cartridge Only"
  },
- "b5927d1545c948e6b23bf322b25db11656ce34ae": {
-  "fetched": "2026-11-18",
-  "file": "golisto-78960.jpg",
-  "image_url": "https://golisto.fra1.cdn.digitaloceanspaces.com/img/eyJ1aWQiOiIxYTNiNjFmYTUxN2E3MGVhIiwidHlwZSI6IkdPT0RfQVZBVEFSIiwiZGltZW5zaW9ucyI6eyJ3aWR0aCI6Mjk5MiwiaGVpZ2h0IjoyOTkyfSwiYmx1cmhhc2giOiJVakxOKl5vZi07dDdfM29mUmpqW35xaltNeGpbUmpqW29mYXkifQ.jpg",
-  "page_url": "https://golisto.com/goods/R29vZDo3ODk2MA==/Payback-(Game-Boy-Advance)-L%C3%B8st-spil",
-  "platform": "gba",
-  "source": "golisto-category",
-  "title_on_page": "Payback (Game Boy Advance) - Løst spil"
- },
  "b59384bb8f6b0deb50117da011a4645d69b9a37a": {
   "fetched": "2026-11-13",
   "file": "ebay-336892996755.jpg",
@@ -201055,25 +200587,6 @@
   "searched_serial": "AGB-B2DJ-JPN",
   "source": "ebay-search",
   "title_on_page": "SUPER DONKEY KONG 2 Game Boy Advance GBA Nintendo JAPAN IMPORT - SHIPS FROM USA"
- },
- "b701e34db6e9800102b933a0f1bc552f2eedd64b": {
-  "checked": {
-   "date": "2026-12-01",
-   "serials": [
-    "DMG-AGTP-EUR"
-   ]
-  },
-  "fetched": "2026-12-01",
-  "file": "ebay-287142024934-11.jpg",
-  "image_url": "https://i.ebayimg.com/images/g/7kcAAeSwNtxpkImh/s-l1600.jpg",
-  "page_url": "https://www.ebay.com/itm/287142024934",
-  "photo": 11,
-  "photos": 14,
-  "query": "Stargate Game Boy PAL",
-  "searched_release": "DMG-AGTP",
-  "searched_serial": "DMG-AGTP-EUR",
-  "source": "ebay-search",
-  "title_on_page": "Stargate | GameBoy Spiel Modul | Nintendo Game Boy | NEUWERTIGWird in neuem Fenster oder Tab geöffnet"
  },
  "b7021d4857898e51c3db9193400af215f62c8c4e": {
   "fetched": "2026-11-22",
@@ -216933,10 +216446,6 @@
   "source": "mercari-search",
   "title_on_page": "TITLE\nGame Boy 3‑Game Bundle – Paperboy • NFL Football • Daedalian Opus"
  },
- "c49b0eab5244e3a4857f3980082d632b27b6ade0": {
-  "file": "DSCF4884 Ken Lawrence.JPEG",
-  "source": "reddit-u-thisco_be"
- },
  "c49ef08a636541c98a9ef7b991783bd02f2e81f4": {
   "file": "m37550024167_1.webp",
   "source": "mercari"
@@ -226628,24 +226137,6 @@
   "source": "ebay-search",
   "title_on_page": "Tiny Toon Adventures Wacky Sports (Nintendo Game Boy, 1994)Opens in a new window or tab"
  },
- "cd6508ab5af09d3a32337ec72fec8428cee8d173": {
-  "checked": {
-   "date": "2026-12-01",
-   "serials": [
-    "AGB-BSUE-USA"
-   ]
-  },
-  "fetched": "2026-12-01",
-  "file": "mercari-m61931640114.jpg",
-  "image_url": "https://u-mercari-images.mercdn.net/photos/m61931640114_1.jpg",
-  "page_url": "https://www.mercari.com/us/item/m61931640114/",
-  "photo": 1,
-  "query": "SHARK TALE GBA",
-  "searched_release": "AGB-MSAE",
-  "searched_serial": "AGB-MSAE",
-  "source": "mercari-search",
-  "title_on_page": "DreamWorks' Shark Tale"
- },
  "cd66eef81af93a91ecebd39250a0b97827e83f53": {
   "category": 300306,
   "fetched": "2026-11-17",
@@ -233090,23 +232581,6 @@
   "title_on_page": "Nintendo ニンテンドー　ロックマン ゼロ GBA ソフト",
   "via": "https://www.jauce.com/auction/p1219252243"
  },
- "d32f08b4b33c5b76ce921407dd5c441fcf28d8b3": {
-  "checked": {
-   "date": "2026-12-01",
-   "serials": [
-    "AGB-BPKP-EUR"
-   ]
-  },
-  "fetched": "2026-12-01",
-  "file": "ebay-336919691030.jpg",
-  "image_url": "https://i.ebayimg.com/images/g/WikAAeSwaBRrCYok/s-l1600.jpg",
-  "page_url": "https://www.ebay.com/itm/336919691030",
-  "query": "Payback GBA PAL",
-  "searched_release": "AGB-BPKP",
-  "searched_serial": "AGB-BPKP",
-  "source": "ebay-search",
-  "title_on_page": "Payback - EUR Nintendo Game Boy Advance Gameboy GBA Cart onlyWird in neuem Fenster oder Tab geöffnet"
- },
  "d330f70fb3fcbcbe844f1de368c96047bd273c03": {
   "fetched": "2026-11-18",
   "file": "retrosoulsborne-e64349b8b3.jpg",
@@ -233596,15 +233070,6 @@
   "source": "jauce-search",
   "title_on_page": "＊限定即決＊MICKEY MOUSE V ミッキーマウス５ 魔法のステッキ KEMCO DMG-I5J E.2034 ゲームボーイ アドバンス レア レトロ",
   "via": "https://www.jauce.com/auction/s1245156078"
- },
- "d395781b934833965112c8b99827926877bb14f1": {
-  "category": 300306,
-  "fetched": "2026-11-17",
-  "file": "tradera-742989587.jpg",
-  "image_url": "https://img.tradera.net/images/805/654225805_43772e6e-7e10-4ebe-9a61-a19eb96f546b.jpg",
-  "page_url": "https://www.tradera.com/item/300306/742989587/pokémon-mystery-dungeon-red-rescue-team-game-boy-advance-",
-  "source": "tradera-category",
-  "title_on_page": "Pokémon Mystery Dungeon Red Rescue Team (Game Boy Advance)"
  },
  "d3a1ccc4aec99368d3722f9a02c3821651c811c8": {
   "fetched": "2026-11-11",
@@ -239159,16 +238624,6 @@
   "source": "shop-retro-nintendo-kopen",
   "system": "GBA",
   "title_on_page": "Mijn Dierenpension"
- },
- "d8988eeb98515dd3543faa9230b02bdab2f76d73": {
-  "fetched": "2026-11-18",
-  "file": "retro-nintendo-kopen-fde5d86234.jpg",
-  "image_url": "https://www.retronintendokopen.nl/assets/products/1040575.jpg",
-  "page_url": "https://www.retronintendokopen.nl/gameboy-advance/games/pokemon-mystery-dungeon-red-rescue-team-german",
-  "shop": "Retro Nintendo Kopen",
-  "source": "shop-retro-nintendo-kopen",
-  "system": "GBA",
-  "title_on_page": "Pokemon Mystery Dungeon: Red Rescue Team (German)"
  },
  "d89b2a0916a371bddf5db9b6fb3d04ef7e8527d8": {
   "fetched": "2026-11-09",
@@ -255775,38 +255230,6 @@
   "source": "mercari-search",
   "title_on_page": "Disney's Extreme Skate Adventure for Nintendo Gameboy Advance TESTED WORKING"
  },
- "e7688751df7f14ff479795d80c3616a5d5466a5a": {
-  "also": [
-   {
-    "fetched": "2026-11-18",
-    "file": "gameshop-enter-4480187d82.webp",
-    "image_url": "https://gameshopenter.com/productfoto/pokemon-mystery-dungeon-red-rescue-team-game-boy-advance--GBA-177729211676.webp",
-    "page_url": "https://gameshopenter.com/sv/shop/pokemon-mystery-dungeon-red-rescue-team-game-boy-advance--GBA-177729211676",
-    "shop": "Gameshop Enter",
-    "source": "shop-gameshop-enter",
-    "system": "GB+GBC",
-    "title_on_page": "Pokemon Mystery Dungeon: Red Rescue Team (utan ask)"
-   },
-   {
-    "fetched": "2026-11-18",
-    "file": "gameshop-enter-ab301c9252.webp",
-    "image_url": "https://gameshopenter.com/productfoto/pokemon-mystery-dungeon-red-rescue-team-slechte-staat-game-boy-advance--GBA-179061179472.webp",
-    "page_url": "https://gameshopenter.com/sv/shop/pokemon-mystery-dungeon-red-rescue-team-daligt-skick-game--GBA-179061179472",
-    "shop": "Gameshop Enter",
-    "source": "shop-gameshop-enter",
-    "system": "GB+GBC",
-    "title_on_page": "Pokemon Mystery Dungeon: Red Rescue Team (dåligt skick) (utan ask)"
-   }
-  ],
-  "fetched": "2026-11-18",
-  "file": "gameshop-enter-17dd1e2503.webp",
-  "image_url": "https://gameshopenter.com/productfoto/pokemon-mystery-dungeon-red-rescue-team-als-nieuw-game-boy-advance--GBA-179477107952.webp",
-  "page_url": "https://gameshopenter.com/sv/shop/pokemon-mystery-dungeon-red-rescue-team-nyskick-game-boy--GBA-179477107952",
-  "shop": "Gameshop Enter",
-  "source": "shop-gameshop-enter",
-  "system": "GB+GBC",
-  "title_on_page": "Pokemon Mystery Dungeon: Red Rescue Team (nyskick)"
- },
  "e76a81c798c026045ce47e83ff34a091ebbaa082": {
   "fetched": "2026-11-11",
   "file": "ebay-155791637618.jpg",
@@ -260273,15 +259696,6 @@
   "source": "ebay-search",
   "title_on_page": "Max Payne Authentic Cartridge Only Gameboy Advance Nintendo GBA Game TESTEDOpens in a new window or tab"
  },
- "eb8024e381c51afe1545d3d17ada579c304a26f1": {
-  "fetched": "2026-11-18",
-  "file": "golisto-52487.jpg",
-  "image_url": "https://golisto.fra1.cdn.digitaloceanspaces.com/img/eyJ1aWQiOiIzNGViZmJhZjJkZmZlZWE5IiwidHlwZSI6IkdPT0RfQVZBVEFSIiwiZGltZW5zaW9ucyI6eyJ3aWR0aCI6MTkyMCwiaGVpZ2h0IjoxOTIwfSwiYmx1cmhhc2giOiJVVElONTV3dWdNalk_YmpzYWVrQ19Ma0JyP3M6eHVhe1dWb0wifQ.jpg",
-  "page_url": "https://golisto.com/goods/R29vZDo1MjQ4Nw==/Pokemon-Mystery-Dungeon-Red-Rescue-Team",
-  "platform": "gba",
-  "source": "golisto-category",
-  "title_on_page": "Pokemon Mystery Dungeon Red Rescue Team"
- },
  "eb81debca37b6af9d11e7593a4e90a9fcacd0383": {
   "fetched": "2026-11-18",
   "file": "timmy-s-vintage-finds-a7b1cd7703.jpg",
@@ -261149,15 +260563,6 @@
   "source": "shop-game-outlet",
   "system": "GB+GBC+GBA",
   "title_on_page": "Game Boy – The Smurfs"
- },
- "ec911f5f4a2a614ad06db4fea125166ae4129b91": {
-  "fetched": "2026-11-18",
-  "file": "golisto-145582.jpg",
-  "image_url": "https://golisto.fra1.cdn.digitaloceanspaces.com/img/eyJ1aWQiOiI1OWE3ZGZiZjQ4YTQ4ODJhIiwidHlwZSI6IkdPT0RfQVZBVEFSIiwiZGltZW5zaW9ucyI6eyJ3aWR0aCI6MTcwOSwiaGVpZ2h0IjoyNTYwfSwiYmx1cmhhc2giOiJVTkt4OXR4dT9ieHV-cWpdTXhqW3h1V0JJVWZSSVVvZiVNZlEifQ.jpg",
-  "page_url": "https://golisto.com/goods/R29vZDoxNDU1ODI=/Stargate(GB-Classic)",
-  "platform": "game-boy",
-  "source": "golisto-category",
-  "title_on_page": "Stargate(GB Classic)"
  },
  "ec9e0d46228ac2339d6a0d1df4260b7cfe325fa2": {
   "fetched": "2026-11-11",
@@ -270827,23 +270232,6 @@
   "source": "retronintendostore",
   "title_on_page": "Spirit of F1"
  },
- "f4da4a265484a8cac88eefa3cc21d5c71e6c2fd2": {
-  "checked": {
-   "date": "2026-12-01",
-   "serials": [
-    "AGB-BGDE-USA"
-   ]
-  },
-  "fetched": "2026-12-01",
-  "file": "ebay-128172887912.jpg",
-  "image_url": "https://i.ebayimg.com/images/g/xLcAAeSwyeNq6fM3/s-l1600.jpg",
-  "page_url": "https://www.ebay.com/itm/128172887912",
-  "query": "Baldur's Gate: Dark Alliance GBA cartridge",
-  "searched_release": "AGB-BGDE",
-  "searched_serial": "AGB-BGDE",
-  "source": "ebay-search",
-  "title_on_page": "Baldur's Gate: Dark Alliance GBA Game Boy Advance - QUICKEST SHIPPING!Opens in a new window or tab"
- },
  "f4db4944cdf2ace86750a461f09d99436c8ac771": {
   "category": "gameboy-advance/games",
   "file": "retronintendostore/agb/AGB-BKZE-USA.jpg",
@@ -272490,17 +271878,6 @@
   ],
   "source": "google-lens",
   "title_on_page": "GB-1) Nintendo GameBoy /Splitz/ PAL-NOE | Aukro.cz"
- },
- "f63181cfd22672e44de2e2205ba660bccbd62471": {
-  "fetched": "2026-11-25",
-  "file": "ebay-376583750797.jpg",
-  "image_url": "https://i.ebayimg.com/images/g/zfUAAeSwE6dpKMdL/s-l1600.jpg",
-  "page_url": "https://www.ebay.com/itm/376583750797",
-  "query": "R-Type Game Boy PAL",
-  "searched_release": "DMG-RE",
-  "searched_serial": "DMG-RE-AUS",
-  "source": "ebay-search",
-  "title_on_page": "R Type DX Nintendo Game Boy | BlitzversandWird in neuem Fenster oder Tab geöffnet"
  },
  "f6361e361d46c638be5806be1c0a8339a541bcc2": {
   "fetched": "2026-11-18",
@@ -279827,25 +279204,6 @@
   "searched_serial": "AGB-BX4P-UKV",
   "source": "mercari-search",
   "title_on_page": "GBA 2 in 1 Game Pack: Tony Hawk's Underground/Kelly Slater's Pro Surfer GameBoy"
- },
- "fd5fef4ad20029c05ce703576122b73069f46a24": {
-  "checked": {
-   "date": "2026-12-01",
-   "serials": [
-    "DMG-AGTP-EUR"
-   ]
-  },
-  "fetched": "2026-12-01",
-  "file": "ebay-336660533912-4.jpg",
-  "image_url": "https://i.ebayimg.com/images/g/c40AAeSwYkxqQOPv/s-l1600.jpg",
-  "page_url": "https://www.ebay.com/itm/336660533912",
-  "photo": 4,
-  "photos": 5,
-  "query": "Stargate Game Boy PAL",
-  "searched_release": "DMG-AGTP",
-  "searched_serial": "DMG-AGTP-EUR",
-  "source": "ebay-search",
-  "title_on_page": "Stargate | PAL/EUR | Game Boy Classic | TOP Zustand | getestet #Wird in neuem Fenster oder Tab geöffnet"
  },
  "fd6196595c3c93e4c778135f71bee33332772f38": {
   "checked": {
