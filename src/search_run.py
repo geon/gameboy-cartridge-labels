@@ -108,9 +108,9 @@ def main():
     run, out, queries = prepare(site, n)
     regions = {}
     for q in queries:
-        regions[q["serial"].rsplit("-", 1)[-1]] = regions.get(q["serial"].rsplit("-", 1)[-1], 0) + 1
+        regions[q.get("region")] = regions.get(q.get("region"), 0) + 1
     print(f"{site}: {len(queries)} searches, run {run}, in {out}")
-    print("serial regions:", ", ".join(f"{k} {v}" for k, v in sorted(regions.items(), key=lambda x: -x[1])))
+    print("regions:", ", ".join(f"{k} {v}" for k, v in sorted(regions.items(), key=lambda x: -x[1])))
     if SITES[site][1]:
         print(f"load {out}/run.js in a {site} tab; take its batches in with: nohup {out}/ingest-loop.sh > {out}/ingest.log 2>&1 &")
     else:
