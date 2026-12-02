@@ -46,8 +46,9 @@
 # Last, after the paper white, the print screen (halftone) removed from the restored print (src/descreen.py: a notch at
 # the screen's peaks, then a 1.5 px weighted median; the user, 2026-11-14: on the restored print, not on each label
 # photo before).
-# A frozen print (src/frozen.py) isn't restored: its image is the one frozen (publish copies it); make refreeze
-# (src/refreeze.py) restores it again. Nor is an open print of a serial and tag some frozen print has (the user,
+# A frozen print (src/frozen.py) isn't restored: its image is the one frozen (publish copies it); with --redo-frozen
+# (make all REDO_FROZEN=1, after solve refined their poses) every frozen print is restored as an open one (this run's
+# crop: the poses moved) and its frozen image replaced (frozen.refreeze); one too few label photos to restore keeps its. Nor is an open print of a serial and tag some frozen print has (the user,
 # 2026-11-23: the frozen one is done; review-prints' Same serial tab hides them too); an untagged open print is held
 # back by any frozen print of its serial.
 # Done again only when its inputs changed (inputs_key, kept in its .json as "inputs"): the code of this file, cuts.py
@@ -60,7 +61,7 @@ import argparse, hashlib, html, json, os, sys
 import cv2, numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import photos, steps, straighten, shapes, cuts, descreen, prints as prints_step
+import photos, steps, straighten, shapes, cuts, descreen, frozen, prints as prints_step
 from scipy import ndimage
 
 QUALITY = 90
@@ -474,6 +475,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--sample", action="store_true")
     ap.add_argument("--workers", type=int, default=8)
+    ap.add_argument("--redo-frozen", action="store_true", help="frozen prints restored again, their images replaced (REDO_FROZEN=1)")
     args = ap.parse_args()
     gen = photos.generated(args.sample)
     prints_file, solve_file = os.path.join(gen, "prints", "prints.json"), os.path.join(gen, "solve", "solve.json")
@@ -487,22 +489,31 @@ def main():
     base = lambda pid: os.path.join(out_dir, straighten.file_name(pid)[:-5])
     code = code_hash()
     jobs, wanted, keys = [], set(), {}
-    for pid, job in print_jobs(gen, result, solved).items():
+    frozen_ids = {p["id"] for p in result["prints"] if p.get("frozen")} if args.redo_frozen else set()
+    for pid, job in print_jobs(gen, result, solved, args.redo_frozen).items():
         wanted |= {os.path.basename(base(pid)) + s for s in (".avif", ".json")}
         keys[pid] = inputs_key(job, code)
-        if not os.path.exists(base(pid) + ".avif") or stored_key(base(pid) + ".json") != keys[pid]:
+        if pid in frozen_ids or not os.path.exists(base(pid) + ".avif") or stored_key(base(pid) + ".json") != keys[pid]:
             jobs.append(job + (base(pid),))
     print(f"{len(keys) - len(jobs)} of {len(keys)} prints unchanged, {len(jobs)} to restore", flush=True)
     for f in os.listdir(out_dir):
         if f not in wanted and f != "index.html":
             os.remove(os.path.join(out_dir, f))
     import multiprocessing
+    redone = {}
     with multiprocessing.Pool(args.workers) as pool:
         for n, (pid, desc) in enumerate(pool.imap_unordered(restore_print, jobs), 1):
             if desc is not None:
                 steps.write_json(base(pid) + ".json", {**desc, "inputs": keys[pid]})
+                if pid in frozen_ids:
+                    redone[pid] = base(pid)
             if n % 20 == 0 or n == len(jobs):
                 print(f"restored {n} of {len(jobs)} prints", flush=True)
+    if args.redo_frozen:
+        frozen.refreeze(redone)
+        kept = sorted(frozen_ids - set(redone))
+        print(f"REDO_FROZEN: {len(redone)} frozen images replaced; {len(kept)} kept theirs (too few label photos)"
+              + (f": {' '.join(kept)}" if kept else ""), flush=True)
     page(out_dir, result, gen)
     print(f"page: {os.path.join(out_dir, 'index.html')}")
 
@@ -534,7 +545,7 @@ def stored_key(json_path):
         return None
 
 
-def print_jobs(gen, result, solved):
+def print_jobs(gen, result, solved, redo_frozen=False):
     """print id -> restore_print's job but its output path: (id, shape, own [(key, image)], px per mm {key: ...},
     the approximate cuts {key}, crop, joined across families). Poor fits are left out; a print with fewer than MIN_PHOTOS others, or
     MIN_PRECISE that aren't approximate cuts, isn't restored at all (the user: fewer prints, all of them good, rather
@@ -559,12 +570,12 @@ def print_jobs(gen, result, solved):
             frozen_tags.setdefault(p["serial"], set()).add(p.get("tag") or "")
     jobs = {}
     for p in result["prints"]:
-        if p.get("frozen"):  # its image is the frozen one (src/frozen.py): restored again only by make refreeze
+        if p.get("frozen") and not redo_frozen:  # its image is the frozen one (src/frozen.py); again by REDO_FROZEN=1
             continue
         if p.get("several_serials"):  # its label photos read several serials: to be fixed by hand first (stored-prints.md)
             continue
         tags = frozen_tags.get(p.get("serial"))
-        if tags and (not p.get("tag") or p["tag"] in tags):  # a frozen print of its serial and tag is done (the user,
+        if tags and not p.get("frozen") and (not p.get("tag") or p["tag"] in tags):  # a frozen print of its serial and tag is done (the user,
             continue                                          # 2026-11-23); an untagged print is any print of its serial
         job = job_of(p, info, crops[p["family"]])
         if job:

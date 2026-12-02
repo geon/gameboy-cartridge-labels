@@ -271,7 +271,7 @@ class Store:
         self._logged("freeze", True, [pid], change, unfreezes=False)
 
     def refreeze(self, pid, image):
-        """A frozen print's image replaced (make refreeze, the user's say): nothing else changes."""
+        """A frozen print's image (and its crop) replaced (make all REDO_FROZEN=1, the user's say): nothing else changes."""
         self.prints[pid]["image"] = {**self.prints[pid].get("image", {}), **image, "refrozen": now()}
 
     def unfreeze(self, pid):

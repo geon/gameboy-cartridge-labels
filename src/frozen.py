@@ -53,12 +53,14 @@ def freeze(pid, print_entry, solved, found_outlines, restored_base, path=None, f
     store.save()
 
 
-def refreeze(pid, restored_base, path=None, folder=None):
-    """A frozen print's image replaced by restore's output (restored with its frozen crop): the rest kept."""
+def refreeze(restored, path=None, folder=None):
+    """Frozen prints' images replaced by restore's output ({print id: its restored base}; restore --redo-frozen, with
+    this run's poses and crop): their label photos kept; the store saved once."""
+    if not restored:
+        return
     store = stored_prints.Store(path, folder)
-    image = _image(pid, restored_base, folder)
-    image.pop("crop")
-    store.refreeze(pid, image)
+    for pid, base in sorted(restored.items()):
+        store.refreeze(pid, _image(pid, base, folder))
     store.save()
 
 

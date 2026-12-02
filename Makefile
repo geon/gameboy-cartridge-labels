@@ -52,7 +52,7 @@
 #   Every label photo's homography into ink coordinates (the sticker's cut fitted to the edges, the linked sets aligned
 #   by their matches) into generated/solve/solve.json; the page generated/solve/index.html. Needs make find and edges.
 #   REDO_FROZEN=1 (also on make all): frozen prints' label photos refined too, from their accepted poses, and the prints
-#   step writes the new poses into them; they stay frozen and get no new label photos. Then make refreeze for their images.
+#   step writes the new poses into them; they stay frozen and get no new label photos; restore replaces their images.
 #
 #   make straighten
 #   Every solved label photo in ink coordinates (20 px/mm, 5 mm around the label) and its sticker's cut edges found in
@@ -85,10 +85,6 @@
 #   Not in make all: generated/publish/ as it is (make build) committed to the gh-pages branch, replacing all it held,
 #   and pushed to origin (publish.sh).
 #
-#   make refreeze [ID=DMG-TS-USA-mike]
-#   A tool, not a step: every frozen print (or the one given) restored again with today's restore, its frozen image
-#   replaced; its label photos, poses and crop stay as accepted (src/refreeze.py). Then make all, to match the new images.
-#
 #   make review-prints
 #   A tool, not a step: a local page for the stored prints (prints.json, stored-prints.md): joining, splitting, deleting
 #   label photos, setting serials, freezing, changed in the store at once (then make restore publish): the serials of
@@ -119,7 +115,7 @@ PYTHON := .venv/bin/python
 GENERATED := $(if $(SAMPLE),generated-sample,generated)
 SAMPLE_FLAG := $(if $(SAMPLE),--sample,)
 
-.PHONY: help setup test all todo-report add-photos move-downloads check-downloads remove-low-resolution read-text clean-read-text features clean-features edges clean-edges match clean-match find clean-find solve clean-solve straighten clean-straighten read-serials clean-read-serials prints clean-prints restore clean-restore select-visually-distinct clean-select-visually-distinct build clean-build publish remove-photos review-prints refreeze fit-by-hand
+.PHONY: help setup test all todo-report add-photos move-downloads check-downloads remove-low-resolution read-text clean-read-text features clean-features edges clean-edges match clean-match find clean-find solve clean-solve straighten clean-straighten read-serials clean-read-serials prints clean-prints restore clean-restore select-visually-distinct clean-select-visually-distinct build clean-build publish remove-photos review-prints fit-by-hand
 help:
 	@awk '/^#   /{line = substr($$0, 5); if (line ~ /^make / && n++) print ""; print line}' Makefile
 
@@ -205,7 +201,7 @@ clean-prints:
 	rm -rf $(GENERATED)/prints
 
 restore:
-	$(PYTHON) src/restore.py $(SAMPLE_FLAG)
+	$(PYTHON) src/restore.py $(SAMPLE_FLAG) $(if $(REDO_FROZEN),--redo-frozen,)
 
 clean-restore:
 	rm -rf $(GENERATED)/restore
@@ -232,8 +228,6 @@ remove-photos:
 review-prints:
 	$(PYTHON) src/review_prints.py
 
-refreeze:
-	$(PYTHON) src/refreeze.py $(SAMPLE_FLAG) $(ID)
 
 SHAPE ?= cgb
 fit-by-hand:

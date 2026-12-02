@@ -60,7 +60,7 @@
 #      With --redo-frozen (make solve REDO_FROZEN=1; the user, 2026-12-02: their poses made before a fix): refined as a
 #      stored print's from their accepted poses, still never poor fits, still marked their print's ("frozen"), and
 #      solve.json says "redo_frozen", so the prints step writes the poses back into the frozen prints (their label
-#      photos unchanged: never joined). Their images stay until make refreeze.
+#      photos unchanged: never joined), and restore replaces their images.
 #      A label photo find tagged with a match to a frozen print's image and no good pose of its own gets its pose from
 #      that match where the pixels agree, and joins that print's family (from_frozen_match).
 #   3. An approximate cut alone in its family: its pose carried from a precise label photo it matches, where their
