@@ -66,7 +66,7 @@
 # Done again when solve.json is older than this file, src/edge_fit.py, the edge models or its inputs, or holds a photo
 # since deleted (find's label photos of deleted photos are left out).
 # Usage: solve.py [--sample]
-import argparse, html, json, os, sys
+import argparse, html, json, os, re, sys
 import cv2, numpy as np
 from scipy.optimize import least_squares
 
@@ -1112,8 +1112,23 @@ def judge_link(job):
 _GEN_DIR = None  # set by solve(): where stage 2 keeps its drawn views
 
 
-def stage2(lps, fits, candidates, photo_paths, workers=8):
-    """Offsets (sticker's cut -> ink) per family; families; poor fits; the links judged."""
+def serial_groups(members, serial_of):
+    """A family's label photos by serial (a print's label photos by its print's, others by the serial read on them);
+    those with none with the largest group."""
+    by = {}
+    for k in members:
+        if serial_of.get(k):
+            by.setdefault(serial_of[k], []).append(k)
+    if not by:
+        return [list(members)]
+    largest = max(by.values(), key=len)
+    largest += [k for k in members if not serial_of.get(k)]
+    return list(by.values())
+
+
+def stage2(lps, fits, candidates, photo_paths, print_serial=None, workers=8):
+    """Offsets (sticker's cut -> ink) per serial within each family; families; poor fits; the links judged.
+    print_serial: {key: serial} of the label photos stored in a print (frozen ones carry no serial read)."""
     shape_of = {lp["key"]: lp["shape"] for lp in lps}
     photo_of = {lp["key"]: lp["photo"] for lp in lps}
     cache_dir = os.path.join(_GEN_DIR or "generated", "solve", "view-cache")
@@ -1171,11 +1186,28 @@ def stage2(lps, fits, candidates, photo_paths, workers=8):
     families = {}
     for k in fits:
         families.setdefault(root(k), []).append(k)
-    print(f"stage 2: {len(links)} links count, {len(poor)} poor fits; fitting the offsets of {len(families)} families", flush=True)
-    offsets, residual = {}, {}
+    # each family split by serial (serial_groups): the offsets (shift and turn) fitted per serial, from the links
+    # within it only; a link between two serials joins their families but says nothing of a cut's place (two
+    # layouts put the same logo at different places, at different sizes)
+    serial_of = {lp["key"]: (print_serial or {}).get(lp["key"]) or next((t["serial"] for t in lp["strings"] if t.get("release")), None)
+                 for lp in lps}
+    fam_groups, group_of = [], {}
     for members in families.values():
+        groups = serial_groups(members, serial_of)
+        fam_groups.append(groups)
+        for g in groups:
+            for k in g:
+                group_of[k] = id(g)
+    links_in = {}
+    for a, b, j in links:
+        if group_of[a] == group_of[b]:
+            links_in.setdefault(group_of[a], []).append((a, b, j))
+    print(f"stage 2: {len(links)} links count ({sum(map(len, links_in.values()))} within a serial), {len(poor)} poor fits; "
+          f"fitting the offsets of {len(families)} families", flush=True)
+    offsets = {}
+    for members in (g for groups in fam_groups for g in groups):
         idx = {k: n for n, k in enumerate(members)}
-        fam_links = [(idx[a], idx[b], j) for a, b, j in links if a in idx]
+        fam_links = [(idx[a], idx[b], j) for a, b, j in links_in.get(id(members), [])]
         x = np.zeros((len(members), 3))
         if fam_links:
             weights = np.ones(len(fam_links))
@@ -1205,27 +1237,17 @@ def stage2(lps, fits, candidates, photo_paths, workers=8):
             offsets[k] = x[n]
     fam_of = {k: (min(m), len(m)) for m in families.values() for k in m}
     corrections = {}
-    release_of = {lp["key"]: next((t["release"] for t in lp["strings"] if t.get("release")), None) for lp in lps}
     all_groups = []
-    to_refine = sum(1 for m in families.values() if len(m) >= 2)
+    to_refine = sum(1 for groups in fam_groups if sum(map(len, groups)) >= 2)
     print(f"stage 2: refining the label photos of {to_refine} families by their pixels", flush=True)
     version_r, refined_now = refine_version(), 0
-    for n_fam, members in enumerate((m for m in families.values() if len(m) >= 2), 1):
+    for n_fam, groups in enumerate((gs for gs in fam_groups if sum(map(len, gs)) >= 2), 1):
         if n_fam % 100 == 0 or n_fam == to_refine:
             print(f"stage 2: refining family {n_fam} of {to_refine}", flush=True)
-        # refined per release within the family (a family can hold a series' games sharing a layout: aligning them to
-        # one median pulls them apart); label photos without a serial with the family's largest release group
-        by_release = {}
-        for k in members:
-            if release_of.get(k):
-                by_release.setdefault(release_of[k], []).append(k)
-        largest = max(by_release.values(), key=len) if by_release else members
-        for k in members:
-            if not release_of.get(k) and largest is not members:
-                largest.append(k)
-        groups = [g for g in (by_release.values() if by_release else [members])]
+        # refined per serial within the family (a family can hold a series' games sharing a layout, or one game's
+        # regions with the art moved: aligning them to one median pulls them apart)
         all_groups += groups
-        shape = shape_of[members[0]]
+        shape = shape_of[groups[0][0]]
         f = refine_cache_file("family", [version_r, shape, groups, [os.path.basename(view_files[k]) for g in groups for k in g]]
                               + [np.asarray(offsets[k], np.float64) for g in groups for k in g])
         d = load_refined(f)
@@ -1254,7 +1276,7 @@ def stage2(lps, fits, candidates, photo_paths, workers=8):
 # shape and the drawing: view_name) and offset; a fine or print group (fine_group) by a hash of its keys, each photo
 # file's size and time, its ink coordinates before, and the settings; both with REFINING's code and the constants. Files
 # no longer wanted are removed after each run.
-REFINING = ["refine_family", "align_groups", "corrected_view", "ink_view", "mm_to_view_px", "offset_matrix",
+REFINING = ["refine_family", "align_groups", "similarity_fit", "tile_agreement", "corrected_view", "ink_view", "mm_to_view_px", "offset_matrix",
             "fine_view", "fine_group", "coarse_shifts", "corners_mm", "project", "refine_family_groups"]
 _REFINE_USED = set()  # the cache files this run wanted
 
@@ -1362,11 +1384,46 @@ def corrected_view(k, views, offsets, corrections):
     return cv2.warpPerspective(v, M, (v.shape[1], v.shape[0]), flags=cv2.INTER_LINEAR, borderValue=np.nan)
 
 
+def similarity_fit(src, dst):
+    """The shift, turn and uniform scale (3 x 3) taking the points src nearest onto dst (least squares: Umeyama)."""
+    ms, md = src.mean(0), dst.mean(0)
+    a, b = src - ms, dst - md
+    U, D, Vt = np.linalg.svd(b.T @ a / len(src))
+    E = np.diag([1.0, np.sign(np.linalg.det(U @ Vt))])
+    R = U @ E @ Vt
+    c = np.trace(np.diag(D) @ E) / (a ** 2).sum(1).mean()
+    out = np.eye(3)
+    out[:2, :2] = c * R
+    out[:2, 2] = md - c * R @ ms
+    return out
+
+
+def tile_agreement(ref, med, M, mask, t):
+    """The mean correlation of ref and med (carried onto ref by M: ref px -> med px) over mask's tiles."""
+    on_ref = cv2.warpPerspective(np.nan_to_num(med).astype(np.float32), np.float32(M), (med.shape[1], med.shape[0]),
+                                 flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP)
+    r = np.nan_to_num(ref).astype(np.float32)
+    cs = []
+    for y in range(0, ref.shape[0] - t + 1, t):
+        for x in range(0, ref.shape[1] - t + 1, t):
+            if mask[y, x]:
+                a, b = r[y:y + t, x:x + t].ravel(), on_ref[y:y + t, x:x + t].ravel()
+                if a.std() > 0 and b.std() > 0:
+                    cs.append(float(np.corrcoef(a, b)[0, 1]))
+    return float(np.mean(cs)) if cs else -1.0
+
+
+# Serials share only the perspective correction (the user, 2026-12-02): within a family, each serial's label photos
+# keep their own shift, turn and scale; one serial's correction is the alignment to the largest serial's minus its
+# nearest shift, turn and uniform scale (similarity_fit over the label's corners): only shear, aspect and keystone
+# (perspective) carried. Another region's layout moves the art (AGB-AX4E-USA against AGB-AX4P-EUR: 2.4 mm across) and
+# series share logos at other sizes; a designer wouldn't shear or keystone a label on purpose. Kept only where the
+# alignment makes the shared tiles agree better than the coarse shift alone (with tom, a shift over the old 2 mm cap
+# had been set to none and the shared tiles found by chance: a keystone of 0.3 mm at the corners).
 def align_groups(groups, views, offsets, corrections, shape):
-    """Aligns a family's release groups to its largest by the pixels of the tiles they share (their median views
-    correlating over TILE_CORRELATION in COMPARE_TILE_MM tiles): nearly-same prints of different releases (Fire Red,
-    Leaf Green) refined per release were never aligned to each other. The alignment is composed onto the members'
-    corrections."""
+    """Aligns a family's serial groups to its largest by the pixels of the tiles they share (their median views
+    correlating over TILE_CORRELATION in COMPARE_TILE_MM tiles), each group's perspective (shear, aspect, keystone) of
+    that alignment composed onto its members' corrections."""
     S = mm_to_view_px()
     corners = corners_mm(shape)
     import warnings
@@ -1385,8 +1442,6 @@ def align_groups(groups, views, offsets, corrections, shape):
             continue
         # a coarse shift first (phase correlation), then the shared tiles found on blurred views, aligned on sharp ones
         (sx, sy), _ = cv2.phaseCorrelate(np.nan_to_num(ref).astype(np.float64), np.nan_to_num(med).astype(np.float64))
-        if np.hypot(sx, sy) > MAX_CORRECTION_MM * COMPARE_PX_PER_MM:
-            sx = sy = 0.0
         T = np.array([[1, 0, sx], [0, 1, sy], [0, 0, 1]], np.float32)  # ref px -> med px
         med_on_ref = cv2.warpPerspective(med, T, (med.shape[1], med.shape[0]), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP, borderValue=np.nan)
         rb, mb = blur(ref), blur(med_on_ref)
@@ -1406,12 +1461,14 @@ def align_groups(groups, views, offsets, corrections, shape):
                                         cv2.MOTION_HOMOGRAPHY, (cv2.TERM_CRITERIA_EPS | cv2.TERM_CRITERIA_COUNT, 100, 1e-5), mask, 3)
         except cv2.error:
             continue
-        G = np.linalg.inv(np.linalg.inv(S) @ W.astype(np.float64) @ S)  # the group's corrected mm -> the main group's
-        if np.max(np.linalg.norm(project(G, corners) - corners, axis=1)) > MAX_CORRECTION_MM:
+        if tile_agreement(ref, med, W, mask, t) <= tile_agreement(ref, med, T, mask, t):
             continue
+        G = np.linalg.inv(np.linalg.inv(S) @ W.astype(np.float64) @ S)  # the group's corrected mm -> the main group's
+        G = G / G[2, 2]
+        P = np.linalg.inv(similarity_fit(corners, project(G, corners))) @ G  # its perspective alone
         for k in g:
             C, _ = corrections.get(k, (np.eye(3), 0))
-            C2 = G @ C
+            C2 = P @ C
             moved = float(np.max(np.linalg.norm(project(C2, corners) - corners, axis=1)))
             corrections[k] = (C2 / C2[2, 2], moved)
 
@@ -1760,12 +1817,14 @@ def frozen_fit(r):
             "probability": r["probability"], "round1_same": not r.get("changed_by_choice"), "edge": r.get("edge")}
 
 
-def anchor_to_frozen(out, frozen_records):
-    """Each family holding frozen label photos: its ink frame moved onto theirs (the frozen poses are in the frame their
-    family had when frozen), the others' photo_to_ink with it; the frozen ones' records as frozen."""
+def anchor_to_frozen(out, frozen_records, groups=()):
+    """Each serial group (stage 2's groups; a family where it has none) holding frozen label photos: its ink frame moved
+    onto theirs (the frozen poses are in the frame their group had when frozen), the others' photo_to_ink with it; the
+    frozen ones' records as frozen. Per serial: another serial's frozen photos sit in its own layout's frame."""
+    group_of = {k: n for n, g in enumerate(groups) for k in g}
     by_family = {}
     for k, r in out.items():
-        by_family.setdefault(r["family"], []).append(k)
+        by_family.setdefault(group_of.get(k, r["family"]), []).append(k)
     for members in by_family.values():
         fz = [k for k in members if k in frozen_records]
         if not fz:
@@ -1852,7 +1911,7 @@ def mark_stored(lps, frozen_records, stored_records):
 
 
 def solve(found, matches, edges_dir, photo_paths=None, frozen_records=None, frozen_entries=None, stored_records=None,
-          print_groups=None):
+          print_groups=None, print_serial=None):
     lps = found["label_photos"]
     keys = [lp["key"] for lp in lps]
     if len(set(keys)) < len(keys):  # find makes keys unique (find.unique_keys); two alike would both be merged away
@@ -1885,7 +1944,7 @@ def solve(found, matches, edges_dir, photo_paths=None, frozen_records=None, froz
     merged_into = {}
     for d, k in merged.items():
         merged_into.setdefault(k, []).append(d)
-    offsets, family_of, poor, links_info, corrections, groups = stage2(lps, fits, candidates, photo_paths or {})
+    offsets, family_of, poor, links_info, corrections, groups = stage2(lps, fits, candidates, photo_paths or {}, print_serial)
     poor -= set(frozen_records)  # a frozen label photo is never a poor fit
     links_info["shapes chosen by the fit"] = shapes_chosen
     links_info["carried from their print"] = carried_in
@@ -1946,7 +2005,7 @@ def solve(found, matches, edges_dir, photo_paths=None, frozen_records=None, froz
                   "fine_correction_mm": None if fine_moved is None else round(fine_moved, 3),
                   "print_correction_mm": None if print_moved is None else round(print_moved, 3),
                   "edge": f.get("edge"), "merged": sorted(merged_into.get(k, [])), "carried_in_print": f.get("carried_in_print")}
-    anchor_to_frozen(out, frozen_records)
+    anchor_to_frozen(out, frozen_records, groups)
     links_info["from frozen print matches"] = from_frozen_match(out, lps, failed, photo_paths or {}, frozen_entries or {})
     carry_alone(out, lps, matches, photo_paths or {}, links_info)
     links_info["carried into their print's shape or out of a poor fit"] = carry_left_out(out, lps, matches, print_groups)
@@ -2232,8 +2291,11 @@ def main():
         stored = {k: r["pose"] for p in store["prints"].values() if not p.get("frozen") for k, r in p["label_photos"].items()
                   if (r.get("pose") or {}).get("plastic_to_photo") is not None}
         print_groups = [sorted(p["label_photos"]) for p in store["prints"].values() if not p.get("frozen")]
+        print_serial = {k: p["serial"] for p in store["prints"].values() if p.get("serial") for k in p["label_photos"]}
+        print_serial.update({k: re.match(r"[A-Z]+-[A-Z0-9]+-[A-Z]+", r["frozen"]).group(0) for k, r in fz.items()
+                             if k not in print_serial and re.match(r"[A-Z]+-[A-Z0-9]+-[A-Z]+", r["frozen"])})
         result = solve(found, match.read_matches(os.path.join(gen, "match"), list(chosen)), os.path.join(gen, "edges"), chosen, fz, entries, stored,
-                       print_groups)
+                       print_groups, print_serial)
         steps.write_json(out, result)
     result = json.load(open(out))
     sizes = {s: json.load(open(os.path.join(gen, "read-text", s + ".json")))["size"] or [1, 1] for s in chosen}
