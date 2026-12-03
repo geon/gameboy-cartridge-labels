@@ -27,7 +27,7 @@
 #   (src/search_run.py). Sites: ebay.com ebay.de mercari jauce tradera ricardo (in a browser tab) blocket huuto (curl).
 #
 #   make all
-#   Runs every step below in order, remove-low-resolution through build (not add-photos or publish), each skipping what it has
+#   Runs every step below in order, remove-low-resolution through search-index (not add-photos or publish), each skipping what it has
 #   already done.
 #
 #   make remove-low-resolution
@@ -86,6 +86,11 @@
 #   beside each JSON file (<file>.json.ts, from src/publish-types/), the page generated/publish/index.html and wanted.html
 #   (the prints a photo or two short of an image, best chances first: src/wanted.py) (src/publish.py). Needs make restore.
 #
+#   make search-index
+#   The index of the published prints for finding them in any photo (src/print_search.py: the strongest SIFT keypoints
+#   of each print in ink mm, its colour fingerprint), into generated/search-index/; the page
+#   generated/search-index/index.html. Search a photo with .venv/bin/python src/print_search.py PHOTO. Needs make build.
+#
 #   make publish
 #   Not in make all: generated/publish/ as it is (make build) committed to the gh-pages branch, replacing all it held,
 #   and pushed to origin (publish.sh).
@@ -120,7 +125,7 @@ PYTHON := .venv/bin/python
 GENERATED := $(if $(SAMPLE),generated-sample,generated)
 SAMPLE_FLAG := $(if $(SAMPLE),--sample,)
 
-.PHONY: help setup test all todo-report add-photos move-downloads check-downloads search remove-low-resolution read-text clean-read-text features clean-features edges clean-edges match clean-match find clean-find solve clean-solve straighten clean-straighten read-serials clean-read-serials prints clean-prints restore clean-restore select-visually-distinct clean-select-visually-distinct build clean-build publish remove-photos review-prints fit-by-hand
+.PHONY: help setup test all todo-report add-photos move-downloads check-downloads search remove-low-resolution read-text clean-read-text features clean-features edges clean-edges match clean-match find clean-find solve clean-solve straighten clean-straighten read-serials clean-read-serials prints clean-prints restore clean-restore select-visually-distinct clean-select-visually-distinct build clean-build search-index clean-search-index publish remove-photos review-prints fit-by-hand
 help:
 	@awk '/^#   /{line = substr($$0, 5); if (line ~ /^make / && n++) print ""; print line}' Makefile
 
@@ -146,7 +151,7 @@ search:
 todo-report:
 	$(PYTHON) src/todo_report.py $(if $(NAME),$(NAME) --note "$(NOTE)",--page)
 
-STEPS := remove-low-resolution read-text features edges match find solve straighten read-serials prints restore select-visually-distinct build
+STEPS := remove-low-resolution read-text features edges match find solve straighten read-serials prints restore select-visually-distinct build search-index
 
 all:
 	set -e; for step in $(STEPS); do $(MAKE) $$step; done
@@ -226,6 +231,12 @@ build:
 
 clean-build:
 	rm -rf $(GENERATED)/publish
+
+search-index:
+	$(PYTHON) src/print_search.py $(SAMPLE_FLAG)
+
+clean-search-index:
+	rm -rf $(GENERATED)/search-index
 
 publish:
 	$(if $(SAMPLE),$(error make publish publishes generated/, not the sample),./publish.sh)
