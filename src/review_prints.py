@@ -946,7 +946,10 @@ class Handler(BaseHTTPRequestHandler):
         if cache:
             self.send_header("Cache-Control", "max-age=3600")
         self.end_headers()
-        self.wfile.write(body)
+        try:
+            self.wfile.write(body)
+        except (BrokenPipeError, ConnectionResetError):  # the page went away (reload, closed tab) before the answer
+            pass
 
     def do_GET(self):
         path = urllib.parse.unquote(urllib.parse.urlparse(self.path).path)
