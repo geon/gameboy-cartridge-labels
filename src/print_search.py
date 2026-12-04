@@ -125,7 +125,10 @@ def build(gen, workers=8):
             jobs.append((pid, img, crop[pid], out))
     steps.run(do_print, jobs, workers, what="prints indexed")
     ids = sorted(todo)
-    entries = [np.load(os.path.join(out_dir, "prints", pid + ".npz")) for pid in ids]
+    entries = []
+    for pid in ids:  # NpzFile keeps its file open: read it all and close, or thousands of prints run out of handles
+        with np.load(os.path.join(out_dir, "prints", pid + ".npz")) as z:
+            entries.append({k: z[k] for k in z.files})
     descriptors = np.vstack([e["descriptors"] for e in entries])
     t = time.time()
     flann = cv2.flann_Index(descriptors.astype(np.float32), FLANN_PARAMS)
