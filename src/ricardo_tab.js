@@ -85,7 +85,8 @@ RC.run = async function () {
       if (RC.stop) break;
       if (RC.done.has(q.release) || q.release in RC.pending) continue;
       RC.current = q.release;
-      RC.pending[q.release] = await RC.retry(() => RC.search(q));
+      const r = await RC.retry(() => RC.search(q));  // not RC.pending[..] = await: a flush meanwhile replaces RC.pending
+      RC.pending[q.release] = r;
       RC.searches++;
       await RC.sleep(8000 + Math.random() * 4000);
     }
