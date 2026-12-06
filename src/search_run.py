@@ -110,7 +110,8 @@ def prepare(sites, n):
             run_file = tab("lens_tab.js", {"LQ_RUN": "<run>", "LQ_TEXT": "gameboy cartridge",
                                            "LQ_BUNDLES": lens_photos.bundles(folder)}, "LQ_QUEUE")
         if run_file:
-            open(os.path.join(folder, "run.js"), "w").write(run_file([q["print"] for q in queries], run))
+            queue = [q["print"] for q in queries] if site == "lens" else queries
+            open(os.path.join(folder, "run.js"), "w").write(run_file(queue, run))
             loop = os.path.join(folder, "ingest-loop.sh")
             open(loop, "w").write(LOOP.format(site=site, run=run, module=module, root=ROOT, dir=folder,
                                               glob=glob.format(run=run)))
