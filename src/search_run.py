@@ -1,14 +1,17 @@
-"""A site's next title searches: planned (src/search_log.py), their queries written, ready to run.
+"""The sites' next title searches: planned together (src/search_log.py assign: a release on one site only), their
+queries written, ready to run. All sites search at once (the user, 2026-12-06).
 
-    python3 src/search_run.py <site> <n>       (make search SITE=<site> N=<n>)
+    python3 src/search_run.py [<site> ...] <n>    (make search N=<n> [SITES="<site> ..."]; default: every site)
 
-Writes downloaded-photos/runs/<run>/ (run: <date>-<site>, -2, -3, ... for more the same day): queries.json, and for the
-sites searched in a browser tab (eBay, Mercari, Jauce, Tradera, Ricardo) run.js (the tab's settings, queue and script,
-to load in a tab of the site) and ingest-loop.sh (takes in the tab's batches from ~/Downloads as they come, one at a
-time; log in ingest.log there). Blocket and Huuto are searched with curl: their command is printed. Before a tab runs on
-a site not used before, Chrome must allow the site multiple downloads (a probe of two downloads from the tab).
-Google Lens has its own runner: python3 src/lens_photos.py images <dir> <n>.
+n per engine: eBay's domains share one queue of n (one rate limit, one set of listings). Writes, for each site,
+downloaded-photos/runs/<run>/ (run: <date>-<site>, -2, -3, ... for more the same day): queries.json, and for the sites
+searched in a browser tab (eBay, Mercari, Jauce, Tradera, Ricardo) run.js (the tab's settings, queue and script, to load
+in a tab of the site) and ingest-loop.sh (takes in the tab's batches from ~/Downloads as they come, one at a time; log
+in ingest.log there). Blocket and Huuto are searched with curl: their command is printed. Google Lens: the label photos
+to search, with queue.json, in the run folder, for its in-page runner (src/lens_photos.py). Before a tab runs on a site
+not used before, Chrome must allow the site multiple downloads (a probe of two downloads from the tab).
 """
+import datetime
 import json
 import os
 import sys
@@ -16,6 +19,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ebay_photos  # noqa: E402
 import jauce_photos  # noqa: E402
+import lens_photos  # noqa: E402
 import mercari_photos  # noqa: E402
 import ricardo_photos  # noqa: E402
 import search_log  # noqa: E402
@@ -54,6 +58,8 @@ SITES = {
                 "ricardo_photos.py"),
     "blocket": (lambda r, run: tradera_photos.search_queries(r, "blocket", run), None, None, "blocket_photos.py"),
     "huuto": (lambda r, run: tradera_photos.search_queries(r, "huuto", run), None, None, "huuto_photos.py"),
+    "lens": (lambda r, run: [{"release": k, **t, "site": "lens", "run": run} for k, t in lens_photos.targets(r).items()],
+             None, None, "lens_photos.py"),
 }
 
 LOOP = """#!/usr/bin/env bash
@@ -79,42 +85,52 @@ def new_run(site, today=None):
     return run
 
 
-def prepare(site, n, plan=None):
-    """The site's next n searches: the run's folder, with what it needs. (run, folder, queries)."""
-    queries_of, run_file, glob, module = SITES[site]
-    plan = search_log.plan(site) if plan is None else plan
-    run = new_run(site)
-    queries = []
-    releases = plan
-    for i in range(0, len(releases), 200):  # queries leave some releases out (no usable title): fill up to n
-        queries += queries_of(releases[i:i + 200], run)
-        if len(queries) >= n:
-            break
-    queries = queries[:n]
-    out = os.path.join(RUNS, run)
-    os.makedirs(out)
-    ebay_photos.save(os.path.join(out, "queries.json"), queries)
-    if run_file:
-        open(os.path.join(out, "run.js"), "w").write(run_file(queries, run))
-        loop = os.path.join(out, "ingest-loop.sh")
-        open(loop, "w").write(LOOP.format(site=site, run=run, module=module, root=ROOT, dir=out,
-                                          glob=glob.format(run=run)))
-        os.chmod(loop, 0o755)
-    return run, out, queries
+def prepare(sites, n):
+    """The sites' next searches, a release on one site only, n per engine: each run's folder, with what it needs.
+    {site: (run, folder, queries)}; a site with nothing to search gets no folder."""
+    log = ebay_photos.load(search_log.LOG)
+    skip = search_log.queued(log, datetime.date.today().isoformat())
+    runs, usable = {}, {}
+    for site in sites:  # every due release's query: those without one (no usable title, no label photo) left out
+        runs[site] = new_run(site)
+        usable[site] = {q["release"]: q for q in SITES[site][0](search_log.plan(site, log=log, skip=skip), runs[site])}
+    queues = search_log.assign(sites, n, usable, log=log)
+    out = {}
+    for site in sites:
+        queries = [usable[site][x["release"]] for x in queues[site]]
+        if not queries:
+            continue
+        run, folder = runs[site], os.path.join(RUNS, runs[site])
+        os.makedirs(folder)
+        ebay_photos.save(os.path.join(folder, "queries.json"), queries)
+        run_file, glob, module = SITES[site][1:]
+        if site == "lens":
+            lens_photos.write_images(folder, queries)
+        elif run_file:
+            open(os.path.join(folder, "run.js"), "w").write(run_file(queries, run))
+            loop = os.path.join(folder, "ingest-loop.sh")
+            open(loop, "w").write(LOOP.format(site=site, run=run, module=module, root=ROOT, dir=folder,
+                                              glob=glob.format(run=run)))
+            os.chmod(loop, 0o755)
+        out[site] = (run, folder, queries)
+    return out
 
 
 def main():
-    site, n = sys.argv[1], int(sys.argv[2])
-    run, out, queries = prepare(site, n)
-    regions = {}
-    for q in queries:
-        regions[q.get("region")] = regions.get(q.get("region"), 0) + 1
-    print(f"{site}: {len(queries)} searches, run {run}, in {out}")
-    print("regions:", ", ".join(f"{k} {v}" for k, v in sorted(regions.items(), key=lambda x: -x[1])))
-    if SITES[site][1]:
-        print(f"load {out}/run.js in a {site} tab; take its batches in with: nohup {out}/ingest-loop.sh > {out}/ingest.log 2>&1 &")
-    else:
-        print(f"run: nohup .venv/bin/python src/{SITES[site][3]} search {out}/queries.json > {out}/search.log 2>&1 &")
+    *sites, n = sys.argv[1:]
+    sites = sites or list(SITES)
+    for site, (run, out, queries) in prepare(sites, int(n)).items():
+        regions = {}
+        for q in queries:
+            regions[q.get("region")] = regions.get(q.get("region"), 0) + 1
+        print(f"{site}: {len(queries)} searches, run {run}, in {out}")
+        print("  regions:", ", ".join(f"{k} {v}" for k, v in sorted(regions.items(), key=lambda x: -x[1])))
+        if site == "lens":
+            print(f"  load {out} in the Lens runner (src/lens_photos.py)")
+        elif SITES[site][1]:
+            print(f"  load {out}/run.js in a {site} tab; take its batches in with: nohup {out}/ingest-loop.sh > {out}/ingest.log 2>&1 &")
+        else:
+            print(f"  run: nohup .venv/bin/python src/{SITES[site][3]} search {out}/queries.json > {out}/search.log 2>&1 &")
 
 
 if __name__ == "__main__":

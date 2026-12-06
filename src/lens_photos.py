@@ -73,12 +73,10 @@ def straightened(key):
     return os.path.join(STRAIGHTENED, key.replace("@", "_").replace(",", "_") + ".avif")
 
 
-def images(out_dir, n=None):
-    """One JPEG per release to search (search_log.plan's for "lens", the first n): the label photo of its wanted print
-    (wanted.json's row with a print, the most short) not searched before, with the highest edge-model label confidence,
-    straightened (generated/straighten/), long side at most 1024 px. Writes <out_dir>/queue.json (print -> label
-    photo), best first."""
-    os.makedirs(out_dir, exist_ok=True)
+def targets(plan):
+    """{release: {"print", "label_photo", "region"}} for the given releases (search_log.plan's entries, in that order)
+    that have something to search: the label photo of their wanted print (wanted.json's row with a print, the most
+    short) not searched before, with the highest edge-model label confidence, straightened (generated/straighten/)."""
     prints = json.load(open(PRINTS))["prints"]
     log = load(search_log.LOG)
     rows = {}
@@ -86,10 +84,8 @@ def images(out_dir, n=None):
         k = (e["release"], e.get("region"))
         if e.get("print") and (k not in rows or e["short"] > rows[k]["short"]):
             rows[k] = e
-    queue = {}
-    for t in search_log.plan("lens"):
-        if n is not None and len(queue) >= n:
-            break
+    out = {}
+    for t in plan:
         release = t["release"]
         e = rows.get((release, t["region"]))
         if e is None:
@@ -97,16 +93,32 @@ def images(out_dir, n=None):
         used = {x.get("label_photo") for x in log.get(release, []) if x["site"] == "lens"}
         lp = prints.get(e["print"], {}).get("label_photos", {})
         keys = [k for k in lp if k not in used and os.path.exists(straightened(k))]
-        if not keys:
-            continue
-        k = max(keys, key=lambda k: lp[k]["pose"].get("edge", {}).get("label_confidence") or 0)
-        out = os.path.join(out_dir, e["print"] + ".jpg")
+        if keys:
+            out[release] = {"print": e["print"], "region": t["region"],
+                            "label_photo": max(keys, key=lambda k: lp[k]["pose"].get("edge", {}).get("label_confidence") or 0)}
+    return out
+
+
+def write_images(out_dir, chosen):
+    """One JPEG per target (targets' values, in order), long side at most 1024 px, into out_dir, with its queue.json
+    (print -> label photo), best first."""
+    os.makedirs(out_dir, exist_ok=True)
+    queue = {}
+    for t in chosen:
+        out = os.path.join(out_dir, t["print"] + ".jpg")
         if not os.path.exists(out):
-            subprocess.run(["sips", "-s", "format", "jpeg", "-s", "formatOptions", "85", "-Z", "1024", straightened(k),
-                            "--out", out], capture_output=True, check=True)
-        queue[e["print"]] = k
+            subprocess.run(["sips", "-s", "format", "jpeg", "-s", "formatOptions", "85", "-Z", "1024",
+                            straightened(t["label_photo"]), "--out", out], capture_output=True, check=True)
+        queue[t["print"]] = t["label_photo"]
     save(os.path.join(out_dir, "queue.json"), queue)
     print(f"{len(queue)} prints to search, in {out_dir}")
+
+
+def images(out_dir, n=None):
+    """The next n releases for Lens alone (search_log.plan's for "lens"): their JPEGs into out_dir (write_images).
+    make search plans Lens with the other sites, a release on one site only."""
+    chosen = list(targets(search_log.plan("lens")).values())
+    write_images(out_dir, chosen[:n] if n is not None else chosen)
 
 
 def words(title):

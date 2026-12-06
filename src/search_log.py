@@ -20,7 +20,15 @@ old Game Boy release id is shared by its regions), that are due on the site, bes
     x region weight (1 for the site's own region, OTHER_REGION for others; Google Lens: 1 for all)
     x yield on the site ((searches that gave photos + 1) / (searches + 1): 1 for a site never tried).
 Due: not searched on the site (eBay: on any eBay domain, one domain per search, the user 2026-11-25) for WAIT_FOUND days
-after a search that found listings, else WAIT_EMPTY days, doubled for each empty search before it in a row.
+after a search that found listings, else WAIT_EMPTY days, doubled for each empty search before it in a row. Not due
+either: a release queued in a run (downloaded-photos/runs/<date>-<site>/queries.json) of the last WAIT_FOUND days that
+hasn't searched it yet (queued).
+
+All sites search at once (the user, 2026-12-06), each release on one site only (assign): the releases are taken one by
+one, most short first (wanted.json), each put in the queue of the site where it scores best, among the sites it is due
+on whose queue isn't full; the next run takes up what wasn't found. eBay's domains are one engine (ENGINE): they share
+eBay's rate limit and their listings (a listing is downloaded once), so they share one queue of n, a release on one
+domain.
 
     python3 src/search_log.py migrate                        (once: the sites' records into the log)
     python3 src/search_log.py plan <site> <n>                (the site's next n releases, best first)
@@ -28,12 +36,14 @@ after a search that found listings, else WAIT_EMPTY days, doubled for each empty
 import datetime
 import json
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ebay_photos import DOWNLOADED, load, locked, save  # noqa: E402
 
 LOG = os.path.join(DOWNLOADED, "search-log.json")
+RUNS = os.path.join(DOWNLOADED, "runs")
 CHECKED = os.path.join(DOWNLOADED, "checked.json")
 WANTED = "generated/publish/wanted.json"
 SITES = {"ebay.com": "USA", "ebay.de": "EUR", "mercari": "USA", "jauce": "JPN", "tradera": "EUR", "blocket": "EUR",
@@ -44,6 +54,9 @@ WAIT_FOUND, WAIT_EMPTY = 7, 30  # days
 
 def group(site):
     return "ebay" if site.startswith("ebay.") else site
+
+
+ENGINE = group  # the sites sharing one queue: eBay's domains (one rate limit, one set of listings)
 
 
 def run_id(site, today=None):
@@ -119,15 +132,35 @@ def due(entries, today):
     return days(last["date"], today) >= WAIT_EMPTY * 2 ** (empty - 1)
 
 
-def plan(site, wanted=None, log=None, checked=None, today=None):
-    """[{"release", "region", "serial", "score"}] the site searches next, best first, one per release."""
+def queued(log, today, runs_dir=None):
+    """The releases queued in a run of the last WAIT_FOUND days (downloaded-photos/runs/<date>-<site>/queries.json)
+    that hasn't searched them yet: no search of the release on the run's site (eBay: any domain) since the run's date."""
+    runs_dir = runs_dir or RUNS
+    out = set()
+    for name in os.listdir(runs_dir) if os.path.isdir(runs_dir) else []:
+        f = os.path.join(runs_dir, name, "queries.json")
+        if not re.match(r"\d{4}-\d\d-\d\d-", name) or not os.path.exists(f) or days(name[:10], today) >= WAIT_FOUND:
+            continue
+        for q in json.load(open(f)):
+            site = q.get("site") or name[11:].rsplit("-", 1)[0]
+            if not any(group(e["site"]) == group(site) and e["date"] >= name[:10] for e in log.get(q["release"], [])):
+                out.add(q["release"])
+    return out
+
+
+def plan(site, wanted=None, log=None, checked=None, today=None, skip=None):
+    """[{"release", "region", "serial", "score"}] the site searches next, best first, one per release. skip: releases
+    left out (default: those queued)."""
     wanted = wanted_targets(json.load(open(WANTED)) if wanted is None else wanted)
     log = load(LOG) if log is None else log
     checked = load(CHECKED) if checked is None else checked
     today = today or datetime.date.today().isoformat()
+    skip = queued(log, today) if skip is None else skip
     home = SITES[site]
     out = []
     for (release, region), w in wanted.items():
+        if release in skip:
+            continue
         here = sorted((e for e in log.get(release, []) if group(e["site"]) == group(site)
                        and e.get("region") in (None, region)), key=lambda e: e["date"])  # older searches: any region
         if not due(here, today):
@@ -144,6 +177,33 @@ def plan(site, wanted=None, log=None, checked=None, today=None):
             seen.add(x["release"])
             best.append(x)
     return best
+
+
+def assign(sites, n, usable=None, wanted=None, log=None, checked=None, today=None):
+    """{site: [plan entries]}: each site's queue, a release in one queue only. The releases one by one, most short
+    first, each to the site it scores best on (ties: the emptier engine, then the emptier site) among those it is due on,
+    usable on (usable: {site: releases it can search}, e.g. those it has a query for; default all) and whose engine
+    (ENGINE) has fewer than n queued."""
+    wanted = json.load(open(WANTED)) if wanted is None else wanted
+    log = load(LOG) if log is None else log
+    checked = load(CHECKED) if checked is None else checked
+    today = today or datetime.date.today().isoformat()
+    skip = queued(log, today)
+    plans = {s: {x["release"]: x for x in plan(s, wanted, log, checked, today, skip)
+                 if usable is None or x["release"] in usable[s]} for s in sites}
+    short = {}
+    for (release, _), w in wanted_targets(wanted).items():
+        short[release] = max(short.get(release, 0), w["short"])
+    queues = {s: [] for s in sites}
+    engine = {}
+    for release in sorted(short, key=lambda r: (-short[r], r)):
+        options = [s for s in sites if release in plans[s] and engine.get(ENGINE(s), 0) < n]
+        if not options:
+            continue
+        best = max(options, key=lambda s: (plans[s][release]["score"], -engine.get(ENGINE(s), 0), -len(queues[s])))
+        queues[best].append(plans[best][release])
+        engine[ENGINE(best)] = engine.get(ENGINE(best), 0) + 1
+    return queues
 
 
 # The sites' own records before the log (migrate): file, site, and how its entries are kept.
