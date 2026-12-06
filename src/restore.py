@@ -57,7 +57,7 @@
 # 2026-11-26: when the image was older than those files, prints.json or solve.json; any new photo rewrites those two,
 # so every print was restored again on every run.)
 # Usage: restore.py [--sample] [--workers N]
-import argparse, hashlib, html, json, os, sys
+import argparse, hashlib, html, json, os, sys, warnings
 import cv2, numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -305,6 +305,37 @@ def weighted_median(vals, W):
     return np.where(cum[-1] > 0, out, 0)
 
 
+# Damage (a marker scribble, a sticker, glare) on one label photo is outvoted by the median in the coarse bands, but
+# its edges are sharp: in the finer bands, where fewer label photos count (by their resolution and sharpness), they came
+# through as its outline (the user, 2026-12-06: DMG-WL-USA-beth, a scribble on a5f57f63c7…@36,58). So the bands are
+# combined coarsest first, and after each band from DAMAGE_FROM_LEVEL up, a label photo whose low frequencies (those
+# bands and coarser, collapsed) lie at least DAMAGE_DE (Oklab distance) from the restored print's, and DAMAGE_SHARE times
+# the median label photo's distance there, is damaged there: left out of every finer band, DAMAGE_GROW_MM around it.
+DAMAGE_FROM_LEVEL = 2  # band 2: 4 px of straighten's across; finer ones differ by sharpness and registration too
+DAMAGE_DE = 0.15       # DMG-WL-USA-beth: the scribble up to 0.54, the rest of that label photo under 0.10 (99.9 %)
+DAMAGE_SHARE = 3.0
+DAMAGE_GROW_MM = 0.3
+
+
+def damaged(lows, low, W):
+    """n x H x W: where each label photo (its low frequencies lows, n x H x W x 3) is damaged against the restored
+    print's (low), among those that count (W > 0)."""
+    dist = np.linalg.norm(lows - low[None], axis=-1)
+    counting = W > 0
+    with warnings.catch_warnings():  # all-NaN where none counts
+        warnings.simplefilter("ignore", RuntimeWarning)
+        typical = np.nan_to_num(np.nanmedian(np.where(counting, dist, np.nan), 0))
+    return counting & (dist >= DAMAGE_DE) & (dist >= DAMAGE_SHARE * typical[None])
+
+
+def grown(mask, lv):
+    """mask grown by DAMAGE_GROW_MM at band lv's size."""
+    r = int(np.ceil(DAMAGE_GROW_MM * straighten.PX_PER_MM / 2 ** lv))
+    if not mask.any() or r < 1:
+        return mask
+    return cv2.dilate(mask.astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r + 1, 2 * r + 1))) > 0
+
+
 def filled(img, where):
     """img with the pixels outside where set to their nearest pixel inside (img as it is if where is empty)."""
     if where.all() or not where.any():
@@ -351,17 +382,24 @@ def restore_print(job):
     # the finest band each counts in; the best resolved fill the bands no label photo reaches (see finest_band)
     finest = [finest_band(e[2]) for e in entries]
     finest = [0 if f == min(finest) else f for f in finest]
-    out_levels, out_median, counts = [], [], []
-    for lv in range(levels):
+    # coarsest band first: a label photo damaged in the coarser bands is left out of the finer ones there (see damaged)
+    out_levels, counts = [None] * levels, [0] * levels
+    low = None                                  # the restored print's low frequencies so far (the bands done, collapsed)
+    lows = [None] * len(pyrs)                   # each label photo's, the same bands
+    damage = [None] * len(pyrs)                 # where each is damaged in a coarser band (at the band done's size)
+    for lv in reversed(range(levels)):
         vals = np.stack([p[lv] for p in pyrs])                                   # n x H x W x 3
         hh, ww = vals.shape[1:3]
         weights = []
-        for e, f in zip(entries, finest):
+        for i, (e, f) in enumerate(zip(entries, finest)):
             # where it counts (on the photo, inside its cut): by the part of the pixel that does
             wgt = cv2.resize(e[1].astype(np.float32), (ww, hh), interpolation=cv2.INTER_AREA)
             wgt[wgt < 1e-3] = 0
             if lv < levels - 1 and lv < f:
                 wgt[:] = 0
+            if damage[i] is not None:
+                damage[i] = cv2.resize(damage[i].astype(np.uint8), (ww, hh), interpolation=cv2.INTER_NEAREST) > 0
+                wgt[grown(damage[i], lv)] = 0
             weights.append(wgt)
         W = np.stack(weights)
         if lv < levels - 1:
@@ -370,11 +408,17 @@ def restore_print(job):
             # of three came through at half strength where the third, softest, was left out)
             W = np.where(((sharp > 0).sum(0) >= 3)[None], sharp, W)
         total = W.sum(0)
-        counts.append(int(np.median((W > 0).sum(0))))
+        counts[lv] = int(np.median((W > 0).sum(0)))
         est = weighted_median(vals, W)
         # where nothing counts in this band (finer than every photo): no detail
         est = np.where((total > 1e-12)[..., None], est, 0 if lv < levels - 1 else vals.mean(0))
-        out_levels.append(est.astype(np.float32))
+        out_levels[lv] = est.astype(np.float32)
+        up = lambda img: img if lv == levels - 1 else cv2.pyrUp(img, dstsize=(ww, hh))
+        low = up(low) + est if low is not None else est
+        lows = [up(l) + p[lv] if l is not None else p[lv].copy() for l, p in zip(lows, pyrs)]
+        if lv >= DAMAGE_FROM_LEVEL:
+            for i, d in enumerate(damaged(np.stack(lows), low, W)):
+                damage[i] = d if damage[i] is None else damage[i] | d
     result = np.clip(from_oklab(collapse(out_levels)), 0, 1)[y0 - ey0:y0 - ey0 + h, x0 - ex0:x0 - ex0 + w]
     paper, white = paper_white(result)
     final, screen = descreen.descreen(to_oklab(white if white is not None else result))
