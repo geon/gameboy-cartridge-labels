@@ -22,7 +22,7 @@ old Game Boy release id is shared by its regions), that are due on the site, bes
 Due: not searched on the site (eBay: on any eBay domain, one domain per search, the user 2026-11-25) for WAIT_FOUND days
 after a search that found listings, else WAIT_EMPTY days, doubled for each empty search before it in a row. Not due
 either: a release queued in a run (downloaded-photos/runs/<date>-<site>/queries.json) of the last WAIT_FOUND days that
-hasn't searched it yet (queued).
+hasn't searched it yet (queued), unless the run was stopped (a file "stopped" in its folder).
 
 All sites search at once (the user, 2026-12-06), each release on one site only (assign): the releases are taken one by
 one, most short first (wanted.json), each put in the queue of the site where it scores best, among the sites it is due
@@ -139,7 +139,8 @@ def queued(log, today, runs_dir=None):
     out = set()
     for name in os.listdir(runs_dir) if os.path.isdir(runs_dir) else []:
         f = os.path.join(runs_dir, name, "queries.json")
-        if not re.match(r"\d{4}-\d\d-\d\d-", name) or not os.path.exists(f) or days(name[:10], today) >= WAIT_FOUND:
+        if not re.match(r"\d{4}-\d\d-\d\d-", name) or not os.path.exists(f) or days(name[:10], today) >= WAIT_FOUND \
+                or os.path.exists(os.path.join(runs_dir, name, "stopped")):
             continue
         for q in json.load(open(f)):
             site = q.get("site") or name[11:].rsplit("-", 1)[0]
