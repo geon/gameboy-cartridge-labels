@@ -7,8 +7,8 @@ n per engine: eBay's domains share one queue of n (one rate limit, one set of li
 downloaded-photos/runs/<run>/ (run: <date>-<site>, -2, -3, ... for more the same day): queries.json, and for the sites
 searched in a browser tab (eBay, Mercari, Jauce, Tradera, Ricardo) run.js (the tab's settings, queue and script, to load
 in a tab of the site) and ingest-loop.sh (takes in the tab's batches from ~/Downloads as they come, one at a time; log
-in ingest.log there). Blocket and Huuto are searched with curl: their command is printed. Google Lens: the label photos
-to search, with queue.json, in the run folder, for its in-page runner (src/lens_photos.py). Before a tab runs on a site
+in ingest.log there). Blocket and Huuto are searched with curl: their command is printed. Google Lens (src/lens_tab.js,
+in a www.google.com tab): also the label photos, queue.json and lens-bundle-<n>.bin for the tab's file input. Before a tab runs on a site
 not used before, Chrome must allow the site multiple downloads (a probe of two downloads from the tab).
 """
 import datetime
@@ -59,7 +59,8 @@ SITES = {
     "blocket": (lambda r, run: tradera_photos.search_queries(r, "blocket", run), None, None, "blocket_photos.py"),
     "huuto": (lambda r, run: tradera_photos.search_queries(r, "huuto", run), None, None, "huuto_photos.py"),
     "lens": (lambda r, run: [{"release": k, **t, "site": "lens", "run": run} for k, t in lens_photos.targets(r).items()],
-             None, None, "lens_photos.py"),
+             tab("lens_tab.js", {"LQ_RUN": "<run>", "LQ_TEXT": "gameboy cartridge"}, "LQ_QUEUE"), "lens-{run}-batch-*.json",
+             "lens_photos.py"),
 }
 
 LOOP = """#!/usr/bin/env bash
@@ -104,10 +105,12 @@ def prepare(sites, n):
         os.makedirs(folder)
         ebay_photos.save(os.path.join(folder, "queries.json"), queries)
         run_file, glob, module = SITES[site][1:]
-        if site == "lens":
+        if site == "lens":  # the label photos, in bundles for the tab; the queue is theirs (LQ_QUEUE unused)
             lens_photos.write_images(folder, queries)
-        elif run_file:
-            open(os.path.join(folder, "run.js"), "w").write(run_file(queries, run))
+            run_file = tab("lens_tab.js", {"LQ_RUN": "<run>", "LQ_TEXT": "gameboy cartridge",
+                                           "LQ_BUNDLES": lens_photos.bundles(folder)}, "LQ_QUEUE")
+        if run_file:
+            open(os.path.join(folder, "run.js"), "w").write(run_file([q["print"] for q in queries], run))
             loop = os.path.join(folder, "ingest-loop.sh")
             open(loop, "w").write(LOOP.format(site=site, run=run, module=module, root=ROOT, dir=folder,
                                               glob=glob.format(run=run)))
@@ -126,7 +129,8 @@ def main():
         print(f"{site}: {len(queries)} searches, run {run}, in {out}")
         print("  regions:", ", ".join(f"{k} {v}" for k, v in sorted(regions.items(), key=lambda x: -x[1])))
         if site == "lens":
-            print(f"  load {out} in the Lens runner (src/lens_photos.py)")
+            print(f"  load {out}/run.js in a www.google.com tab, then its lens-bundle-*.bin in the tab's #lensq input; "
+                  f"take its batches in with: nohup {out}/ingest-loop.sh > {out}/ingest.log 2>&1 &")
         elif SITES[site][1]:
             print(f"  load {out}/run.js in a {site} tab; take its batches in with: nohup {out}/ingest-loop.sh > {out}/ingest.log 2>&1 &")
         else:

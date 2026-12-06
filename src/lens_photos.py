@@ -6,7 +6,8 @@ added to the image, e.g. "gameboy cartridge") and reads the matches from its HTM
 and size, page address and page title. It saves them in batches to ~/Downloads/lens-batch-<n>.json; this script takes
 a batch in and downloads the matches that are the right game:
 
-    python3 src/lens_photos.py images <dir> [n]              (one JPEG per release to search, into <dir>)
+    python3 src/lens_photos.py images <dir> [n]              (one JPEG per release to search, into <dir>; make search
+                                                              plans Lens with the other sites, for src/lens_tab.js)
     python3 src/lens_photos.py ingest <batch.json>
     python3 src/lens_photos.py retry                         (the failed Yahoo Auctions images again, through Jauce)
 
@@ -112,6 +113,31 @@ def write_images(out_dir, chosen):
         queue[t["print"]] = t["label_photo"]
     save(os.path.join(out_dir, "queue.json"), queue)
     print(f"{len(queue)} prints to search, in {out_dir}")
+
+
+def bundles(out_dir, max_bytes=9_000_000):
+    """The out_dir's JPEGs (queue.json's, in order) in bundles for the tab's file input (src/lens_tab.js), each under
+    max_bytes (the browser tool uploads under 10 MB a call): lens-bundle-<n>.bin, a 4-byte big-endian header length,
+    the header {labels: {print: label photo}, files: [[name, offset, length]]}, then the JPEGs. Their number."""
+    queue = json.load(open(os.path.join(out_dir, "queue.json")))
+    groups, size = [[]], 0
+    for p in queue:
+        n = os.path.getsize(os.path.join(out_dir, p + ".jpg"))
+        if groups[-1] and size + n > max_bytes - 100_000:
+            groups.append([])
+            size = 0
+        groups[-1].append(p)
+        size += n
+    for i, g in enumerate(groups, 1):
+        data, files = b"", []
+        for p in g:
+            b = open(os.path.join(out_dir, p + ".jpg"), "rb").read()
+            files.append([p + ".jpg", len(data), len(b)])
+            data += b
+        head = json.dumps({"labels": {p: queue[p] for p in g}, "files": files}).encode()
+        with open(os.path.join(out_dir, f"lens-bundle-{i}.bin"), "wb") as f:
+            f.write(len(head).to_bytes(4, "big") + head + data)
+    return len(groups)
 
 
 def images(out_dir, n=None):
