@@ -1690,6 +1690,10 @@ def offset_matrix(o):
 # 0.15 mm, 99 % 3.1 mm. Refitting the edges from the carried pose was worse than the carried pose on 170 of 181 (as on
 # 2026-11-15). (Tried first, the same day: turning the fit a quarter turn by the serial's reading direction, wrong on
 # all 11 half turns; then by the pixels, right on all, but a turned fit keeps its perspective errors.)
+# A turn over PRINT_CARRY_DEG is itself off (the user, 2026-12-07: DMG-APRE-USA-zoe's 289a403f fitted upside down, its
+# outline alike under a half turn, and dc76fa7e carried from it in stage 3): the pixels are then compared with the turn
+# kept (only the shift taken out), as taken out a half-turned label correlated the same both ways (0.93 own, 0.93
+# carried; kept: 0.08 own). Not carried where as many carriers agree with its own pose as with the group carried from.
 PRINT_CARRY_AGREE_MM = 0.5
 PRINT_CARRY_MM = 1.0
 PRINT_CARRY_DEG = 5.0
@@ -1783,6 +1787,11 @@ def carry_in_prints(lps, fits, stored_records, matches, print_groups, photo_path
         rest, turn, shift, T = pose_off(own, ink, shape)
         if rest <= PRINT_CARRY_MM and turn <= PRINT_CARRY_DEG and shift <= PRINT_MAX_MM:
             continue
+        if sum(apart(own, q[2]) <= PRINT_CARRY_AGREE_MM for q in poses) >= len(g):  # as many carriers back its own pose
+            continue
+        if turn > PRINT_CARRY_DEG:  # the turn itself is what's off: the pixels compared with it kept, the shift taken out
+            d = c.mean(0) - project(own @ np.linalg.inv(ink), c).mean(0)  # own ink -> carried ink, at the label's centre
+            T = np.array([[1, 0, d[0]], [0, 1, d[1]], [0, 0, 1.0]])
         Hinv, fb = np.linalg.inv(H), fits[kb]
         cut = Hinv @ np.float64(fb["cut_to_photo"])
         if not on_label(cut / cut[2, 2], shape, lp_of[ka]["centre"], fits[ka]["cut_to_photo"]):
