@@ -19,6 +19,8 @@
 #   index.html: per platform (linked from the top, with its image count) every print with an image, by game title,
 #     with its label photos' sources.
 # Prints of a single label photo (poor fits counted) are left out, with their label photo (the user, 2026-11-15).
+# An unfrozen print with a frozen one of the same serial and tag is left out, with its label photos (the user,
+#   2026-12-09: the frozen one is that print; the new label photos stay outside it, stored-prints.md rule 7).
 # The source and URLs come from photo-sources.json (by SHA-1): for output only, never read by a detection step.
 # The folder starts empty (make build removes it first), so every file is written anew.
 # Usage: publish.py [--sample] OUT
@@ -88,7 +90,8 @@ def main():
     index = {"prints": {}, "label_photos": {}}
     copies = []
     frozen_entries = frozen.load()
-    single, has_image, measure_jobs = 0, set(), []
+    single, shadowed, has_image, measure_jobs = 0, 0, set(), []
+    frozen_serial_tags = {(p["serial"], p.get("tag") or None) for p in prints["prints"] if p.get("frozen")}
     for p in prints["prints"]:
         name = straighten.file_name(p["id"])
         image, crop = None, None  # the print's image and its crop, for wanted's measures
@@ -101,6 +104,9 @@ def main():
             measure_jobs.append((p["id"], image, crop, p["shape"], p["keys"]))
         if len(p["keys"]) < 2:  # a single label photo: not published
             single += 1
+            continue
+        if not p.get("frozen") and (p["serial"], p.get("tag") or None) in frozen_serial_tags:  # the frozen one stands for it
+            shadowed += 1
             continue
         restored = os.path.join(gen, "restore", name)
         desc_file = restored[:-5] + ".json"
@@ -148,6 +154,7 @@ def main():
     shown = [p for p in index["prints"].values() if p["image"]]
     page(out_dir, index, wanted_count, shown, "index.html")
     print(f"{single} prints of a single label photo left out")
+    print(f"{shadowed} unfrozen prints left out: a frozen print has their serial and tag")
     print(f"{len(copies)} prints, {len(index['label_photos'])} label photos listed ({len(poor & set(index['label_photos']))} poor fits)")
     print(f"{lens} label photos for Google Lens ({wanted.LENS_DIR}/)")
     print(f"{len(wanted_list)} wanted ({sum(e['print'] is None for e in wanted_list)} with no print; wanted.html)")
