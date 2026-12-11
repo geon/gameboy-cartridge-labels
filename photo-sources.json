@@ -85969,24 +85969,6 @@
   "source": "ebay-search",
   "title_on_page": "THQ Home Alone Game Cartridge - Nintendo Game Boy - Tested and Working"
  },
- "3c34f22ffb9dc2b569acafdaf20b62aa293dd1b6": {
-  "checked": {
-   "date": "2026-12-11",
-   "serials": [
-    "AGB-BSWE-USA"
-   ]
-  },
-  "fetched": "2026-12-11",
-  "file": "mercari-m33420063287-2.jpg",
-  "image_url": "https://u-mercari-images.mercdn.net/photos/m33420063287_2.jpg",
-  "page_url": "https://www.mercari.com/us/item/m33420063287/",
-  "photo": 2,
-  "query": "Star Wars: Flight of the Falcon GBA",
-  "searched_release": "AGB-BSWE",
-  "searched_serial": "AGB-BSWE-USA",
-  "source": "mercari-search",
-  "title_on_page": "Star Wars Flight Of The Falcon (2003) Nintendo Game Boy Advance-Tested"
- },
  "3c41c115da5810c9f5da33acf383d0ecd103a0dd": {
   "file": "google/dmg/DMG-CNJ_2.jpg",
   "original_name": "$_57 (3).jpeg",
@@ -145904,29 +145886,6 @@
   "page": "https://gbhwdb.gekkio.fi/cartridges/CGB-AOVP-0/",
   "source": "gbhwdb"
  },
- "662fe388290122613d07be9a8502b4e9836e22d4": {
-  "checked": {
-   "date": "2026-12-10",
-   "serials": [
-    "CGB-BM8E-USA"
-   ]
-  },
-  "fetched": "2026-12-10",
-  "file": "lens-CGB-BM8P-EUR-paul-2026-12-10-38.jpeg",
-  "image_url": "https://cdn.awsli.com.br/2500x2500/1385/1385452/produto/310790860/whatsapp-image-2025-05-13-at-09-49-40-tsjxd50u8c.jpeg",
-  "page_url": "https://www.gameteczone.com.br/jogo-game-boy-color-mario-tennis-americano-nintendo",
-  "query_label_photo": "f7b3b86eef566cde9730e4ef4468208df295eec5@47,68",
-  "query_text": "gameboy cartridge",
-  "searched_print": "CGB-BM8P-EUR-paul",
-  "searched_release": "CGB-BM8P",
-  "searched_serial": "CGB-BM8P-EUR",
-  "size_on_google": [
-   1600,
-   1600
-  ],
-  "source": "google-lens",
-  "title_on_page": "Jogo Game Boy Color Mario Tennis (LOOSE) - Nintendo ..."
- },
  "66328dc448820925dc55eb0a54168c00d47090c9": {
   "checked": {
    "date": "2026-12-04",
@@ -164573,29 +164532,6 @@
   "system": "GB",
   "title_on_page": "Indiana Jones and the Last Crusade"
  },
- "737539d5ab7237f575d5856aa65193594b29c84b": {
-  "checked": {
-   "date": "2026-12-10",
-   "serials": [
-    "AGB-AA2E-USA"
-   ]
-  },
-  "fetched": "2026-12-10",
-  "file": "lens-AGB-AA2P-EUR-nora-2026-12-10-53.jpeg",
-  "image_url": "https://i.redd.it/ruzn073emqhd1.jpeg",
-  "page_url": "https://www.reddit.com/r/Gameboy/comments/1eogn9t/custom_super_mario_world_gba_cartridge/",
-  "query_label_photo": "c75a16ea97b5889ad056e469df426a0361d535ff@71,65",
-  "query_text": "gameboy cartridge",
-  "searched_print": "AGB-AA2P-EUR-nora",
-  "searched_release": "AGB-AA2P",
-  "searched_serial": "AGB-AA2P-EUR",
-  "size_on_google": [
-   1856,
-   1182
-  ],
-  "source": "google-lens",
-  "title_on_page": "Custom Super Mario World GBA cartridge : r/Gameboy"
- },
  "73769c5bbd653089cb86b1f9a6bb56be47cf8dd3": {
   "collection": "game-boy-games",
   "file": "retroraven/dmg/DMG-APSE-USA.jpg",
@@ -169027,24 +168963,6 @@
   "searched_serial": "DMG-AWZE-USA",
   "source": "unrecorded",
   "title_on_page": "International Superstar Soccer 99 (Nintendo Game Boy) Authentic Tested"
- },
- "76d6196332c2237eee89e305efcff620e08395c6": {
-  "checked": {
-   "date": "2026-12-11",
-   "serials": [
-    "AGB-A3QE"
-   ]
-  },
-  "fetched": "2026-12-11",
-  "file": "mercari-m58435297906-8.jpg",
-  "image_url": "https://u-mercari-images.mercdn.net/photos/m58435297906_8.jpg",
-  "page_url": "https://www.mercari.com/us/item/m58435297906/",
-  "photo": 8,
-  "query": "A Sound of Thunder GBA",
-  "searched_release": "AGB-A3QE",
-  "searched_serial": "AGB-A3QE-USA",
-  "source": "mercari-search",
-  "title_on_page": "A Sound of Thunder for GBA CIB"
  },
  "76d90db0ec71bce5d78e7bd9766586b99fa8d4e4": {
   "fetched": "2026-11-11",
@@ -331185,26 +331103,6 @@
   "serial_on_label": "DMG-AL6J-JPN",
   "source": "ebay-hitjapan"
  },
- "e5e0c3ed96f1217922d4d81f8b1d28bc12143de9": {
-  "category": 300201,
-  "checked": {
-   "date": "2026-12-10",
-   "serials": [
-    "DMG-DX-UKV"
-   ]
-  },
-  "fetched": "2026-12-10",
-  "file": "tradera-762024715-16.jpg",
-  "image_url": "https://img.tradera.net/images/241/669042241_da751ed8-904f-4a9d-8b0e-c5bf22fbaaff.jpg",
-  "page_url": "https://www.tradera.com/item/300201/762024715/double-dragon-3-the-arcade-game-nintendo-game-boy",
-  "photo": 16,
-  "photos": 20,
-  "query": "Double Dragon 3 The Arcade Game",
-  "searched_release": "DMG-DX",
-  "searched_serial": "DMG-DX-USA",
-  "source": "tradera-category",
-  "title_on_page": "Double Dragon 3: The Arcade Game - Nintendo Game Boy"
- },
  "e5e48d7a38ee260158a7c7935fcfa81ad615042c": {
   "fetched": "2026-11-18",
   "file": "games-co-37e5d14b71.jpg",
@@ -341945,24 +341843,6 @@
   "page_url": "https://www.tradera.com/item/300201/757473287/pokémon-blue-version-bra-skick-nytt-batteri",
   "source": "tradera-category",
   "title_on_page": "Pokémon Blue Version -bra skick nytt batteri"
- },
- "edf8d7d7f69e202f2d4c3d1573be60d0adfa324f": {
-  "checked": {
-   "date": "2026-12-10",
-   "serials": [
-    "DMG-LCA"
-   ]
-  },
-  "fetched": "2026-12-10",
-  "file": "mercari-m37212860310-3.jpg",
-  "image_url": "https://u-mercari-images.mercdn.net/photos/m37212860310_3.jpg",
-  "page_url": "https://www.mercari.com/us/item/m37212860310/",
-  "photo": 3,
-  "query": "Lock 'n' Chase Game Boy PAL",
-  "searched_release": "DMG-LC",
-  "searched_serial": "DMG-LC-UKV",
-  "source": "mercari-search",
-  "title_on_page": "Lock N’ Chase for Nintendo Gameboy."
  },
  "edf9b9b032bb6a619e0161df1118be32b2c54aa0": {
   "checked": {
