@@ -12,8 +12,9 @@
 #   <generated>/measures/).
 # A group is a game (the database's game id) and a region group: Japan, USA, Europe (the user, 2026-12-01: the art
 #   often differs; USA and Europe were one group from 2026-11-16), any other region its own (REGION_GROUP). A group
-#   whose best print reaches TARGET is covered; else each of its prints is wanted, frozen ones too (the user,
-#   2026-12-01: to be refrozen later). A group of Japan, USA or Europe with no print at all is wanted as one entry
+#   whose best print reaches TARGET, or that has a frozen print, is covered; else each of its prints is wanted (the
+#   user, 2026-12-11: a frozen print is good enough, whatever its credit; foil labels, CGB-BYTE-USA-amy, score low
+#   against any image; frozen prints were wanted from 2026-12-01 to be refrozen). A group of Japan, USA or Europe with no print at all is wanted as one entry
 #   with no print (print null), its releases' serials; releases of other or unknown regions (Chinese, Korean,
 #   Brazilian, those with no serial in the database) aren't, for now.
 #   Prints with no release (no title) aren't listed.
@@ -122,7 +123,7 @@ def entries(prints, images, solved, serials, releases, sources, pair_differences
         groups.setdefault((r.get("gameId") or r["id"], group), []).append((p, r, group, c))
     out = []
     for members in groups.values():
-        if max(c for *_, c in members) >= TARGET:
+        if max(c for *_, c in members) >= TARGET or any(p.get("frozen") for p, *_ in members):
             continue
         for p, r, group, c in members:
             agree = agreeing(p["keys"], {k: (serials.get(k) or {}).get("serial") for k in p["keys"]}, pair_differences)

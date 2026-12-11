@@ -46,3 +46,13 @@ def test_poor_fits_and_approximate_cuts_count_as_missing():
     assert wanted.needed(["a", "b", "c"], solved) == 1
     # two approximate cuts: one short, a precise one making both three and MIN_PRECISE (1)
     assert wanted.needed(["a", "c"], {"a": rec(edge={"label_used": False}), "c": rec(edge={"label_used": False})}) == 1
+
+
+def test_a_frozen_print_covers_its_group():
+    releases = {"DMG-F": {"id": "DMG-F", "title": "Game F", "system": "dmg", "cartridgeSerials": [{"serial": "DMG-F-USA"}]}}
+    prints = [{"id": "f", "keys": ["1@1,1", "2@1,1", "3@1,1"], "release": "DMG-F", "serial": "DMG-F-USA", "frozen": "f"},
+              {"id": "f1", "keys": ["4@1,1"], "release": "DMG-F", "serial": "DMG-F-USA"}]  # its shadow
+    solved = {f"{i}@1,1": rec() for i in range(1, 5)}
+    bad = {"detail": 0.5, "divergence": wanted.optimize.DIVERGENCE_SCALE}  # credit 0: a foil label, say
+    measured = {f"{i}@1,1": bad for i in range(1, 4)}
+    assert wanted.entries(prints, {"f"}, solved, {}, releases, {}, {}, measured) == []
