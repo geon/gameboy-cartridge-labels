@@ -27610,24 +27610,6 @@
   "source": "unrecorded",
   "title_on_page": "Summon Night Swordcraft Story 1 + 2, GBA, Tested and Saves"
  },
- "137accc9c1ec69c0a4334e08d1311a9e0335e209": {
-  "checked": {
-   "date": "2026-12-10",
-   "serials": [
-    "DMG-ASWE-USA"
-   ]
-  },
-  "fetched": "2026-12-10",
-  "file": "mercari-m26214614693.jpg",
-  "image_url": "https://u-mercari-images.mercdn.net/photos/m26214614693_1.jpg",
-  "page_url": "https://www.mercari.com/us/item/m26214614693/",
-  "photo": 1,
-  "query": "Shadowgate Classic Game Boy",
-  "searched_release": "DMG-ASWE",
-  "searched_serial": "DMG-ASWE-USA",
-  "source": "mercari-search",
-  "title_on_page": "Shadowgate Classic for Game Boy Color"
- },
  "137d0de7058530a0826b5791002def04bdfe2b30": {
   "fetched": "2026-11-29",
   "file": "lens-AGB-U3IJ-JPN-carl-19.jpg",
@@ -28613,16 +28595,6 @@
   "searched_serial": "CGB-BJJE-USA",
   "source": "mercari-search",
   "title_on_page": "The Powerpuff Girls Bad Mojo Jojo Gameboy Color game"
- },
- "143c8310cd481ac70efa26b903cc031127158739": {
-  "fetched": "2026-11-18",
-  "file": "retro-mtl-03ec1c9d04.jpg",
-  "image_url": "https://cdn.shopify.com/s/files/1/0037/2444/3737/files/GB-ThePunisherICBWear1.jpg",
-  "page_url": "https://retromtl.com/products/the-punisher-game-boy",
-  "shop": "Retro MTL",
-  "source": "shop-retro-mtl",
-  "system": "GB",
-  "title_on_page": "The Punisher (Nintendo Game Boy)"
  },
  "143f444d98431143f9c88158472a805eb0c38ff2": {
   "fetched": "2026-11-18",
@@ -120408,25 +120380,6 @@
   "source": "shop-retro-nintendo-kopen",
   "system": "GB",
   "title_on_page": "Race Drivin"
- },
- "541ecd528bd44c03cb9cc1cdf2ffae0583476829": {
-  "checked": {
-   "date": "2026-12-06",
-   "serials": [
-    "AGB-A2JJ-JPN"
-   ]
-  },
-  "fetched": "2026-12-06",
-  "file": "ebay-165462317044-3.jpg",
-  "image_url": "https://i.ebayimg.com/images/g/IAYAAOSw0StibuZG/s-l1600.jpg",
-  "page_url": "https://www.ebay.com/itm/165462317044",
-  "photo": 3,
-  "photos": 3,
-  "query": "J-League Winning Eleven Advance 2002 GBA Japan",
-  "searched_release": "AGB-A2JJ",
-  "searched_serial": "AGB-A2JJ",
-  "source": "ebay-search",
-  "title_on_page": "J League Winning Eleven Avance 2002 Game Boy AdvanceWird in neuem Fenster oder Tab geöffnet"
  },
  "542043abe5b035274820f62434d2528669f10bd3": {
   "checked": {
@@ -257178,26 +257131,6 @@
   "original_sha1": "b80fac9ccc7322749fb3772eae97ffe95e808ba7",
   "serial_on_label": "CGB-AWXJ-JPN",
   "source": "ebay-elrocinante"
- },
- "b3db2dea25aefed22238c31090455e808110a1c7": {
-  "category": 300203,
-  "checked": {
-   "date": "2026-12-06",
-   "serials": [
-    "DMG-GB-NOE"
-   ]
-  },
-  "fetched": "2026-12-06",
-  "file": "tradera-724317129.jpg",
-  "image_url": "https://img.tradera.net/images/453/639810453_ff1242bc-d5a9-4050-b095-a0f9792ab903.jpg",
-  "page_url": "https://www.tradera.com/item/300203/724317129/nintendo-gb-game-boy-spel-gear-works-noe-",
-  "photo": 1,
-  "photos": 10,
-  "query": "Gear Works",
-  "searched_release": "DMG-G8",
-  "searched_serial": "DMG-G8-UKV",
-  "source": "tradera-category",
-  "title_on_page": "Nintendo GB Game Boy spel - Gear Works (NOE)"
  },
  "b3dc52ecc42c6a49687c6cc2e7b0bf0b93203d4c": {
   "fetched": "2026-11-23",
