@@ -9216,29 +9216,6 @@
   "source": "mercari-search",
   "title_on_page": "Drake and Josh for Nintendo Gameboy Advance"
  },
- "06286ba447648e1e2e062a89a1e9750698dbe9dd": {
-  "checked": {
-   "date": "2026-12-12",
-   "serials": [
-    "AGB-A2CE-USA"
-   ]
-  },
-  "fetched": "2026-12-12",
-  "file": "lens-AGB-A2CE-pete-2026-12-12-27.jpg",
-  "image_url": "https://2dgamecity.com/cdn/shop/files/ariaofsarrow_1024x1024@2x.jpg?v=1712095736",
-  "page_url": "https://2dgamecity.com/products/castlevania-aria-of-sorrow-cartridge-usa-version",
-  "query_label_photo": "8632b8b4b573933430033d8559892692afe96fba@62,62",
-  "query_text": "gameboy cartridge",
-  "searched_print": "AGB-A2CE-pete",
-  "searched_release": "AGB-A2CE",
-  "searched_serial": "AGB-A2CE",
-  "size_on_google": [
-   2048,
-   2048
-  ],
-  "source": "google-lens",
-  "title_on_page": "CASTLEVANIA Aria of Sorrow Cartridge USA/Version – 2Dgamecity"
- },
  "0629172054b1b3a1ded571594fe8d6110e3b6583": {
   "file": "konsolenkost-1179509-kk-modul-1179509-321119.jpg",
   "image_url": "https://image.konsolenkost.de/item/images/1179509/full/kk-modul-1179509-321119.jpg",
@@ -204270,25 +204247,6 @@
   "source": "ricardo-category",
   "title_on_page": "Midori no Makibao JAPAN-IMPORT GAMEBOY"
  },
- "8e4bee50d12f2184d9e23a23d908290ee22f00c3": {
-  "checked": {
-   "date": "2026-12-12",
-   "serials": [
-    "AGB-BFDJ-JPN"
-   ]
-  },
-  "fetched": "2026-12-12",
-  "file": "ricardo-1328491148-3.jpg",
-  "image_url": "https://img.ricardostatic.ch/images/b697f10d-bc04-4ff1-88c8-bfd54f8e655f/t_1800x1350/bouken-yuuki-pluster-world-densetsu-no-plusto-gate-ex-gba",
-  "page_url": "https://www.ricardo.ch/de/a/bouken-yuuki-pluster-world-densetsu-no-plusto-gate-ex-gba-1328491148/",
-  "photo": 3,
-  "photos": 3,
-  "query": "Bouken Yuuki Pluster World Densetsu no Plust Gate EX",
-  "searched_release": "AGB-BPDJ",
-  "searched_serial": "AGB-BPDJ",
-  "source": "ricardo-category",
-  "title_on_page": "Bouken Yuuki Pluster World: Densetsu no Plusto Gate EX GBA"
- },
  "8e4da293de31d3b9469958618b011d1a7820e86e": {
   "fetched": "2026-11-11",
   "file": "ebay-157905384702.jpg",
@@ -236882,24 +236840,6 @@
   "searched_serial": "DMG-AWHE-USA",
   "source": "mercari-search",
   "title_on_page": "R-Type DX Game Boy Game Cartridge"
- },
- "a4ef8f187db4ad878c80fe465863fac13baf4c35": {
-  "checked": {
-   "date": "2026-12-12",
-   "serials": [
-    "AGB-BUSE-USA"
-   ]
-  },
-  "fetched": "2026-12-12",
-  "file": "mercari-m85745040863-3.jpg",
-  "image_url": "https://u-mercari-images.mercdn.net/photos/m85745040863_3.jpg",
-  "page_url": "https://www.mercari.com/us/item/m85745040863/",
-  "photo": 3,
-  "query": "Uno 52 GBA PAL",
-  "searched_release": "AGB-BU5P",
-  "searched_serial": "AGB-BU5P",
-  "source": "mercari-search",
-  "title_on_page": "Uno 52 for Nintendo Gameboy Advance gba"
  },
  "a4f0e01fccbcd19e78b0321dc3b95fc44eb6e93f": {
   "file": "ebay-elrocinante/dmg/DMG-NJJ_2.jpg",
@@ -366780,24 +366720,6 @@
   "searched_serial": "AGB-BQVE-USA",
   "source": "unrecorded",
   "title_on_page": "Paws & Claws: Pet Vet [Game Boy Advance] Tested & Cleaned"
- },
- "fdccf5d0134d3ee44bd839f9dbd370bb2bfed471": {
-  "checked": {
-   "date": "2026-12-12",
-   "serials": [
-    "AGB-BCZE-USA"
-   ]
-  },
-  "fetched": "2026-12-12",
-  "file": "mercari-m95914801077-3.jpg",
-  "image_url": "https://u-mercari-images.mercdn.net/photos/m95914801077_3.jpg",
-  "page_url": "https://www.mercari.com/us/item/m95914801077/",
-  "photo": 3,
-  "query": "Street Racing Syndicate GBA PAL",
-  "searched_release": "AGB-BCZP",
-  "searched_serial": "AGB-BCZP",
-  "source": "mercari-search",
-  "title_on_page": "Street Racing Syndicate for Nintendo Gameboy Advance gba"
  },
  "fdcd6940c0e72fc1cb0184353b6e9224f4649593": {
   "category": 300201,
