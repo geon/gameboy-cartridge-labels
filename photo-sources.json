@@ -2368,6 +2368,24 @@
   "source": "ricardo-category",
   "title_on_page": "GB - Alfred Chicken"
  },
+ "019e5f058a7c62316b6a8d04d450ff0aed2df330": {
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "DMG-DX-USA"
+   ]
+  },
+  "fetched": "2026-12-11",
+  "file": "mercari-m90064810875-2.jpg",
+  "image_url": "https://u-mercari-images.mercdn.net/photos/m90064810875_2.jpg",
+  "page_url": "https://www.mercari.com/us/item/m90064810875/",
+  "photo": 2,
+  "query": "Double Dragon 3: The Arcade Game Game Boy",
+  "searched_release": "DMG-DX",
+  "searched_serial": "DMG-DX-USA",
+  "source": "mercari-search",
+  "title_on_page": "Double Dragon 3 (The Arcade Game) for the Nintendo Gameboy"
+ },
  "019f844f0b60bc2294d7ad392fde6e05745aa439": {
   "fetched": "2026-11-11",
   "file": "yahoo-m1250055561.jpg",
@@ -3221,6 +3239,24 @@
   "original_name": "s-l1200.jpg",
   "serial_on_label": "DMG-AAAJ-JPN",
   "source": "google"
+ },
+ "0220d144970e58de23cc06e017dc3f0fecaaab26": {
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "AGB-AGWE-USA"
+   ]
+  },
+  "fetched": "2026-12-11",
+  "file": "mercari-m47664344408.jpg",
+  "image_url": "https://u-mercari-images.mercdn.net/photos/m47664344408_1.jpg",
+  "page_url": "https://www.mercari.com/us/item/m47664344408/",
+  "photo": 1,
+  "query": "GT Advance 2: Rally Racing GBA",
+  "searched_release": "AGB-AGWE",
+  "searched_serial": "AGB-AGWE-USA",
+  "source": "mercari-search",
+  "title_on_page": "GT Advance 2: Rally Racing Gameboy Advance"
  },
  "0223414eb8c844a61871a8259af5cc32b04db097": {
   "category": "https://www.konsolenkost.de/gameboy-classic/spiele/?f_umfang=lose",
@@ -9180,6 +9216,29 @@
   "source": "mercari-search",
   "title_on_page": "Drake and Josh for Nintendo Gameboy Advance"
  },
+ "06286ba447648e1e2e062a89a1e9750698dbe9dd": {
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "AGB-A2CE-USA"
+   ]
+  },
+  "fetched": "2026-12-12",
+  "file": "lens-AGB-A2CE-pete-2026-12-12-27.jpg",
+  "image_url": "https://2dgamecity.com/cdn/shop/files/ariaofsarrow_1024x1024@2x.jpg?v=1712095736",
+  "page_url": "https://2dgamecity.com/products/castlevania-aria-of-sorrow-cartridge-usa-version",
+  "query_label_photo": "8632b8b4b573933430033d8559892692afe96fba@62,62",
+  "query_text": "gameboy cartridge",
+  "searched_print": "AGB-A2CE-pete",
+  "searched_release": "AGB-A2CE",
+  "searched_serial": "AGB-A2CE",
+  "size_on_google": [
+   2048,
+   2048
+  ],
+  "source": "google-lens",
+  "title_on_page": "CASTLEVANIA Aria of Sorrow Cartridge USA/Version – 2Dgamecity"
+ },
  "0629172054b1b3a1ded571594fe8d6110e3b6583": {
   "file": "konsolenkost-1179509-kk-modul-1179509-321119.jpg",
   "image_url": "https://image.konsolenkost.de/item/images/1179509/full/kk-modul-1179509-321119.jpg",
@@ -10257,6 +10316,24 @@
   "source": "unrecorded",
   "title_on_page": "Gem Smashers Gameboy Advance Video Game - GBA"
  },
+ "06e8410704f0275d195bd78e5c5bcc2281199378": {
+  "category": "Nintendo-pelit",
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "DMG-AWA"
+   ]
+  },
+  "fetched": "2026-12-12",
+  "file": "huuto-654353463.jpg",
+  "image_url": "https://images.huuto.net/v1/6f09/da8308ca46b1dbc9df18035f6dc/578532269-orig.jpg",
+  "page_url": "https://www.huuto.net/kohteet/alleyway/654353463",
+  "query": "Alleyway",
+  "searched_release": "DMG-AWA",
+  "searched_serial": "DMG-AWA-JPN",
+  "source": "huuto-category",
+  "title_on_page": "Alleyway"
+ },
  "06e8fb6a1d55d7da528a38dba55938d4426dc36a": {
   "fetched": "2026-11-27",
   "file": "lens-CGB-BY6J-JPN-ted-04.jpg",
@@ -10808,6 +10885,24 @@
   "site": "zockbar.ch",
   "source": "zockbar",
   "title_on_page": "Dragon's Lair"
+ },
+ "07510b51ccdd3029d67302a217e31898a5cd8798": {
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "DMG-FF-USA-1"
+   ]
+  },
+  "fetched": "2026-12-11",
+  "file": "mercari-m68053828475-2.jpg",
+  "image_url": "https://u-mercari-images.mercdn.net/photos/m68053828475_2.jpg",
+  "page_url": "https://www.mercari.com/us/item/m68053828475/",
+  "photo": 2,
+  "query": "Final Fantasy Adventure Game Boy PAL",
+  "searched_release": "DMG-FF",
+  "searched_serial": "DMG-FF-FRA",
+  "source": "mercari-search",
+  "title_on_page": "Final Fantasy Adventure for Nintendo Gameboy"
  },
  "07533169a64832e0436b5db1f1f3927f311a7bc9": {
   "fetched": "2026-11-09",
@@ -11370,6 +11465,25 @@
   "original_name": "Dropzone (Europe).png",
   "serial_on_label": "DMG-DP-UKV",
   "source": "emumovies"
+ },
+ "07a99f7ae30ee20916da5fb69c351aae7c657095": {
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "AGB-B5AP-EUR"
+   ]
+  },
+  "fetched": "2026-12-12",
+  "file": "blocket-25839891.jpg",
+  "image_url": "https://images.blocketcdn.se/dynamic/1600w/item/25839891/88d8d11c-a4f7-44a2-9baf-10ea3bd3c887",
+  "page_url": "https://www.blocket.se/recommerce/forsale/item/25839891",
+  "photo": 1,
+  "photos": 4,
+  "query": "Spyro Advance",
+  "searched_release": "AGB-A4SJ",
+  "searched_serial": "AGB-A4SJ-JPN",
+  "source": "blocket-search",
+  "title_on_page": "Nintendo GBA Crash & Spyro Superpack Vol. 1"
  },
  "07adc4a3da03fc95b7c29da215cfb73042577640": {
   "fetched": "2026-11-28",
@@ -25348,6 +25462,25 @@
   "title_on_page": "26F28:任天堂 GBA ハリーポッターとアズカバンの囚人",
   "via": "https://www.jauce.com/auction/t1234307828"
  },
+ "12075985a3f448a49923fe858b16184c5a925646": {
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "DMG-ML"
+   ]
+  },
+  "fetched": "2026-12-12",
+  "file": "blocket-26292017.jpg",
+  "image_url": "https://images.blocketcdn.se/dynamic/1600w/item/26292017/d276dc6b-af4a-4249-938a-8c2969b9c878",
+  "page_url": "https://www.blocket.se/recommerce/forsale/item/26292017",
+  "photo": 1,
+  "photos": 2,
+  "query": "Super Mario Land",
+  "searched_release": "DMG-ML",
+  "searched_serial": "DMG-ML-AUS",
+  "source": "blocket-search",
+  "title_on_page": "Nintendo Game Boy spel Super Mario Land"
+ },
  "12075e493afa29595a0d60b862ae3dd817774bb9": {
   "checked": {
    "date": "2026-12-01",
@@ -29988,6 +30121,24 @@
   "system": "GBA",
   "title_on_page": "Advance Wars 2 - Black Hole Rising"
  },
+ "155f618737f5287bdabc533845cb86241aa2e715": {
+  "category": "Nintendo-pelit",
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "DMG-AW-SCN"
+   ]
+  },
+  "fetched": "2026-12-12",
+  "file": "huuto-636151465.jpg",
+  "image_url": "https://images.huuto.net/v1/72b0/e19512182157131176384e23791/568165332-orig.jpg",
+  "page_url": "https://www.huuto.net/kohteet/alleyway/636151465",
+  "query": "Alleyway",
+  "searched_release": "DMG-AWA",
+  "searched_serial": "DMG-AWA-JPN",
+  "source": "huuto-category",
+  "title_on_page": "Alleyway"
+ },
  "1560ec721d060b40732cd998c7fe2c6bfd40fc36": {
   "fetched": "2026-11-18",
   "file": "games-co-a88f349520.jpg",
@@ -31382,6 +31533,24 @@
   "searched_serial": "CGB-BALE-USA",
   "source": "ebay-search",
   "title_on_page": "Blue's Clues: Blue's Alphabet Book Game Boy Color GameOpens in a new window or tab"
+ },
+ "166da464a6ec72919993f0509c2d370becbae2ef": {
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "AGB-BDBE-USA"
+   ]
+  },
+  "fetched": "2026-12-11",
+  "file": "mercari-m61195837346.jpg",
+  "image_url": "https://u-mercari-images.mercdn.net/photos/m61195837346_1.jpg",
+  "page_url": "https://www.mercari.com/us/item/m61195837346/",
+  "photo": 1,
+  "query": "Disney's Party GBA",
+  "searched_release": "AGB-BD8E",
+  "searched_serial": "AGB-BD8E-USA",
+  "source": "mercari-search",
+  "title_on_page": "Disney’s Party Nintendo Game Boy Advance GBA 2003 Mickey Minnie Game"
  },
  "166de962fb070f7860687f56a2eb55b4d2a799d5": {
   "category": 300201,
@@ -40938,6 +41107,24 @@
   "source": "mercari-search",
   "title_on_page": "Scooby Doo 2 monsters unleashed game GBA gameboy"
  },
+ "1d3745f14ec248d7327f6b53406f5eab2dff4a19": {
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "AGB-BYXE-USA"
+   ]
+  },
+  "fetched": "2026-12-11",
+  "file": "mercari-m29993076523.jpg",
+  "image_url": "https://u-mercari-images.mercdn.net/photos/m29993076523_1.jpg",
+  "page_url": "https://www.mercari.com/us/item/m29993076523/",
+  "photo": 1,
+  "query": "Puppy Luv: Spa and Resort GBA",
+  "searched_release": "AGB-BYXE",
+  "searched_serial": "AGB-BYXE-USA",
+  "source": "mercari-search",
+  "title_on_page": "Puppy Luv Spa and Resort for Nintendo Gameboy Advance"
+ },
  "1d39095434e0f362637357a1f9190149c0302ea8": {
   "file": "gbhwdb/agb/AGB-AZ2E-USA.jpg",
   "image_url": "https://gbhwdb.gekkio.fi/static/AGB-AZ2E-0/echelonprime-1_01_front.jpg",
@@ -42436,6 +42623,24 @@
   "searched_serial": "DMG-TO-EUR",
   "source": "ebay-search",
   "title_on_page": "Kemco Spy vs Spy: Operation Boobytrap Game Boy NTSC-U/C"
+ },
+ "1e614b7e746b522e8fc8cde63f331d2b79408d64": {
+  "category": "Nintendo-pelit",
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "DMG-AWA"
+   ]
+  },
+  "fetched": "2026-12-12",
+  "file": "huuto-654612876.jpg",
+  "image_url": "https://images.huuto.net/v1/6f09/da8308ca46b1dbc9df18035f6dc/578532269-orig.jpg",
+  "page_url": "https://www.huuto.net/kohteet/alleyway/654612876",
+  "query": "Alleyway",
+  "searched_release": "DMG-AWA",
+  "searched_serial": "DMG-AWA-JPN",
+  "source": "huuto-category",
+  "title_on_page": "Alleyway"
  },
  "1e63ffacd2612fed602a4e808558f5da72e0774b": {
   "fetched": "2026-11-22",
@@ -48922,6 +49127,24 @@
   "source": "mercari-search",
   "title_on_page": "Nintendo Gameboy color matchbox caterpillar construction zone video game"
  },
+ "22dcd585a07c39bca02084be86892cb35eee83e8": {
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "DMG-AGFE-USA"
+   ]
+  },
+  "fetched": "2026-12-11",
+  "file": "mercari-m57030593497.jpg",
+  "image_url": "https://u-mercari-images.mercdn.net/photos/m57030593497_1.jpg",
+  "page_url": "https://www.mercari.com/us/item/m57030593497/",
+  "photo": 1,
+  "query": "Sports Illustrated: Golf Classic Game Boy",
+  "searched_release": "DMG-AGFE",
+  "searched_serial": "DMG-AGFE-USA",
+  "source": "mercari-search",
+  "title_on_page": "Jack Nicklaus Golf and Sports Illustrated Golf Classic for Nintendo Gameboy"
+ },
  "22dec05eef7a3f309db0086531a4af99541d0a05": {
   "fetched": "2026-11-28",
   "file": "lens-AGB-B54E-USA-nick-45.jpg",
@@ -54312,6 +54535,25 @@
   "title_on_page": "GBA ゲームボーイアドバンス 闘魂ヒート ソフトのみ 起動確認済",
   "via": "https://www.jauce.com/auction/u1243142087"
  },
+ "268b8e7067f764ff7418bf8e5b809239154146f7": {
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "AGB-BU7P-EUR"
+   ]
+  },
+  "fetched": "2026-12-12",
+  "file": "blocket-28317832.jpg",
+  "image_url": "https://images.blocketcdn.se/dynamic/1600w/item/28317832/fb40e25a-b1e1-4579-bcb4-d0a4d7ca89cc",
+  "page_url": "https://www.blocket.se/recommerce/forsale/item/28317832",
+  "photo": 1,
+  "photos": 2,
+  "query": "Spyro Advance",
+  "searched_release": "AGB-A4SJ",
+  "searched_serial": "AGB-A4SJ-JPN",
+  "source": "blocket-search",
+  "title_on_page": "Spyro Game Boy Advance-spel"
+ },
  "268bab052f85ea0482f220ac4c5e924825aaa5d7": {
   "fetched": "2026-11-11",
   "file": "yahoo-j1251545898.jpg",
@@ -58721,6 +58963,24 @@
   "source": "mercari-search",
   "title_on_page": "Tetris Nintendo Game Boy Working - Authentic!"
  },
+ "29801231466a1154fe0a4098d47648ccfcd081fb": {
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "DMG-AGFE-USA"
+   ]
+  },
+  "fetched": "2026-12-11",
+  "file": "mercari-m19333505146-7.jpg",
+  "image_url": "https://u-mercari-images.mercdn.net/photos/m19333505146_7.jpg",
+  "page_url": "https://www.mercari.com/us/item/m19333505146/",
+  "photo": 7,
+  "query": "Sports Illustrated: Golf Classic Game Boy",
+  "searched_release": "DMG-AGFE",
+  "searched_serial": "DMG-AGFE-USA",
+  "source": "mercari-search",
+  "title_on_page": "Sports Illustrated Golf Classic for Nintendo Gameboy"
+ },
  "29826ab9f93b08caaa1bf7e803cc3a4c45b0008a": {
   "fetched": "2026-11-18",
   "file": "golisto-56528.webp",
@@ -59548,6 +59808,29 @@
   "source": "ebay-search",
   "title_on_page": "Backyard Basketball GBA Game Boy Advance Authentic Atari Cartridge"
  },
+ "2a1b6c5cf22c9704524916776706ba5732904b2d": {
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "DMG-GB-AUS"
+   ]
+  },
+  "fetched": "2026-12-12",
+  "file": "lens-DMG-GB-AUS-karl-2026-12-12-17.jpg",
+  "image_url": "https://static.gamesmen.com.au/media/catalog/product/cache/43c1b9e48526c06c9c8010675100b71d/2/2/227610_gbo_ghostbusters_and_manual_4_.jpg",
+  "page_url": "https://www.gamesmen.com.au/ghostbusters-ii-game-boy-original-pre-owned-cartridge-manual",
+  "query_label_photo": "e43966a37ba8b763b519511d5a81fc0bda67d22a@76,42",
+  "query_text": "gameboy cartridge",
+  "searched_print": "DMG-GB-AUS-karl",
+  "searched_release": "DMG-GB",
+  "searched_serial": "DMG-GB-AUS",
+  "size_on_google": [
+   2000,
+   2000
+  ],
+  "source": "google-lens",
+  "title_on_page": "Ghostbusters II (Game Boy Original) [Pre-Owned] [Cartridge ..."
+ },
  "2a1cb2f2ab3aa793928c7c720a1d476c1fe7e6f6": {
   "checked": {
    "date": "2026-12-11",
@@ -60037,6 +60320,24 @@
   "searched_serial": "AGB-B6GE",
   "source": "ebay-search",
   "title_on_page": "Chicken Shoot 2 (Nintendo Game Boy Advance, 2003) Tested Cartridge onlyOpens in a new window or tab"
+ },
+ "2a711e47cdea5b470676fe6e03ec2ccaf8664b0e": {
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "AGB-AR4E-USA"
+   ]
+  },
+  "fetched": "2026-12-12",
+  "file": "mercari-m88409967008.jpg",
+  "image_url": "https://u-mercari-images.mercdn.net/photos/m88409967008_1.jpg",
+  "page_url": "https://www.mercari.com/us/item/m88409967008/",
+  "photo": 1,
+  "query": "Rocket Power: Beach Bandits GBA PAL",
+  "searched_release": "AGB-AR4P",
+  "searched_serial": "AGB-AR4P-EUR",
+  "source": "mercari-search",
+  "title_on_page": "Nintendo Game Boy Advance GBA Nickelodeon Rocket Power Beach Bandits"
  },
  "2a71af97452efa451a774fd0bebd360bf39bc4fe": {
   "file": "otakaraou/agb/AGB-AW7J-JPN.jpg",
@@ -61468,6 +61769,25 @@
   "source": "ebay-search",
   "title_on_page": "Nintendo GameBoy Advance Spiel - Mary Kate & Ashley: Girls Night Out ModulWird in neuem Fenster oder Tab geöffnet"
  },
+ "2b8e361013c48df82840d66768ef9ee7ad1eb586": {
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "AGB-AEGP-EUR"
+   ]
+  },
+  "fetched": "2026-12-12",
+  "file": "ricardo-1135495460.jpg",
+  "image_url": "https://img.ricardostatic.ch/images/b11c7faf-2327-415d-9443-15533fc2d9bb/t_1800x1350/extreme-ghostbusters-code-ecto-1-nintendo-advance",
+  "page_url": "https://www.ricardo.ch/de/a/extreme-ghostbusters-code-ecto-1-nintendo-advance-1135495460/",
+  "photo": 1,
+  "photos": 6,
+  "query": "Extreme Ghostbusters Code Ecto-1",
+  "searched_release": "AGB-AEGE",
+  "searched_serial": "AGB-AEGE-USA",
+  "source": "ricardo-category",
+  "title_on_page": "Extreme Ghostbusters: Code Ecto-1 - Nintendo Advance"
+ },
  "2b8ebcf17b57fec3061014464826bdea664657ef": {
   "category": "Muut pelit",
   "checked": {
@@ -62499,6 +62819,29 @@
   "image_url": "https://gbhwdb.gekkio.fi/static/AGB-BLXP-0/3615retro-1_01_front.jpg",
   "page": "https://gbhwdb.gekkio.fi/cartridges/AGB-BLXP-0/",
   "source": "gbhwdb"
+ },
+ "2c468079500c3e0fca4272f695f47142b01ccf75": {
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "DMG-Y2-USA"
+   ]
+  },
+  "fetched": "2026-12-12",
+  "file": "lens-DMG-Y2-NOE-frank-2026-12-12-30.jpg",
+  "image_url": "https://thegameexperts.com.au/cdn/shop/products/IMG_9018_bacf6f98-c851-4e68-a1e0-2f1c78ccb6c6_2048x2048.jpg?v=1651383139",
+  "page_url": "https://thegameexperts.com.au/products/paperboy-cartridge-6",
+  "query_label_photo": "91c358c58543322819659b1d4669f92fb29cb9ee@69,57",
+  "query_text": "gameboy cartridge",
+  "searched_print": "DMG-Y2-NOE-frank",
+  "searched_release": "DMG-Y2",
+  "searched_serial": "DMG-Y2-NOE",
+  "size_on_google": [
+   2048,
+   1536
+  ],
+  "source": "google-lens",
+  "title_on_page": "Paperboy Cartridge – The Game Experts"
  },
  "2c4701c2fc26e9a822443491dbd2ac9464f62a67": {
   "checked": {
@@ -71624,6 +71967,24 @@
   "source": "ricardo-category",
   "title_on_page": "Tip off für Gameboy"
  },
+ "3287e48cfe4966d7bc448b9f6bb656d04bb9e844": {
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "CGB-AVLE-USA"
+   ]
+  },
+  "fetched": "2026-12-11",
+  "file": "mercari-m53964662674.jpg",
+  "image_url": "https://u-mercari-images.mercdn.net/photos/m53964662674_1.jpg",
+  "page_url": "https://www.mercari.com/us/item/m53964662674/",
+  "photo": 1,
+  "query": "V-Rally: Edition '99 Game Boy Color",
+  "searched_release": "CGB-AVLE",
+  "searched_serial": "CGB-AVLE-USA",
+  "source": "mercari-search",
+  "title_on_page": "V-rally 99 for Nintendo Gameboy"
+ },
  "3289cfaddf8afc0ea19427f25b693bf830bb0e32": {
   "fetched": "2026-11-28",
   "file": "lens-CGB-BSMP-EUR-jane-05.jpg",
@@ -74843,6 +75204,29 @@
   "source": "ebay-search",
   "title_on_page": "Gameboy Advance Nintendo WAN NYAN DOUBUTSU BYOUIN Cartridge Only gba"
  },
+ "34733b9f3b7d1276fe85ac82ad89930f39991788": {
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "AGB-ABEP-EUR"
+   ]
+  },
+  "fetched": "2026-12-12",
+  "file": "lens-AGB-ABEP-EUR-hugo-2026-12-12-05.jpg",
+  "image_url": "https://primary.jwwb.nl/public/y/u/t/temp-rujunxjnixkjajgqrqvx/g3hzq2/20220314_133337.jpg?enable-io=true&enable=upscale&fit=bounds&width=1200",
+  "page_url": "https://www.originalgame.eu/product/6963758/agb-cartridge-battlebots-beyond-the-battlebox-eur",
+  "query_label_photo": "0275decf2fe2108dc98468212e44b08e965f085a@59,52",
+  "query_text": "gameboy cartridge",
+  "searched_print": "AGB-ABEP-EUR-hugo",
+  "searched_release": "AGB-ABEP",
+  "searched_serial": "AGB-ABEP-EUR",
+  "size_on_google": [
+   1200,
+   675
+  ],
+  "source": "google-lens",
+  "title_on_page": "AGB Cartridge: BattleBots: Beyond The BattleBox -EUR ..."
+ },
  "3476e7a5d9f68f6745f97cef1d55334b50088297": {
   "category": 1001332,
   "fetched": "2026-11-26",
@@ -74854,6 +75238,26 @@
   "searched_serial": "DMG-AGGA-AUS",
   "source": "tradera-category",
   "title_on_page": "GB Game & Watch Gallery 3"
+ },
+ "3476fcba0a05d6723a8828e037eb67361283c51c": {
+  "category": 300306,
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "AGB-BCSP-UKV"
+   ]
+  },
+  "fetched": "2026-12-12",
+  "file": "tradera-765016109.jpg",
+  "image_url": "https://img.tradera.net/images/023/671373023_779094fb-d8d8-454c-bb88-f13c9b4022c7.jpg",
+  "page_url": "https://www.tradera.com/item/300306/765016109/v-rally-3-stuntman-agb-bcsp-ukv-nintendo-gameboy-advance",
+  "photo": 1,
+  "photos": 2,
+  "query": "Advance Rally",
+  "searched_release": "AGB-AR7J",
+  "searched_serial": "AGB-AR7J-JPN",
+  "source": "tradera-category",
+  "title_on_page": "V-Rally 3/Stuntman - AGB-BCSP-UKV - Nintendo Gameboy Advance"
  },
  "347cbe6906bc01287cb6e3e3e5e0f587c24840e2": {
   "checked": {
@@ -76515,6 +76919,25 @@
   "source": "ebay-search",
   "title_on_page": "Game Boy Color Super B-Daman Gekitan Rising Valkyrie Japan GB game US Seller"
  },
+ "35992bfafbd2b7adc29a85d1d95fca788764a511": {
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "AGB-B3HP-EUR"
+   ]
+  },
+  "fetched": "2026-12-12",
+  "file": "blocket-24420394.jpg",
+  "image_url": "https://images.blocketcdn.se/dynamic/1600w/item/24420394/9e48facd-0740-4e15-985f-af174492d026",
+  "page_url": "https://www.blocket.se/recommerce/forsale/item/24420394",
+  "photo": 1,
+  "photos": 2,
+  "query": "Shrek the Third",
+  "searched_release": "AGB-B3HE",
+  "searched_serial": "AGB-B3HE-USA",
+  "source": "blocket-search",
+  "title_on_page": "Game boy advance spel Shrek the third"
+ },
  "3599bd07668d1633ee4ac0a4c90e5ab63f7b8527": {
   "fetched": "2026-11-12",
   "file": "yahoo-r1239658488.jpg",
@@ -76896,6 +77319,26 @@
   ],
   "source": "google-lens",
   "title_on_page": "Survival Kids - Game Boy Colour (Reproduction) – Gaming"
+ },
+ "35f1b0e1ffdcaa51f8644f03965d8ba85005a427": {
+  "category": 1001332,
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "CGB-AS6E-USA"
+   ]
+  },
+  "fetched": "2026-12-12",
+  "file": "tradera-586044639.jpg",
+  "image_url": "https://img.tradera.net/images/455/523659455_b7ee3ada-fe45-43f3-9493-5ca0e6afd19f.jpg",
+  "page_url": "https://www.tradera.com/item/1001332/586044639/spy-vs-spy-usa",
+  "photo": 1,
+  "photos": 2,
+  "query": "Spy vs Spy",
+  "searched_release": "CGB-AS6J",
+  "searched_serial": "CGB-AS6J-JPN",
+  "source": "tradera-category",
+  "title_on_page": "Spy VS Spy - USA"
  },
  "35f2cb5f8c0b30e108b2b1be80499e725580503c": {
   "fetched": "2026-11-18",
@@ -80722,6 +81165,24 @@
   "source": "jauce-search",
   "title_on_page": "【限定即決】冒険遊記プラスターワールド プラストオンGP TAKARA タカラ AGB-A2PJ A.68 ゲームボーイ アドバンス レア レトロ",
   "via": "https://www.jauce.com/auction/x1224603390"
+ },
+ "38b644cbdcd75271d6046a4e2441a6bb16b759b4": {
+  "category": "Nintendo-pelit",
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "DMG-WJ-EUR"
+   ]
+  },
+  "fetched": "2026-12-12",
+  "file": "huuto-627506861.jpg",
+  "image_url": "https://images.huuto.net/v1/d22e/95db5490cd097b5ad279de2aef3/564973604-orig.jpg",
+  "page_url": "https://www.huuto.net/kohteet/wario-land-super-mario-land-3/627506861",
+  "query": "Wario Land 3",
+  "searched_release": "CGB-AW8A",
+  "searched_serial": "CGB-AW8A-USA",
+  "source": "huuto-category",
+  "title_on_page": "Wario Land: Super Mario Land 3"
  },
  "38b799b3a5fa441cb8f7996a517e17213eeed1d9": {
   "category": 300306,
@@ -84837,6 +85298,24 @@
   ],
   "source": "google-lens",
   "title_on_page": "GetBackers Dakkan'ya Jagan Fuuin! GBA Ca | Retro Game Japan ..."
+ },
+ "3b502f0bc8046a446c1570fa70ef6380014b41eb": {
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "AGB-BZPE-USA"
+   ]
+  },
+  "fetched": "2026-12-11",
+  "file": "mercari-m83814034038-4.jpg",
+  "image_url": "https://u-mercari-images.mercdn.net/photos/m83814034038_4.jpg",
+  "page_url": "https://www.mercari.com/us/item/m83814034038/",
+  "photo": 4,
+  "query": "Dr. Mario & Puzzle League GBA",
+  "searched_release": "AGB-BZPE",
+  "searched_serial": "AGB-BZPE-USA",
+  "source": "mercari-search",
+  "title_on_page": "Dr. Mario/Puzzle League for Nintendo Gameboy Advance"
  },
  "3b562614e08816a2f566e5b26a781fcb7b9577ca": {
   "category": 1001332,
@@ -90174,6 +90653,24 @@
   ],
   "source": "google-lens",
   "title_on_page": "Like New Boxed Gameboy Captain Tsubasa VS GB Game Boy Japan ..."
+ },
+ "3ed0f15d477100000807a32d73d585a73363ce53": {
+  "category": "Nintendo-pelit",
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "CGB-BSNP-EUR"
+   ]
+  },
+  "fetched": "2026-12-12",
+  "file": "huuto-622965885.jpg",
+  "image_url": "https://images.huuto.net/v1/5030/81a978acf29831ebe42af59880f/552534294-orig.jpg",
+  "page_url": "https://www.huuto.net/kohteet/mickeys-speedway-usa/622965885",
+  "query": "Mickey's Speedway USA",
+  "searched_release": "CGB-BSNP",
+  "searched_serial": "CGB-BSNP-EUR",
+  "source": "huuto-category",
+  "title_on_page": "Mickey's Speedway USA"
  },
  "3ed1e631c3231747750fa73e5857e70b42c51f7f": {
   "checked": {
@@ -97044,6 +97541,24 @@
   "source": "zockbar",
   "title_on_page": "Power Mission"
  },
+ "43876a31d4a24e265f3c2870a9bddf7e4fb302f0": {
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "AGB-AGWE-USA"
+   ]
+  },
+  "fetched": "2026-12-11",
+  "file": "mercari-m51060650302.jpg",
+  "image_url": "https://u-mercari-images.mercdn.net/photos/m51060650302_1.jpg",
+  "page_url": "https://www.mercari.com/us/item/m51060650302/",
+  "photo": 1,
+  "query": "GT Advance 2: Rally Racing GBA",
+  "searched_release": "AGB-AGWE",
+  "searched_serial": "AGB-AGWE-USA",
+  "source": "mercari-search",
+  "title_on_page": "GT Advance 2: Rally Racing Gameboy Advance"
+ },
  "43898b713c16c88866ef777f4f491af44dda42e8": {
   "fetched": "2026-11-09",
   "file": "ebay-307262291213.jpg",
@@ -101260,6 +101775,24 @@
   "source": "ebay-search",
   "title_on_page": "Rayman Mister Dark no Wana Game Boy Color GBC Ubi Soft CGB-BURJ NTSC-J"
  },
+ "467e2215617879856f430cefcf0bff524d3271b1": {
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "CGB-BT3E-USA"
+   ]
+  },
+  "fetched": "2026-12-11",
+  "file": "mercari-m57176113523.jpg",
+  "image_url": "https://u-mercari-images.mercdn.net/photos/m57176113523_1.jpg",
+  "page_url": "https://www.mercari.com/us/item/m57176113523/",
+  "photo": 1,
+  "query": "Turok 3: Shadow of Oblivion Game Boy Color",
+  "searched_release": "CGB-BT3E",
+  "searched_serial": "CGB-BT3E-USA",
+  "source": "mercari-search",
+  "title_on_page": "Acclaim Turok 3 Shadow of Oblivion Game Boy Color Game"
+ },
  "467f33a23458580f02057375fe89655b05c407e7": {
   "file": "otakaraou/agb/AGB-B3TJ-JPN.jpg",
   "image_url": "https://www.otakaraou.com/data/otakaraou/product/gb/1618.jpg",
@@ -103832,6 +104365,25 @@
   "source": "ricardo-category",
   "title_on_page": "Bubble Ghost"
  },
+ "483cc5875fb3aebc359604849413fcb6c52cc6e3": {
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "DMG-MQ-EUR"
+   ]
+  },
+  "fetched": "2026-12-12",
+  "file": "blocket-22895532.jpg",
+  "image_url": "https://images.blocketcdn.se/dynamic/1600w/item/22895532/71fde107-19e7-4918-9382-705a938d456b",
+  "page_url": "https://www.blocket.se/recommerce/forsale/item/22895532",
+  "photo": 1,
+  "photos": 4,
+  "query": "Super Mario Land",
+  "searched_release": "DMG-ML",
+  "searched_serial": "DMG-ML-AUS",
+  "source": "blocket-search",
+  "title_on_page": "Super Mario Land 2 Nintendo Game Boy"
+ },
  "4846cedf5ebf45e22cc8bc071d2bcba52f319372": {
   "fetched": "2026-11-11",
   "file": "yahoo-u1243921906.jpg",
@@ -104992,6 +105544,24 @@
   "site": "www.retronintendostore.com",
   "source": "retronintendostore",
   "title_on_page": "Beach 'n Ball"
+ },
+ "49117d89791315641e29b09527a7ed6f50ad9357": {
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "DMG-AGFE-USA"
+   ]
+  },
+  "fetched": "2026-12-11",
+  "file": "mercari-m66019858760-3.jpg",
+  "image_url": "https://u-mercari-images.mercdn.net/photos/m66019858760_3.jpg",
+  "page_url": "https://www.mercari.com/us/item/m66019858760/",
+  "photo": 3,
+  "query": "Sports Illustrated: Golf Classic Game Boy",
+  "searched_release": "DMG-AGFE",
+  "searched_serial": "DMG-AGFE-USA",
+  "source": "mercari-search",
+  "title_on_page": "Nintendo Gameboy Sports Illustrated Golf Classic"
  },
  "49148bee0646352649f18d86559a3d352d02b4a1": {
   "fetched": "2026-11-18",
@@ -119672,6 +120242,24 @@
   "system": "GBA",
   "title_on_page": "Penny Racers"
  },
+ "537b2e2e6fbe4e5beb0d820d919a7270ee2ba5e6": {
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "AGB-AV3E"
+   ]
+  },
+  "fetched": "2026-12-11",
+  "file": "mercari-m42792951334.jpg",
+  "image_url": "https://u-mercari-images.mercdn.net/photos/m42792951334_1.jpg",
+  "page_url": "https://www.mercari.com/us/item/m42792951334/",
+  "photo": 1,
+  "query": "Spy Kids 3-D: Game Over GBA",
+  "searched_release": "AGB-AV3E",
+  "searched_serial": "AGB-AV3E-USA",
+  "source": "mercari-search",
+  "title_on_page": "SPY Kids 3-D Gameboy Advance game"
+ },
  "537c9dd6830e326b44ac05ec051159f075023f70": {
   "checked": {
    "date": "2026-12-02",
@@ -122381,6 +122969,25 @@
   "source": "ricardo-category",
   "title_on_page": "SHREK 2 SPIEL FÜR NINTENDO GAME BOY ADVANCE"
  },
+ "5573ea0009c0a96767690661a96d89536282b1ec": {
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "AGB-BZPP-EUR"
+   ]
+  },
+  "fetched": "2026-12-12",
+  "file": "blocket-27810438.jpg",
+  "image_url": "https://images.blocketcdn.se/dynamic/1600w/item/27810438/b376ebbb-4b9c-43b8-8279-fd127e5ac2ca",
+  "page_url": "https://www.blocket.se/recommerce/forsale/item/27810438",
+  "photo": 1,
+  "photos": 2,
+  "query": "Dr. Mario Puzzle League",
+  "searched_release": "AGB-BZPE",
+  "searched_serial": "AGB-BZPE-USA",
+  "source": "blocket-search",
+  "title_on_page": "Dr. Mario & Puzzle League – Game Boy Advance-spel"
+ },
  "5574b7e8c8a420a24cb36293ab64452f750bd4dc": {
   "fetched": "2026-11-13",
   "file": "ebay-880095535957.jpg",
@@ -124093,6 +124700,29 @@
   "source": "jauce-search",
   "title_on_page": "【動作確認済】GBA ソフト bit Generations ドットストリーム　dotstream ゲームボーイアドバンス",
   "via": "https://www.jauce.com/auction/e1250855980"
+ },
+ "56a3e9c8f30b2c764cee4438e382084fca08200a": {
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "DMG-EB-USA"
+   ]
+  },
+  "fetched": "2026-12-12",
+  "file": "lens-DMG-EB-USA-ted-2026-12-12-24.jpg",
+  "image_url": "https://primary.jwwb.nl/public/y/u/t/temp-rujunxjnixkjajgqrqvx/20260521_204755-high.jpg",
+  "page_url": "https://www.originalgame.eu/product/23149519/dmg-cartridge-star-wars-empire-strikes-back-usa",
+  "query_label_photo": "84ce7191af89b208cc8e31eab9d003172fabf31b@35,58",
+  "query_text": "gameboy cartridge",
+  "searched_print": "DMG-EB-USA-ted",
+  "searched_release": "DMG-EB",
+  "searched_serial": "DMG-EB-USA",
+  "size_on_google": [
+   1920,
+   1920
+  ],
+  "source": "google-lens",
+  "title_on_page": "DMG Cartridge: Star Wars Empire Strikes Back USA | OriginalGame"
  },
  "56a6023a8c540fda2d0c4a5b0d2131a833c0b733": {
   "checked": {
@@ -132766,6 +133396,29 @@
   "source": "ebay-search",
   "title_on_page": "Fire Fighter + Hülle - Nintendo Gameboy Classic Spiel - Shot Up! - PAL - NOEWird in neuem Fenster oder Tab geöffnet"
  },
+ "5cd6f30882f9a3a28d392327f4a5f345fbdb7fec": {
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "CGB-BJWP-EUR"
+   ]
+  },
+  "fetched": "2026-12-12",
+  "file": "lens-CGB-BJWP-EUR-mark-2026-12-12-01.jpg",
+  "image_url": "https://i.ebayimg.com/images/g/z1EAAOSwXoBnmHRx/s-l1600.jpg",
+  "page_url": "https://www.ebay.co.uk/itm/286288271942",
+  "query_label_photo": "687c4985b66d70a682b10d70f0b3f2c8b41d2647@49,57",
+  "query_text": "gameboy cartridge",
+  "searched_print": "CGB-BJWP-EUR-mark",
+  "searched_release": "CGB-BJWP",
+  "searched_serial": "CGB-BJWP-EUR",
+  "size_on_google": [
+   1200,
+   900
+  ],
+  "source": "google-lens",
+  "title_on_page": "Snooker Jimmy Whites Cueball Nintendo Game Boy Color Cart ..."
+ },
  "5cd89b9195889b86e64e36e6f0de85a3677c5846": {
   "file": "jnlgame/dmg/DMG-PB-USA.jpg",
   "original_name": "image_391a6a9e-79d0-4a27-92b1-aed6738b8646.webp",
@@ -140850,6 +141503,24 @@
   "source": "ebay-search",
   "title_on_page": "(8.39) Nintendo Game Boy Spiel - Donkey Kong - getestet Hülle"
  },
+ "62ab722a2f489ea3090e818fd2b94891dac6cf30": {
+  "category": 300306,
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "AGB-BKMP-EUR"
+   ]
+  },
+  "fetched": "2026-12-12",
+  "file": "tradera-765390474.jpg",
+  "image_url": "https://img.tradera.net/images/847/671665847_72882abe-e7c0-46c7-a44a-4055565b18ad.jpg",
+  "page_url": "https://www.tradera.com/item/300306/765390474/kim-possible-drakken-s-demise-game-boy-advance",
+  "query": "Kim Possible",
+  "searched_release": "AGB-BKMJ",
+  "searched_serial": "AGB-BKMJ-JPN",
+  "source": "tradera-category",
+  "title_on_page": "Kim Possible Drakken's Demise Game Boy Advance"
+ },
  "62abdc947f5b3e3de8b6475a2d2ad0922cc279e0": {
   "checked": {
    "date": "2026-12-06",
@@ -148329,6 +149000,26 @@
   "source": "huuto-category",
   "title_on_page": "GBA - Spyro 2: Season of Flame (L)"
  },
+ "67f6ffedd0a920dd8f72800b3cb308d923e63c92": {
+  "category": "Nintendo-pelit",
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "DMG-WP-NOE"
+   ]
+  },
+  "fetched": "2026-12-12",
+  "file": "huuto-619523121.jpg",
+  "image_url": "https://images.huuto.net/v1/8803/e5359a94e224f00b2f31408635e/559803097-orig.jpg",
+  "page_url": "https://www.huuto.net/kohteet/wwf-king-of-the-ring/619523121",
+  "photo": 1,
+  "photos": 2,
+  "query": "WWF King of the Ring",
+  "searched_release": "DMG-WP",
+  "searched_serial": "DMG-WP-USA",
+  "source": "huuto-category",
+  "title_on_page": "WWF King Of The Ring"
+ },
  "67f700b8662f4cbf35aff2fe5fd4a9124ae5cb8e": {
   "category": "https://superretro.com.au/collections/gameboy/Games",
   "fetched": "2026-11-14",
@@ -152208,6 +152899,24 @@
   "source": "konsolenkost",
   "title_on_page": "Yu-Gi-Oh! Die heiligen Karten / The Sacred Cards"
  },
+ "6a96e4cc66c53732c10137c61e3139adf4a4b3a0": {
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "AGB-A62E-USA"
+   ]
+  },
+  "fetched": "2026-12-12",
+  "file": "mercari-m57218186784.jpg",
+  "image_url": "https://u-mercari-images.mercdn.net/photos/m57218186784_1.jpg",
+  "page_url": "https://www.mercari.com/us/item/m57218186784/",
+  "photo": 1,
+  "query": "Mega Man Zero 2 GBA PAL",
+  "searched_release": "AGB-A62P",
+  "searched_serial": "AGB-A62P-UKV",
+  "source": "mercari-search",
+  "title_on_page": "Megaman Mega Man Zero 2 Nintendo Gameboy Advance Video Game - GBA Game"
+ },
  "6a977eff8d1295da18349df5452a022b5da46d10": {
   "file": "ebay-elrocinante/dmg/DMG-QAJ_3.jpg",
   "original_name": "s-l1600 (96).webp",
@@ -153459,6 +154168,29 @@
   "source": "shop-retrosoulsborne",
   "system": "GBA",
   "title_on_page": "My Animal Centre in Africa"
+ },
+ "6b688fc59f43f653a1c785b4d2dd45f157965aee": {
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "DMG-ALLP-EUR"
+   ]
+  },
+  "fetched": "2026-12-12",
+  "file": "lens-CGB-ALQP-eve-2026-12-12-21.webp",
+  "image_url": "https://media.golisto.com/img/eyJ1aWQiOiIxNWMxNTVhZWM2NDAxMDAwIiwidHlwZSI6IkdPT0RfQVZBVEFSIiwiZGltZW5zaW9ucyI6eyJ3aWR0aCI6MzAwMCwiaGVpZ2h0IjozMDAwfSwiYmx1cmhhc2giOiJMYk9ld3J4V30rczpRS2EjaXlhZj09YkhOS2F5In0=__w1920.webp",
+  "page_url": "https://golisto.com/goods/R29vZDoxNTMzNTc=/Lucky-Luke-(Game-Boy-Løs-spil)-Cartridge-(Kosmetiske-fejl)",
+  "query_label_photo": "0f987154ec4ee8c27b66fa0181396a3967df2205@48,62",
+  "query_text": "gameboy cartridge",
+  "searched_print": "CGB-ALQP-eve",
+  "searched_release": "CGB-ALQP",
+  "searched_serial": "CGB-ALQP",
+  "size_on_google": [
+   1920,
+   1920
+  ],
+  "source": "google-lens",
+  "title_on_page": "Lucky Luke (Game Boy - Loose game) - Cartridge (Cosmetic ..."
  },
  "6b6d5e113e519cd16845231a07073c8b6182095e": {
   "fetched": "2026-11-09",
@@ -159710,6 +160442,24 @@
   "platform": "gba",
   "source": "golisto-category",
   "title_on_page": "Garfield: The Search for Pooky (Game Boy Advance)"
+ },
+ "6fceb51bc1e2db024030649d811ed4fea8bebe19": {
+  "category": "Nintendo-pelit",
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "DMG-WJA"
+   ]
+  },
+  "fetched": "2026-12-12",
+  "file": "huuto-635928047.jpg",
+  "image_url": "https://images.huuto.net/v1/e465/ffd0aa1640cc5f799c7aa7ef4c6/568043596-orig.jpg",
+  "page_url": "https://www.huuto.net/kohteet/wario-land-super-mario-land-3-japanese-release/635928047",
+  "query": "Wario Land 3",
+  "searched_release": "CGB-AW8A",
+  "searched_serial": "CGB-AW8A-USA",
+  "source": "huuto-category",
+  "title_on_page": "Wario Land: Super Mario Land 3 (Japanese Release)"
  },
  "6fcff0c111827366c407f3c84b500668e2465ced": {
   "fetched": "2026-11-11",
@@ -168725,6 +169475,24 @@
   "serial_on_label": "DMG-PLJ",
   "source": "my-collection"
  },
+ "7670b0996add2e4641c02774a71ac8d2bf9f5bee": {
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "DMG-FF-USA-1"
+   ]
+  },
+  "fetched": "2026-12-11",
+  "file": "mercari-m68053828475.jpg",
+  "image_url": "https://u-mercari-images.mercdn.net/photos/m68053828475_1.jpg",
+  "page_url": "https://www.mercari.com/us/item/m68053828475/",
+  "photo": 1,
+  "query": "Final Fantasy Adventure Game Boy PAL",
+  "searched_release": "DMG-FF",
+  "searched_serial": "DMG-FF-FRA",
+  "source": "mercari-search",
+  "title_on_page": "Final Fantasy Adventure for Nintendo Gameboy"
+ },
  "7670d4bbf7878db5bba434da87861b8b03e9d028": {
   "collection": "game-boy",
   "file": "zockbar/dmg/DMG-F9-USA_4.jpg",
@@ -174948,6 +175716,24 @@
   "source": "tradera-category",
   "title_on_page": "Medarot Parts Collection 2 - Game Boy (JP)"
  },
+ "7a9981a2ee079bd93a78f13752181e35444536ad": {
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "DMG-AGFE-USA"
+   ]
+  },
+  "fetched": "2026-12-11",
+  "file": "mercari-m66019858760-2.jpg",
+  "image_url": "https://u-mercari-images.mercdn.net/photos/m66019858760_2.jpg",
+  "page_url": "https://www.mercari.com/us/item/m66019858760/",
+  "photo": 2,
+  "query": "Sports Illustrated: Golf Classic Game Boy",
+  "searched_release": "DMG-AGFE",
+  "searched_serial": "DMG-AGFE-USA",
+  "source": "mercari-search",
+  "title_on_page": "Nintendo Gameboy Sports Illustrated Golf Classic"
+ },
  "7a9c3d4db7817ac585719597fbc281250e5ec9c2": {
   "fetched": "2026-11-18",
   "file": "retrospillkongen-e84798abe5.webp",
@@ -175127,6 +175913,29 @@
   "image_url": "https://gbhwdb.gekkio.fi/static/AGB-AW2P-0/3615retro-1_01_front.jpg",
   "page": "https://gbhwdb.gekkio.fi/cartridges/AGB-AW2P-0/",
   "source": "gbhwdb"
+ },
+ "7ab60fd96744fd80fb2c8256cd458069880d01df": {
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "DMG-AFRE-USA"
+   ]
+  },
+  "fetched": "2026-12-12",
+  "file": "lens-CGB-BH2E-USS-vera-2026-12-12-13.jpg",
+  "image_url": "https://i.etsystatic.com/8948780/r/il/7d92a1/3553156882/il_fullxfull.3553156882_lni5.jpg",
+  "page_url": "https://www.etsy.com/uk/listing/1147500373/frogger-1998-original-nintendo-game-boy",
+  "query_label_photo": "ceb1166817f5a0fd1e8df4cc3538cee3bdd67269@28,71",
+  "query_text": "gameboy cartridge",
+  "searched_print": "CGB-BH2E-USS-vera",
+  "searched_release": "CGB-BH2E",
+  "searched_serial": "CGB-BH2E-USS",
+  "size_on_google": [
+   2012,
+   1600
+  ],
+  "source": "google-lens",
+  "title_on_page": "Frogger 1998 | Original Nintendo Game Boy Cartridge ..."
  },
  "7abe15f15eec95ce33f833c5dde275897c81baad": {
   "fetched": "2026-11-12",
@@ -176217,6 +177026,24 @@
   "source": "ebay-search",
   "title_on_page": "SPONGEBOB SQUAREPANTS THE MOVIE NINTENDO GAMEBOY ADVANCE (GBA) EUR (CARTRIDGE ON"
  },
+ "7b8a6b5cc650645e79676f4005af51abbaf010a5": {
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "AGB-BD8E-USA"
+   ]
+  },
+  "fetched": "2026-12-11",
+  "file": "mercari-m67255868560.jpg",
+  "image_url": "https://u-mercari-images.mercdn.net/photos/m67255868560_1.jpg",
+  "page_url": "https://www.mercari.com/us/item/m67255868560/",
+  "photo": 1,
+  "query": "Disney's Party GBA",
+  "searched_release": "AGB-BD8E",
+  "searched_serial": "AGB-BD8E-USA",
+  "source": "mercari-search",
+  "title_on_page": "Disney’s Party Gameboy Advance, authentic, tested, GBA!!"
+ },
  "7b8b3ed6ba033584d0b281c5930770603a4dde07": {
   "fetched": "2026-11-10",
   "file": "ebay-800789327020.jpg",
@@ -176901,6 +177728,25 @@
   "source": "jauce-search",
   "title_on_page": "GBA ゲームボーイアドバンス ファミコンミニ03 アイスクライマー ソフトのみ 起動確認済",
   "via": "https://www.jauce.com/auction/t1247007402"
+ },
+ "7c0c86aa81344289ae619dcdd5046d7b6c2cae92": {
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "DMG-SA-USA"
+   ]
+  },
+  "fetched": "2026-12-12",
+  "file": "blocket-28233113.jpg",
+  "image_url": "https://images.blocketcdn.se/dynamic/1600w/item/28233113/2b6ae92e-9142-41bc-bbf7-4b35700bde03",
+  "page_url": "https://www.blocket.se/recommerce/forsale/item/28233113",
+  "photo": 1,
+  "photos": 2,
+  "query": "Final Fantasy Legend II",
+  "searched_release": "DMG-S2",
+  "searched_serial": "DMG-S2-USA",
+  "source": "blocket-search",
+  "title_on_page": "Nintendo Game Boy Final Fantasy Legend spel"
  },
  "7c0ca5335fe7254da889aae6f96052f3a2b57322": {
   "checked": {
@@ -179712,6 +180558,24 @@
   "serial_on_label": "DMG-MCJ",
   "source": "ebay-hitjapan"
  },
+ "7de141af7750eb152a5437937328f272a4338106": {
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "AGB-BJWE-USA"
+   ]
+  },
+  "fetched": "2026-12-12",
+  "file": "mercari-m11787915318.jpg",
+  "image_url": "https://u-mercari-images.mercdn.net/photos/m11787915318_1.jpg",
+  "page_url": "https://www.mercari.com/us/item/m11787915318/",
+  "photo": 1,
+  "query": "Tak: The Great Juju Challenge GBA PAL",
+  "searched_release": "AGB-BJWP",
+  "searched_serial": "AGB-BJWP-AUS",
+  "source": "mercari-search",
+  "title_on_page": "TAK: THE GREAT JUJU CHALLENGE NINTENDO GAMEBOY ADVANCE SP GBA"
+ },
  "7de7097a066f20623211e6df9afdb0ef5d7ad55d": {
   "checked": {
    "date": "2026-12-02",
@@ -180518,6 +181382,24 @@
   "serial_on_label": "AGB-BD4E-USA",
   "source": "ebay-hitjapan"
  },
+ "7e7f144e2b7fdd7545dbbd06822dec04c6044630": {
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "DMG-FF-USA-1"
+   ]
+  },
+  "fetched": "2026-12-11",
+  "file": "mercari-m58434237513.jpg",
+  "image_url": "https://u-mercari-images.mercdn.net/photos/m58434237513_1.jpg",
+  "page_url": "https://www.mercari.com/us/item/m58434237513/",
+  "photo": 1,
+  "query": "Final Fantasy Adventure Game Boy PAL",
+  "searched_release": "DMG-FF",
+  "searched_serial": "DMG-FF-FRA",
+  "source": "mercari-search",
+  "title_on_page": "Final Fantasy Adventure for Nintendo Gameboy"
+ },
  "7e825cb4cc63402a42321c6b85ffb265f3883697": {
   "fetched": "2026-11-11",
   "file": "yahoo-l1239674405.jpg",
@@ -181144,6 +182026,24 @@
   "source": "shop-game-play-stores",
   "system": "GBC",
   "title_on_page": "Deadly Skies (Cartucho) - GBC"
+ },
+ "7efc85f136ba485d15e4cff3149dd8f7791d2b96": {
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "AGB-AGWE-USA"
+   ]
+  },
+  "fetched": "2026-12-11",
+  "file": "mercari-m51060650302-2.jpg",
+  "image_url": "https://u-mercari-images.mercdn.net/photos/m51060650302_2.jpg",
+  "page_url": "https://www.mercari.com/us/item/m51060650302/",
+  "photo": 2,
+  "query": "GT Advance 2: Rally Racing GBA",
+  "searched_release": "AGB-AGWE",
+  "searched_serial": "AGB-AGWE-USA",
+  "source": "mercari-search",
+  "title_on_page": "GT Advance 2: Rally Racing Gameboy Advance"
  },
  "7efc9df973127474457804d667c8f47ae645d907": {
   "checked": {
@@ -182298,6 +183198,24 @@
   "source": "ricardo-category",
   "title_on_page": "Dennis für Gameboy"
  },
+ "7fb550a2363edb04d74790b427af61be5c336951": {
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "AGB-A5WE-USA"
+   ]
+  },
+  "fetched": "2026-12-11",
+  "file": "mercari-m45297147523.jpg",
+  "image_url": "https://u-mercari-images.mercdn.net/photos/m45297147523_1.jpg",
+  "page_url": "https://www.mercari.com/us/item/m45297147523/",
+  "photo": 1,
+  "query": "Rugrats Go Wild GBA",
+  "searched_release": "AGB-A5WE",
+  "searched_serial": "AGB-A5WE-USA",
+  "source": "mercari-search",
+  "title_on_page": "Rugrats Go Wild for Nintendo Gameboy Advance"
+ },
  "7fb8c94a398878b6affa98bbf8fd982727121f87": {
   "fetched": "2026-11-22",
   "file": "yahoo-v1236391733.jpg",
@@ -183210,6 +184128,25 @@
   "photos": 2,
   "source": "ricardo-category",
   "title_on_page": "Qix / Game Boy"
+ },
+ "8024fdbcf09681df49b0ed8ff9e4524fce044dbc": {
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "DMG-MQ-EUR"
+   ]
+  },
+  "fetched": "2026-12-12",
+  "file": "blocket-22895532-3.jpg",
+  "image_url": "https://images.blocketcdn.se/dynamic/1600w/item/22895532/5c38a976-1544-44bb-bd4d-b2f28da54927",
+  "page_url": "https://www.blocket.se/recommerce/forsale/item/22895532",
+  "photo": 3,
+  "photos": 4,
+  "query": "Super Mario Land",
+  "searched_release": "DMG-ML",
+  "searched_serial": "DMG-ML-AUS",
+  "source": "blocket-search",
+  "title_on_page": "Super Mario Land 2 Nintendo Game Boy"
  },
  "80291f6f8a1fc9541bf82e4b165d1b6b1386b86d": {
   "fetched": "2026-11-12",
@@ -192113,6 +193050,26 @@
   "source": "google-lens",
   "title_on_page": "Heiankyo Alien (Japanese)"
  },
+ "862bdcf277a254487ad255d30fbbdb55c199a67d": {
+  "category": 300306,
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "AGB-BMEP-UKV"
+   ]
+  },
+  "fetched": "2026-12-12",
+  "file": "tradera-764402723-2.jpg",
+  "image_url": "https://img.tradera.net/images/826/643600826_f682d95f-6872-4355-bcdb-aca61ecede6a.jpg",
+  "page_url": "https://www.tradera.com/item/300306/764402723/max-payne-game-boy",
+  "photo": 2,
+  "photos": 3,
+  "query": "Max Payne Advance",
+  "searched_release": "AGB-BMEP",
+  "searched_serial": "AGB-BMEP-FRA",
+  "source": "tradera-category",
+  "title_on_page": "Max Payne Game Boy"
+ },
  "86309e4fee6eddb804628a245bd80164608ffa20": {
   "category": 300306,
   "fetched": "2026-11-17",
@@ -193899,6 +194856,24 @@
   "searched_serial": "AGB-AQPF-FRA",
   "source": "ebay-search",
   "title_on_page": "DISNEY FRERE DES OURS + PRINCESSE NINTENDO GAMEBOY GAME BOY ADVANCE GBA會在新視窗或分頁中開啟"
+ },
+ "8754eda6f3b9073ebe1ca47b32b5563c37f406d8": {
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "AGB-BZPE-USA"
+   ]
+  },
+  "fetched": "2026-12-11",
+  "file": "mercari-m17652225593-9.jpg",
+  "image_url": "https://u-mercari-images.mercdn.net/photos/m17652225593_9.jpg",
+  "page_url": "https://www.mercari.com/us/item/m17652225593/",
+  "photo": 9,
+  "query": "Dr. Mario & Puzzle League GBA",
+  "searched_release": "AGB-BZPE",
+  "searched_serial": "AGB-BZPE-USA",
+  "source": "mercari-search",
+  "title_on_page": "GAMEBOY ADVANCE DR. MARIO/PUZZLE LEAGUE GAME"
  },
  "87567fdf3c0439a8910f59233d197478daf4e349": {
   "fetched": "2026-11-11",
@@ -203294,6 +204269,25 @@
   "page_url": "https://www.ricardo.ch/de/a/midori-no-makibao-japan-import-gameboy-1234524622/",
   "source": "ricardo-category",
   "title_on_page": "Midori no Makibao JAPAN-IMPORT GAMEBOY"
+ },
+ "8e4bee50d12f2184d9e23a23d908290ee22f00c3": {
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "AGB-BFDJ-JPN"
+   ]
+  },
+  "fetched": "2026-12-12",
+  "file": "ricardo-1328491148-3.jpg",
+  "image_url": "https://img.ricardostatic.ch/images/b697f10d-bc04-4ff1-88c8-bfd54f8e655f/t_1800x1350/bouken-yuuki-pluster-world-densetsu-no-plusto-gate-ex-gba",
+  "page_url": "https://www.ricardo.ch/de/a/bouken-yuuki-pluster-world-densetsu-no-plusto-gate-ex-gba-1328491148/",
+  "photo": 3,
+  "photos": 3,
+  "query": "Bouken Yuuki Pluster World Densetsu no Plust Gate EX",
+  "searched_release": "AGB-BPDJ",
+  "searched_serial": "AGB-BPDJ",
+  "source": "ricardo-category",
+  "title_on_page": "Bouken Yuuki Pluster World: Densetsu no Plusto Gate EX GBA"
  },
  "8e4da293de31d3b9469958618b011d1a7820e86e": {
   "fetched": "2026-11-11",
@@ -216106,6 +217100,25 @@
   "source": "ebay-search",
   "title_on_page": "Michael Jordan One on One Jordan vs Bird Game Boy DMG-JBA Video Game JAPANESEOpens in a new window or tab"
  },
+ "97101c63c5c396dc6c2bd46576f3c9952f501d7d": {
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "DMG-MQ-EUR"
+   ]
+  },
+  "fetched": "2026-12-12",
+  "file": "blocket-22895532-2.jpg",
+  "image_url": "https://images.blocketcdn.se/dynamic/1600w/item/22895532/8b7939be-957d-499a-84ec-3eb85152950d",
+  "page_url": "https://www.blocket.se/recommerce/forsale/item/22895532",
+  "photo": 2,
+  "photos": 4,
+  "query": "Super Mario Land",
+  "searched_release": "DMG-ML",
+  "searched_serial": "DMG-ML-AUS",
+  "source": "blocket-search",
+  "title_on_page": "Super Mario Land 2 Nintendo Game Boy"
+ },
  "9711972d4cb5579ad7ef56f2ab71471bf8faa26f": {
   "checked": {
    "date": "2026-12-04",
@@ -219537,6 +220550,24 @@
   "source": "shop-player-2-gamestore",
   "system": "GBA",
   "title_on_page": "GBA The Scorpion King Sword of Osiris"
+ },
+ "999ad197311f00bf946e20684d2d8c5352ebed55": {
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "DMG-A2MJ-JPN"
+   ]
+  },
+  "fetched": "2026-12-12",
+  "file": "mercari-m44146546735.jpg",
+  "image_url": "https://u-mercari-images.mercdn.net/photos/m44146546735_1.jpg",
+  "page_url": "https://www.mercari.com/us/item/m44146546735/",
+  "photo": 1,
+  "query": "Shingata Medarot: Kabuto Version GBA Japan",
+  "searched_release": "AGB-BKVJ",
+  "searched_serial": "AGB-BKVJ",
+  "source": "mercari-search",
+  "title_on_page": "GBC 2-Game Bundle - Dragon Quest: Monsters 2 & Medarot 2: Kabuto Version (Japan)"
  },
  "99a1dc56a337067ba63f98df9cfb529acc6c2619": {
   "category": 300306,
@@ -229423,6 +230454,24 @@
   "source": "tradera-category",
   "title_on_page": "Harry Potter and the Prisoner of Azkaban - Game Boy Advance"
  },
+ "a07715352b47848a968b59b8510d54a257b0465b": {
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "AGB-BLNE-USA"
+   ]
+  },
+  "fetched": "2026-12-11",
+  "file": "mercari-m31645838852-3.jpg",
+  "image_url": "https://u-mercari-images.mercdn.net/photos/m31645838852_3.jpg",
+  "page_url": "https://www.mercari.com/us/item/m31645838852/",
+  "photo": 3,
+  "query": "Looney Tunes Double Pack GBA",
+  "searched_release": "AGB-BLNE",
+  "searched_serial": "AGB-BLNE-USA",
+  "source": "mercari-search",
+  "title_on_page": "Looney Tunes Double Pack for Nintendo Gameboy Advance gba"
+ },
  "a078a45b5c7cd3faf8df1b27e63e96d3a9cf1969": {
   "checked": {
    "date": "2026-12-01",
@@ -235208,6 +236257,24 @@
   "title_on_page": "【限定即決】バッグスバニー クレイジーキャッスル4 CRAZY CASTLE4 LOONEY TUNES CGB-AO4J E.1058 ゲームボーイ アドバンス レア レトロ",
   "via": "https://www.jauce.com/auction/u1225403484"
  },
+ "a490d1319b0013b5d6aeac0c92a10384e43f18fc": {
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "DMG-DX-USA"
+   ]
+  },
+  "fetched": "2026-12-11",
+  "file": "mercari-m90064810875.jpg",
+  "image_url": "https://u-mercari-images.mercdn.net/photos/m90064810875_1.jpg",
+  "page_url": "https://www.mercari.com/us/item/m90064810875/",
+  "photo": 1,
+  "query": "Double Dragon 3: The Arcade Game Game Boy",
+  "searched_release": "DMG-DX",
+  "searched_serial": "DMG-DX-USA",
+  "source": "mercari-search",
+  "title_on_page": "Double Dragon 3 (The Arcade Game) for the Nintendo Gameboy"
+ },
  "a4940786fd57fb4ab9e34b6dd62a645922f41ed9": {
   "fetched": "2026-11-11",
   "file": "yahoo-m1117568612.jpg",
@@ -235815,6 +236882,24 @@
   "searched_serial": "DMG-AWHE-USA",
   "source": "mercari-search",
   "title_on_page": "R-Type DX Game Boy Game Cartridge"
+ },
+ "a4ef8f187db4ad878c80fe465863fac13baf4c35": {
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "AGB-BUSE-USA"
+   ]
+  },
+  "fetched": "2026-12-12",
+  "file": "mercari-m85745040863-3.jpg",
+  "image_url": "https://u-mercari-images.mercdn.net/photos/m85745040863_3.jpg",
+  "page_url": "https://www.mercari.com/us/item/m85745040863/",
+  "photo": 3,
+  "query": "Uno 52 GBA PAL",
+  "searched_release": "AGB-BU5P",
+  "searched_serial": "AGB-BU5P",
+  "source": "mercari-search",
+  "title_on_page": "Uno 52 for Nintendo Gameboy Advance gba"
  },
  "a4f0e01fccbcd19e78b0321dc3b95fc44eb6e93f": {
   "file": "ebay-elrocinante/dmg/DMG-NJJ_2.jpg",
@@ -243230,6 +244315,29 @@
   "source": "ebay-search",
   "title_on_page": "Kwirk Nintendo Game Boy 1990 Authentic Australian PAL Cartridge w/ Case DMG-AUSOpens in a new window or tab"
  },
+ "aa0edaf08e53f0d04b39948898f60817cde25d1d": {
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "DMG-PVJ"
+   ]
+  },
+  "fetched": "2026-12-12",
+  "file": "lens-DMG-PV-NOE-sara-2026-12-12-01.jpg",
+  "image_url": "https://i.ebayimg.com/images/g/kS4AAeSwvgZnxVkw/s-l1600.jpg",
+  "page_url": "https://www.ebay.co.uk/itm/335841644165",
+  "query_label_photo": "8cb50835bd982bced8aaff329b22ea6899eccd8f@62,40",
+  "query_text": "gameboy cartridge",
+  "searched_print": "DMG-PV-NOE-sara",
+  "searched_release": "DMG-PV",
+  "searched_serial": "DMG-PV-NOE",
+  "size_on_google": [
+   1200,
+   1200
+  ],
+  "source": "google-lens",
+  "title_on_page": "Gameboy Nintendo PARODIUS DA Cartridge Only DMG-PVJ gb Game ..."
+ },
  "aa114cc0546468f47649d9b8e679dabd4346a7fd": {
   "file": "otakaraou/agb/AGB-BP6J-JPN.jpg",
   "image_url": "https://www.otakaraou.com/data/otakaraou/product/20230909_63568c.jpg",
@@ -247333,6 +248441,24 @@
   "source": "unrecorded",
   "title_on_page": "THQ Matchbox Emergency Patrol Matchbox Series E NTSC-U/C Game Boy Color 2001"
  },
+ "acf36a857f05d3fbad5dfef16b3f1fbcd1e7e5fb": {
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "CGB-B4MJ-JPN"
+   ]
+  },
+  "fetched": "2026-12-12",
+  "file": "mercari-m88243903338.jpg",
+  "image_url": "https://u-mercari-images.mercdn.net/photos/m88243903338_1.jpg",
+  "page_url": "https://www.mercari.com/us/item/m88243903338/",
+  "photo": 1,
+  "query": "Shingata Medarot: Kabuto Version GBA Japan",
+  "searched_release": "AGB-BKVJ",
+  "searched_serial": "AGB-BKVJ",
+  "source": "mercari-search",
+  "title_on_page": "Medarot 4 Kabuto Version GBC Japan Import"
+ },
  "acf54261210fa1039a28961c44a6d9009197ca9b": {
   "fetched": "2026-11-18",
   "file": "retro-nintendo-kopen-c427a45266.jpg",
@@ -250718,6 +251844,24 @@
   "file": "my-collection/dmg/DMG-BU-NOE.heic",
   "original_name": "IMG_7359.HEIC",
   "source": "my-collection"
+ },
+ "af551b1fe17ec38550f51f0763906c323f2cb3b5": {
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "DMG-SI-USA"
+   ]
+  },
+  "fetched": "2026-12-11",
+  "file": "mercari-m21612033062.jpg",
+  "image_url": "https://u-mercari-images.mercdn.net/photos/m21612033062_1.jpg",
+  "page_url": "https://www.mercari.com/us/item/m21612033062/",
+  "photo": 1,
+  "query": "The Sword of Hope Game Boy",
+  "searched_release": "DMG-SE",
+  "searched_serial": "DMG-SE-USA",
+  "source": "mercari-search",
+  "title_on_page": "Sword of Hope 2 For Nintendo Gameboy"
  },
  "af5ae2cead9df3a6215c49665b5bfc191aae8e69": {
   "category": "gameboy-advance/games",
@@ -254303,6 +255447,24 @@
   "system": "GBC",
   "title_on_page": "Gameboy Color – Robbedoes – De Robot Invasie – HOL"
  },
+ "b1cb7c4c9e2cd6c0d263443a17315dc1bfca4c0c": {
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "CGB-B32J-JPN"
+   ]
+  },
+  "fetched": "2026-12-12",
+  "file": "mercari-m27267932886.jpg",
+  "image_url": "https://u-mercari-images.mercdn.net/photos/m27267932886_1.jpg",
+  "page_url": "https://www.mercari.com/us/item/m27267932886/",
+  "photo": 1,
+  "query": "Shingata Medarot: Kabuto Version GBA Japan",
+  "searched_release": "AGB-BKVJ",
+  "searched_serial": "AGB-BKVJ",
+  "source": "mercari-search",
+  "title_on_page": "Medarot 3: Kabuto Version Game Boy Color GBC Japan Import US Seller"
+ },
  "b1ce96174fe30b11af763ca8e2cff7f38a58ded1": {
   "checked": {
    "date": "2026-12-02",
@@ -257209,6 +258371,25 @@
   "source": "zockbar",
   "title_on_page": "Donkey Kong Land 2"
  },
+ "b3e4ba87a578625c769c48fc6c86869b3863e213": {
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "DMG-ZL-EUR"
+   ]
+  },
+  "fetched": "2026-12-12",
+  "file": "blocket-28233230.jpg",
+  "image_url": "https://images.blocketcdn.se/dynamic/1600w/item/28233230/5de66ca7-6e86-4fcf-8969-1569a9104bb1",
+  "page_url": "https://www.blocket.se/recommerce/forsale/item/28233230",
+  "photo": 1,
+  "photos": 2,
+  "query": "The Legend of Zelda Link's Awakening",
+  "searched_release": "DMG-ZC",
+  "searched_serial": "DMG-ZC-CAN",
+  "source": "blocket-search",
+  "title_on_page": "The Legend of Zelda: Link’s Awakening Game Boy-spel"
+ },
  "b3e500f34e1994330d5038f1916fb09c42ae2a7d": {
   "fetched": "2026-11-18",
   "file": "retro-game-collector-heaven-eda9a800c5.jpg",
@@ -258461,6 +259642,29 @@
   "searched_serial": "AGB-AGEE-USA",
   "source": "unrecorded",
   "title_on_page": "New ListingGekido Advance Kintaro's Revenge GBA Cartridge Great Condition US"
+ },
+ "b4b316532c573623fdb33d60fafbc8236d95705a": {
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "CGB-BJWP-EUR"
+   ]
+  },
+  "fetched": "2026-12-12",
+  "file": "lens-CGB-BJWP-EUR-mark-2026-12-12-03.jpeg",
+  "image_url": "https://images.squarespace-cdn.com/content/v1/605bb963c5e59c377260dbe0/e0fc57db-ff33-466e-af75-9fe8c9cecb9a/GBC+Jimmy+White+Cueball.jpeg?format=1000w",
+  "page_url": "https://www.acetechshop.co.uk/shop/p/jimmy-whites-cueball-gameboy-color-gbc-game-cartridge",
+  "query_label_photo": "687c4985b66d70a682b10d70f0b3f2c8b41d2647@49,57",
+  "query_text": "gameboy cartridge",
+  "searched_print": "CGB-BJWP-EUR-mark",
+  "searched_release": "CGB-BJWP",
+  "searched_serial": "CGB-BJWP-EUR",
+  "size_on_google": [
+   768,
+   1024
+  ],
+  "source": "google-lens",
+  "title_on_page": "Jimmy White's Cueball Gameboy Color GBC Game Cartridge — ACE ..."
  },
  "b4b434120aef4635d758cabc2c03ae0992802240": {
   "fetched": "2026-11-10",
@@ -264137,6 +265341,24 @@
   "searched_serial": "AGB-ATQP-EUR",
   "source": "ebay-search",
   "title_on_page": "TOCA: World Touring Cars Nintendo GameBoy Game Boy Advance, Beschreibung lesenWird in neuem Fenster oder Tab geöffnet"
+ },
+ "b86f0058469eb7b0614db8a77a3249e94d1549d9": {
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "AGB-BFFE-USA"
+   ]
+  },
+  "fetched": "2026-12-11",
+  "file": "mercari-m43902938361.jpg",
+  "image_url": "https://u-mercari-images.mercdn.net/photos/m43902938361_1.jpg",
+  "page_url": "https://www.mercari.com/us/item/m43902938361/",
+  "photo": 1,
+  "query": "Final Fantasy Legend II Game Boy",
+  "searched_release": "DMG-S2",
+  "searched_serial": "DMG-S2-USA",
+  "source": "mercari-search",
+  "title_on_page": "Final Fantasy I-II Damn of Souls for Nintendo Gameboy Advance"
  },
  "b8723680cede07ae5f37d797d0998657e37bc033": {
   "fetched": "2026-11-22",
@@ -277868,6 +279090,24 @@
   "source": "zockbar",
   "title_on_page": "Tennis"
  },
+ "c15dcaeca002492633ac47c8e5d233e05dc4636e": {
+  "category": "Muut pelit",
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "CGB-BTUP-EUR"
+   ]
+  },
+  "fetched": "2026-12-12",
+  "file": "huuto-622975942.jpg",
+  "image_url": "https://images.huuto.net/v1/350f/182b20e865271d8c2c84315dc91/553419226-orig.jpg",
+  "page_url": "https://www.huuto.net/kohteet/tech-deck-skateboarding/622975942",
+  "query": "Tech Deck Skateboarding",
+  "searched_release": "CGB-BTUP",
+  "searched_serial": "CGB-BTUP-EUR",
+  "source": "huuto-category",
+  "title_on_page": "Tech Deck Skateboarding"
+ },
  "c15ee1fee44196cd2eea36ac8e77b4b59af298be": {
   "category": 300306,
   "fetched": "2026-11-17",
@@ -280990,6 +282230,24 @@
   "original_name": "IMG_7395.HEIC",
   "serial_on_label": "DMG-LCA",
   "source": "my-collection"
+ },
+ "c3710a91091081940342c2e214c2b4d588adda19": {
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "DMG-AGFE-USA"
+   ]
+  },
+  "fetched": "2026-12-11",
+  "file": "mercari-m99067131593.jpg",
+  "image_url": "https://u-mercari-images.mercdn.net/photos/m99067131593_1.jpg",
+  "page_url": "https://www.mercari.com/us/item/m99067131593/",
+  "photo": 1,
+  "query": "Sports Illustrated: Golf Classic Game Boy",
+  "searched_release": "DMG-AGFE",
+  "searched_serial": "DMG-AGFE-USA",
+  "source": "mercari-search",
+  "title_on_page": "Sports Illustrated Golf Classic for Nintendo Gameboy"
  },
  "c3715cf0378b161f571cfabee8e71f10dbd92916": {
   "fetched": "2026-11-18",
@@ -285716,6 +286974,24 @@
   "source": "ricardo-category",
   "title_on_page": "Digimon Battle Spirit - Game Boy Spiel"
  },
+ "c6d85ad9522da5268a92badcdc8e9448fdf242da": {
+  "category": "Nintendo-pelit",
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "DMG-AEXP-EUR"
+   ]
+  },
+  "fetched": "2026-12-12",
+  "file": "huuto-650079068.jpg",
+  "image_url": "https://images.huuto.net/v1/2587/bbe8fb196ced73fb559e37706d9/575595984-orig.jpg",
+  "page_url": "https://www.huuto.net/kohteet/gex-enter-the-gecko/650079068",
+  "query": "Gex Enter the Gecko",
+  "searched_release": "DMG-AEXE",
+  "searched_serial": "DMG-AEXE-USA",
+  "source": "huuto-category",
+  "title_on_page": "Gex: Enter the Gecko"
+ },
  "c6d8dc48bb1fb64d6008e16a0c633661a68b7b4a": {
   "fetched": "2026-11-09",
   "file": "ebay-880093802605.jpg",
@@ -287262,6 +288538,24 @@
   "source": "jauce-search",
   "title_on_page": "GB ゲームボーイ ソーラーストライカー ソフトのみ 起動確認済",
   "via": "https://www.jauce.com/auction/k1248917165"
+ },
+ "c7d3e1dd28323890902386bb6861dba5674027c8": {
+  "category": "Nintendo-pelit",
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "DMG-CP-SCN"
+   ]
+  },
+  "fetched": "2026-12-12",
+  "file": "huuto-638710539.jpg",
+  "image_url": "https://images.huuto.net/v1/caeb/4e79b8f1a7dcc477345ec506d34/569439716-orig.jpg",
+  "page_url": "https://www.huuto.net/kohteet/robocop/638710539",
+  "query": "RoboCop",
+  "searched_release": "CGB-BR9P",
+  "searched_serial": "CGB-BR9P-EUR",
+  "source": "huuto-category",
+  "title_on_page": "RoboCop"
  },
  "c7d64c25eb882ef7d07a03115a7fe4f0329f5b56": {
   "file": "konsolenkost-9005630-modul-9005630-105218.jpg",
@@ -290422,6 +291716,24 @@
   "source": "ebay-search",
   "title_on_page": "Duke Nukem Advance Nintendo Game Boy Advance GBA mit AnleitungWird in neuem Fenster oder Tab geöffnet"
  },
+ "c9dd93baf018ca8561fa8f865dc9039eb52d1eb5": {
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "DMG-SI-USA"
+   ]
+  },
+  "fetched": "2026-12-11",
+  "file": "mercari-m78064009340.jpg",
+  "image_url": "https://u-mercari-images.mercdn.net/photos/m78064009340_1.jpg",
+  "page_url": "https://www.mercari.com/us/item/m78064009340/",
+  "photo": 1,
+  "query": "The Sword of Hope Game Boy",
+  "searched_release": "DMG-SE",
+  "searched_serial": "DMG-SE-USA",
+  "source": "mercari-search",
+  "title_on_page": "Sword of Hope (Nintendo Game Boy) Loose"
+ },
  "c9ddb1a65d32e52e57cf3d1e49c25e338f4415c6": {
   "fetched": "2026-11-09",
   "file": "ebay-198770394670.jpg",
@@ -291661,6 +292973,24 @@
   "source": "otakaraou",
   "title_on_page": "筋肉番付  決めろ!奇跡の完全制覇 ゲームボーイアドバンスソフト"
  },
+ "caa724c8c404166b148db52d99d9341e0057ed90": {
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "CGB-AVLE-USA"
+   ]
+  },
+  "fetched": "2026-12-11",
+  "file": "mercari-m74016722789.jpg",
+  "image_url": "https://u-mercari-images.mercdn.net/photos/m74016722789_1.jpg",
+  "page_url": "https://www.mercari.com/us/item/m74016722789/",
+  "photo": 1,
+  "query": "V-Rally: Edition '99 Game Boy Color",
+  "searched_release": "CGB-AVLE",
+  "searched_serial": "CGB-AVLE-USA",
+  "source": "mercari-search",
+  "title_on_page": "V-Rally Edition 99 Nintendo Gameboy Color Authentic Mint Tested"
+ },
  "caa93516c05ca3bc42fa5b52087e3da9ffccf0f2": {
   "checked": {
    "date": "2026-12-11",
@@ -292479,6 +293809,24 @@
   "source": "jauce-search",
   "title_on_page": "【限定即決】プロ麻雀 極GB Athena DMG-AZZJ-JPN E.1878 ゲームボーイ アドバンス レア レトロ",
   "via": "https://www.jauce.com/auction/h1239253168"
+ },
+ "cb3884612b1f7f31ecd825e4ac980cbe1f1d2011": {
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "DMG-FF-USA"
+   ]
+  },
+  "fetched": "2026-12-11",
+  "file": "mercari-m42914070274.jpg",
+  "image_url": "https://u-mercari-images.mercdn.net/photos/m42914070274_1.jpg",
+  "page_url": "https://www.mercari.com/us/item/m42914070274/",
+  "photo": 1,
+  "query": "Final Fantasy Adventure Game Boy PAL",
+  "searched_release": "DMG-FF",
+  "searched_serial": "DMG-FF-FRA",
+  "source": "mercari-search",
+  "title_on_page": "Final Fantasy Adventure for Nintendo Gameboy"
  },
  "cb39526c3da67aa22f0e67a5fc9030f15439359a": {
   "fetched": "2026-11-18",
@@ -297952,6 +299300,24 @@
   "source": "otakaraou",
   "title_on_page": "DAN DOH!! Xi ゲームボーイアドバンスソフト"
  },
+ "cf1922eca76058c36eec4c7fa184bf5888932fb9": {
+  "category": "Nintendo-pelit",
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "DMG-V4-SCN"
+   ]
+  },
+  "fetched": "2026-12-12",
+  "file": "huuto-622971278.jpg",
+  "image_url": "https://images.huuto.net/v1/ec43/07ddf4f7ff8e20d623d1849b49d/557843844-orig.jpg",
+  "page_url": "https://www.huuto.net/kohteet/choplifter-ii/622971278",
+  "query": "Choplifter II",
+  "searched_release": "DMG-V4A",
+  "searched_serial": "DMG-V4A-JPN",
+  "source": "huuto-category",
+  "title_on_page": "Choplifter II"
+ },
  "cf192bb1d6e9f6778238bf6674fc700642d5ea30": {
   "fetched": "2026-11-22",
   "file": "yahoo-j1213667100.jpg",
@@ -301463,6 +302829,23 @@
   "system": "GB",
   "title_on_page": "Spider-man X-men (Gameboy Classic)"
  },
+ "d182ad0498fbe6717d4a1a6a66103f057a5d2a1d": {
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "AGB-ASYP-EUR"
+   ]
+  },
+  "fetched": "2026-12-12",
+  "file": "blocket-25423029.jpg",
+  "image_url": "https://images.blocketcdn.se/dynamic/1600w/item/25423029/e32aa7cc-9af7-4a6c-aa7d-4974ab3784fc",
+  "page_url": "https://www.blocket.se/recommerce/forsale/item/25423029",
+  "query": "Spyro Advance",
+  "searched_release": "AGB-A4SJ",
+  "searched_serial": "AGB-A4SJ-JPN",
+  "source": "blocket-search",
+  "title_on_page": "Spyro Season of Ice"
+ },
  "d18615e33ae97ef66c5c139e159db76b62cfcf87": {
   "checked": {
    "date": "2026-12-02",
@@ -301478,6 +302861,24 @@
   "photos": 3,
   "source": "ricardo-category",
   "title_on_page": "David Cranes The Rescue of Princess Blobette Gameboy"
+ },
+ "d18c59c2640df2be109880da430778ffd653ee5d": {
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "AGB-AV3E-USA"
+   ]
+  },
+  "fetched": "2026-12-11",
+  "file": "mercari-m61258967249.jpg",
+  "image_url": "https://u-mercari-images.mercdn.net/photos/m61258967249_1.jpg",
+  "page_url": "https://www.mercari.com/us/item/m61258967249/",
+  "photo": 1,
+  "query": "Spy Kids 3-D: Game Over GBA",
+  "searched_release": "AGB-AV3E",
+  "searched_serial": "AGB-AV3E-USA",
+  "source": "mercari-search",
+  "title_on_page": "Spy Kids 3-D Game Over Nintendo Game Boy Advance GBA Cartridge Only"
  },
  "d18ed13386c0b11c6e1d64885c65f2099483648d": {
   "checked": {
@@ -308068,6 +309469,24 @@
   "serial_on_label": "DMG-ATOJ-JPN",
   "source": "ebay-elrocinante"
  },
+ "d604c35f6b50b550dfb56087be6cf95fca172b22": {
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "DMG-FF-USA"
+   ]
+  },
+  "fetched": "2026-12-11",
+  "file": "mercari-m42914070274-2.jpg",
+  "image_url": "https://u-mercari-images.mercdn.net/photos/m42914070274_2.jpg",
+  "page_url": "https://www.mercari.com/us/item/m42914070274/",
+  "photo": 2,
+  "query": "Final Fantasy Adventure Game Boy PAL",
+  "searched_release": "DMG-FF",
+  "searched_serial": "DMG-FF-FRA",
+  "source": "mercari-search",
+  "title_on_page": "Final Fantasy Adventure for Nintendo Gameboy"
+ },
  "d6078a791ab03aae1c9cd1c7a09a1f06e8effd64": {
   "category": "https://www.konsolenkost.de/gameboy-advance/spiele/?f_umfang=lose",
   "file": "konsolenkost-9006913-kk-modul-golden-sun-9006913-105824.jpg",
@@ -311011,6 +312430,24 @@
   "source": "shop-la-tienda-de-videojuegos",
   "system": "GB+GBC+GBA",
   "title_on_page": "Turok 2 Game Boy"
+ },
+ "d82406f8b7e40ea9163832b28182fabe5ded0c03": {
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "DMG-AGFE-USA"
+   ]
+  },
+  "fetched": "2026-12-11",
+  "file": "mercari-m66019858760.jpg",
+  "image_url": "https://u-mercari-images.mercdn.net/photos/m66019858760_1.jpg",
+  "page_url": "https://www.mercari.com/us/item/m66019858760/",
+  "photo": 1,
+  "query": "Sports Illustrated: Golf Classic Game Boy",
+  "searched_release": "DMG-AGFE",
+  "searched_serial": "DMG-AGFE-USA",
+  "source": "mercari-search",
+  "title_on_page": "Nintendo Gameboy Sports Illustrated Golf Classic"
  },
  "d82474f728845e05612577223e22cfc70cee2e3c": {
   "collection": "game-boy-advance-games",
@@ -314309,6 +315746,24 @@
   "source": "jauce-search",
   "title_on_page": "メダロット弐CORE カブトバージョン",
   "via": "https://www.jauce.com/auction/h1206234587"
+ },
+ "da2e5b9ed7c7d12c4defdd1e125b786567f0fbba": {
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "AGB-AGWE-USA"
+   ]
+  },
+  "fetched": "2026-12-11",
+  "file": "mercari-m66601644416.jpg",
+  "image_url": "https://u-mercari-images.mercdn.net/photos/m66601644416_1.jpg",
+  "page_url": "https://www.mercari.com/us/item/m66601644416/",
+  "photo": 1,
+  "query": "GT Advance 2: Rally Racing GBA",
+  "searched_release": "AGB-AGWE",
+  "searched_serial": "AGB-AGWE-USA",
+  "source": "mercari-search",
+  "title_on_page": "USED WORKING TESTED LOOSE GT 2 Advance Rally Racing Game Boy Advance Game"
  },
  "da3116172ef888cdf5c6ddb9ca91413241b55f21": {
   "fetched": "2026-11-22",
@@ -321250,6 +322705,25 @@
   "system": "GBA",
   "title_on_page": "Ready 2 Rumble Boxing Round 2 (Gameboy Advance Modul)"
  },
+ "df2c145e391a25092143cb82f6f1dcfb8e51c0bd": {
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "DMG-ML-FAH"
+   ]
+  },
+  "fetched": "2026-12-12",
+  "file": "blocket-26184854.jpg",
+  "image_url": "https://images.blocketcdn.se/dynamic/1600w/item/26184854/b340c202-469e-45f4-8190-98d79a6a4e92",
+  "page_url": "https://www.blocket.se/recommerce/forsale/item/26184854",
+  "photo": 1,
+  "photos": 2,
+  "query": "Super Mario Land",
+  "searched_release": "DMG-ML",
+  "searched_serial": "DMG-ML-AUS",
+  "source": "blocket-search",
+  "title_on_page": "Nintendo Game Boy spel Super Mario Land"
+ },
  "df2d0f36091eadc6a6e796f71e92742ae3e8602f": {
   "fetched": "2026-11-18",
   "file": "golisto-83374.jpg",
@@ -323833,6 +325307,24 @@
   "source": "ricardo-category",
   "title_on_page": "jeux game boy Ballon Kid"
  },
+ "e0f38c5b78293db66853f04d58d19e58e3e04f1d": {
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "AGB-AKKE-USA"
+   ]
+  },
+  "fetched": "2026-12-11",
+  "file": "mercari-m42032114852.jpg",
+  "image_url": "https://u-mercari-images.mercdn.net/photos/m42032114852_1.jpg",
+  "page_url": "https://www.mercari.com/us/item/m42032114852/",
+  "photo": 1,
+  "query": "Kao the Kangaroo GBA",
+  "searched_release": "AGB-AKKE",
+  "searched_serial": "AGB-AKKE-USA",
+  "source": "mercari-search",
+  "title_on_page": "Kao the Kangaroo for Gameboy Advance"
+ },
  "e0f951350acae7131528ce0ea6b9971681ac0120": {
   "fetched": "2026-11-18",
   "file": "retro-nintendo-kopen-f3e52e48cd.jpg",
@@ -324089,6 +325581,24 @@
   ],
   "source": "google-lens",
   "title_on_page": "Madagascar - (GBA) Game Boy Advance [Pre-Owned] | J&L Game"
+ },
+ "e128fcde026aa6906b852b84d66538331f01d128": {
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "AGB-AR4E-USA"
+   ]
+  },
+  "fetched": "2026-12-12",
+  "file": "mercari-m40791885722.jpg",
+  "image_url": "https://u-mercari-images.mercdn.net/photos/m40791885722_1.jpg",
+  "page_url": "https://www.mercari.com/us/item/m40791885722/",
+  "photo": 1,
+  "query": "Rocket Power: Beach Bandits GBA PAL",
+  "searched_release": "AGB-AR4P",
+  "searched_serial": "AGB-AR4P-EUR",
+  "source": "mercari-search",
+  "title_on_page": "Rocket Power Beach Bandits for gameboy advance. Game only. Console not included"
  },
  "e129f23a8dc1f26c250918618df8813d5c107c9d": {
   "file": "ebay-hitjapan/agb/AGB-BO3J-JPN_2.webp",
@@ -331939,6 +333449,24 @@
   "searched_serial": "CGB-BMEE-USA",
   "source": "unrecorded",
   "title_on_page": "Microsoft The Best of Entertainment Pack Nintendo Game Boy Color TESTED WORKING"
+ },
+ "e6623e0a95b36a2e843323010a6d31a46e5deccd": {
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "DMG-AGFE-USA"
+   ]
+  },
+  "fetched": "2026-12-11",
+  "file": "mercari-m57030593497-2.jpg",
+  "image_url": "https://u-mercari-images.mercdn.net/photos/m57030593497_2.jpg",
+  "page_url": "https://www.mercari.com/us/item/m57030593497/",
+  "photo": 2,
+  "query": "Sports Illustrated: Golf Classic Game Boy",
+  "searched_release": "DMG-AGFE",
+  "searched_serial": "DMG-AGFE-USA",
+  "source": "mercari-search",
+  "title_on_page": "Jack Nicklaus Golf and Sports Illustrated Golf Classic for Nintendo Gameboy"
  },
  "e662765589334313c5c12d8149056c4c25febebd": {
   "checked": {
@@ -343200,6 +344728,29 @@
   "source": "google-lens",
   "title_on_page": "Se produkter som liknar Winter Sports - Game Boy Adva.. på ..."
  },
+ "ee9f069fc8fd194e392e8f404768cf1bae3f8535": {
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "DMG-JN-UKV"
+   ]
+  },
+  "fetched": "2026-12-12",
+  "file": "lens-DMG-JN-UKV-nick-2026-12-12-00.jpg",
+  "image_url": "https://i.ebayimg.com/images/g/XpUAAeSwLDxoFzMY/s-l1600.jpg",
+  "page_url": "https://www.ebay.co.uk/itm/236085270189",
+  "query_label_photo": "a17e45374ca90b345a5d86c765349d0121b50337@38,64",
+  "query_text": "gameboy cartridge",
+  "searched_print": "DMG-JN-UKV-nick",
+  "searched_release": "DMG-JN",
+  "searched_serial": "DMG-JN-UKV",
+  "size_on_google": [
+   1200,
+   1200
+  ],
+  "source": "google-lens",
+  "title_on_page": "JACK NICKLAUS GOLF Nintendo Game Boy Video Game Cartridge ..."
+ },
  "eea27995de404913e6ada5f47d9bc1548728bd78": {
   "fetched": "2026-11-12",
   "file": "ebay-800337621313.jpg",
@@ -349930,6 +351481,24 @@
   "source": "ebay-search",
   "title_on_page": "SpongeBob SquarePants Battle for Bikini Bottom GBA GameBoy Advance Tested"
  },
+ "f2c9d676629a578478796ee8c75f72e694971351": {
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "DMG-D2-USA"
+   ]
+  },
+  "fetched": "2026-12-11",
+  "file": "mercari-m33162102823.jpg",
+  "image_url": "https://u-mercari-images.mercdn.net/photos/m33162102823_1.jpg",
+  "page_url": "https://www.mercari.com/us/item/m33162102823/",
+  "photo": 1,
+  "query": "Double Dragon 3: The Arcade Game Game Boy",
+  "searched_release": "DMG-DX",
+  "searched_serial": "DMG-DX-USA",
+  "source": "mercari-search",
+  "title_on_page": "Double Dragon 2 & 3(Nintendo Game Boy) Tested - Authentic"
+ },
  "f2cf754e6c5778d5cfc23c41f456bd4927cf3f70": {
   "fetched": "2026-11-18",
   "file": "retrosoulsborne-8d4e8d0f8e.jpg",
@@ -355439,6 +357008,24 @@
   "source": "ebay-search",
   "title_on_page": "Agassi Tennis Generation (Nintendo Game Boy Advance, 2003)"
  },
+ "f66c7cf0f786302c4c7cab9bb3a4244ece4e641f": {
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "AGB-BZPJ-JPN"
+   ]
+  },
+  "fetched": "2026-12-11",
+  "file": "mercari-m82891748123.jpg",
+  "image_url": "https://u-mercari-images.mercdn.net/photos/m82891748123_1.jpg",
+  "page_url": "https://www.mercari.com/us/item/m82891748123/",
+  "photo": 1,
+  "query": "Dr. Mario & Puzzle League GBA",
+  "searched_release": "AGB-BZPE",
+  "searched_serial": "AGB-BZPE-USA",
+  "source": "mercari-search",
+  "title_on_page": "Dr. Mario/Puzzle League for Nintendo Gameboy Advance"
+ },
  "f66cc6a59355d41826e653d5591591140f367715": {
   "fetched": "2026-11-18",
   "file": "retro-nintendo-kopen-2384f499d6.jpg",
@@ -355616,6 +357203,24 @@
   "searched_serial": "DMG-AB5J-JPN",
   "source": "ebay-search",
   "title_on_page": "Jeu Bomberman Quest Nintendo Game Boy Color (Japon) VENDEUR USA !La page s'ouvre dans une nouvelle fenêtre ou un nouvel onglet"
+ },
+ "f6942cf950c76945805129402544abde9d3fd66c": {
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "DMG-A2MJ-JPN"
+   ]
+  },
+  "fetched": "2026-12-12",
+  "file": "mercari-m18033524854.jpg",
+  "image_url": "https://u-mercari-images.mercdn.net/photos/m18033524854_1.jpg",
+  "page_url": "https://www.mercari.com/us/item/m18033524854/",
+  "photo": 1,
+  "query": "Shingata Medarot: Kabuto Version GBA Japan",
+  "searched_release": "AGB-BKVJ",
+  "searched_serial": "AGB-BKVJ",
+  "source": "mercari-search",
+  "title_on_page": "Medarot 2: Kabuto Version Medabots 2 GBC Japan Import"
  },
  "f6986302f9266c50489cb490f74541389d168592": {
   "fetched": "2026-11-23",
@@ -360553,6 +362158,24 @@
   "source": "retronintendostore",
   "title_on_page": "The Legend of Zelda A Link to the Past Four Swords"
  },
+ "fa7110c5c0a9fb78201017d34f5d8b4939424679": {
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "AGB-BJWE-USA"
+   ]
+  },
+  "fetched": "2026-12-12",
+  "file": "mercari-m91365095684.jpg",
+  "image_url": "https://u-mercari-images.mercdn.net/photos/m91365095684_1.jpg",
+  "page_url": "https://www.mercari.com/us/item/m91365095684/",
+  "photo": 1,
+  "query": "Tak: The Great Juju Challenge GBA PAL",
+  "searched_release": "AGB-BJWP",
+  "searched_serial": "AGB-BJWP-AUS",
+  "source": "mercari-search",
+  "title_on_page": "Tak The Great Juju Challenge Nintendo Gameboy Advance"
+ },
  "fa72f03ad2193eee81e19603cddf4d5c386fdee0": {
   "file": "emumovies/dmg/DMG-NL-USA.png",
   "note": "named by nothing: no serial read",
@@ -364903,6 +366526,23 @@
   "title_on_page": "【即決】　ゲームボーイカラー　ネットワーク冒険記　 バグサイト　αアルファ",
   "via": "https://www.jauce.com/auction/k1020467246"
  },
+ "fdabe9f5df07b90381936fb20f06b1945c69cad8": {
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "AGB-AREP-EUR"
+   ]
+  },
+  "fetched": "2026-12-12",
+  "file": "blocket-27487005.jpg",
+  "image_url": "https://images.blocketcdn.se/dynamic/1600w/item/27487005/d40b75f4-6f48-4f7a-bd03-83e5a556a512",
+  "page_url": "https://www.blocket.se/recommerce/forsale/item/27487005",
+  "query": "Mega Man Battle Network 2",
+  "searched_release": "AGB-AM2P",
+  "searched_serial": "AGB-AM2P-EUR",
+  "source": "blocket-search",
+  "title_on_page": "Game Boy Advance spel Mega Man Battle Network"
+ },
  "fdacbcaba9d00cab223ac435eb7f0891872ea6a2": {
   "fetched": "2026-11-11",
   "file": "yahoo-c1251490899.jpg",
@@ -365140,6 +366780,24 @@
   "searched_serial": "AGB-BQVE-USA",
   "source": "unrecorded",
   "title_on_page": "Paws & Claws: Pet Vet [Game Boy Advance] Tested & Cleaned"
+ },
+ "fdccf5d0134d3ee44bd839f9dbd370bb2bfed471": {
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "AGB-BCZE-USA"
+   ]
+  },
+  "fetched": "2026-12-12",
+  "file": "mercari-m95914801077-3.jpg",
+  "image_url": "https://u-mercari-images.mercdn.net/photos/m95914801077_3.jpg",
+  "page_url": "https://www.mercari.com/us/item/m95914801077/",
+  "photo": 3,
+  "query": "Street Racing Syndicate GBA PAL",
+  "searched_release": "AGB-BCZP",
+  "searched_serial": "AGB-BCZP",
+  "source": "mercari-search",
+  "title_on_page": "Street Racing Syndicate for Nintendo Gameboy Advance gba"
  },
  "fdcd6940c0e72fc1cb0184353b6e9224f4649593": {
   "category": 300201,
@@ -366380,6 +368038,24 @@
   "source": "jauce-search",
   "title_on_page": "GB ゲームボーイ ウルトラマン倶楽部 敵怪獣ヲ発見セヨ！ ソフトのみ 起動確認済",
   "via": "https://www.jauce.com/auction/p1246222244"
+ },
+ "fe8d3e656a4aec373d8cc0365d13bd04ac79049b": {
+  "checked": {
+   "date": "2026-12-12",
+   "serials": [
+    "AGB-A62E-USA"
+   ]
+  },
+  "fetched": "2026-12-12",
+  "file": "mercari-m57218186784-2.jpg",
+  "image_url": "https://u-mercari-images.mercdn.net/photos/m57218186784_2.jpg",
+  "page_url": "https://www.mercari.com/us/item/m57218186784/",
+  "photo": 2,
+  "query": "Mega Man Zero 2 GBA PAL",
+  "searched_release": "AGB-A62P",
+  "searched_serial": "AGB-A62P-UKV",
+  "source": "mercari-search",
+  "title_on_page": "Megaman Mega Man Zero 2 Nintendo Gameboy Advance Video Game - GBA Game"
  },
  "fe9a9f1f5a6b0f2d0f214757e91d7a34f652b4a3": {
   "checked": {
