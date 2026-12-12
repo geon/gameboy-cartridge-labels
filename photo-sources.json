@@ -42601,24 +42601,6 @@
   "source": "ebay-search",
   "title_on_page": "Kemco Spy vs Spy: Operation Boobytrap Game Boy NTSC-U/C"
  },
- "1e614b7e746b522e8fc8cde63f331d2b79408d64": {
-  "category": "Nintendo-pelit",
-  "checked": {
-   "date": "2026-12-12",
-   "serials": [
-    "DMG-AWA"
-   ]
-  },
-  "fetched": "2026-12-12",
-  "file": "huuto-654612876.jpg",
-  "image_url": "https://images.huuto.net/v1/6f09/da8308ca46b1dbc9df18035f6dc/578532269-orig.jpg",
-  "page_url": "https://www.huuto.net/kohteet/alleyway/654612876",
-  "query": "Alleyway",
-  "searched_release": "DMG-AWA",
-  "searched_serial": "DMG-AWA-JPN",
-  "source": "huuto-category",
-  "title_on_page": "Alleyway"
- },
  "1e63ffacd2612fed602a4e808558f5da72e0774b": {
   "fetched": "2026-11-22",
   "file": "ebay-366798600896.jpg",
@@ -322644,25 +322626,6 @@
   "source": "shop-retro-game-world",
   "system": "GBA",
   "title_on_page": "Ready 2 Rumble Boxing Round 2 (Gameboy Advance Modul)"
- },
- "df2c145e391a25092143cb82f6f1dcfb8e51c0bd": {
-  "checked": {
-   "date": "2026-12-12",
-   "serials": [
-    "DMG-ML-FAH"
-   ]
-  },
-  "fetched": "2026-12-12",
-  "file": "blocket-26184854.jpg",
-  "image_url": "https://images.blocketcdn.se/dynamic/1600w/item/26184854/b340c202-469e-45f4-8190-98d79a6a4e92",
-  "page_url": "https://www.blocket.se/recommerce/forsale/item/26184854",
-  "photo": 1,
-  "photos": 2,
-  "query": "Super Mario Land",
-  "searched_release": "DMG-ML",
-  "searched_serial": "DMG-ML-AUS",
-  "source": "blocket-search",
-  "title_on_page": "Nintendo Game Boy spel Super Mario Land"
  },
  "df2d0f36091eadc6a6e796f71e92742ae3e8602f": {
   "fetched": "2026-11-18",
