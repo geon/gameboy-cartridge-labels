@@ -87594,24 +87594,6 @@
   "source": "zockbar",
   "title_on_page": "Bo Jackson: Two Games in One"
  },
- "3c64e07b35813c7260ce407261e95e9ba1d1f632": {
-  "category": 300203,
-  "checked": {
-   "date": "2026-12-11",
-   "serials": [
-    "DMG-H5-UKV"
-   ]
-  },
-  "fetched": "2026-12-11",
-  "file": "tradera-724317130.jpg",
-  "image_url": "https://img.tradera.net/images/454/639810454_12c03ee7-693d-45c9-82c8-a0a1ebd654ca.jpg",
-  "page_url": "https://www.tradera.com/item/300203/724317130/nintendo-gb-game-boy-spel-road-rash-ukv-",
-  "query": "Road Rash",
-  "searched_release": "CGB-BRRP",
-  "searched_serial": "CGB-BRRP-EUR",
-  "source": "tradera-category",
-  "title_on_page": "Nintendo GB Game Boy spel - Road Rash (UKV)"
- },
  "3c65c0104427c378bb0b2c8a8b22c819595b81cb": {
   "fetched": "2026-11-18",
   "file": "la-tienda-de-videojuegos-25246ad854.webp",
@@ -146978,24 +146960,6 @@
   "page_url": "https://www.tradera.com/item/300306/751373174/pokemon-firered-version-nintendo-ds",
   "source": "tradera-category",
   "title_on_page": "Pokemon Firered Version - Nintendo DS"
- },
- "651c8d3615e9659ccae38ab7731da1f0929b075a": {
-  "checked": {
-   "date": "2026-12-11",
-   "serials": [
-    "AGB-BRME-USA"
-   ]
-  },
-  "fetched": "2026-12-11",
-  "file": "mercari-m99768402228-2.jpg",
-  "image_url": "https://u-mercari-images.mercdn.net/photos/m99768402228_2.jpg",
-  "page_url": "https://www.mercari.com/us/item/m99768402228/",
-  "photo": 2,
-  "query": "Rave Master: Special Attack Force GBA",
-  "searched_release": "AGB-BRME",
-  "searched_serial": "AGB-BRME-USA",
-  "source": "mercari-search",
-  "title_on_page": "* Rave Master: Special Attack Force (Game Boy Advance GBA, 2005) Complete CIB"
  },
  "651cb08f39963b14f6eb8cea54e4d873fc9f02be": {
   "fetched": "2026-11-18",
@@ -283595,25 +283559,6 @@
   "photos": 2,
   "source": "ricardo-category",
   "title_on_page": "Prince of Persia - Game Boy"
- },
- "c1bd05e8123cb21f93bded9feab32a5c0f5fe4a1": {
-  "checked": {
-   "date": "2026-12-13",
-   "serials": [
-    "DMG-BU-NOE"
-   ]
-  },
-  "fetched": "2026-12-13",
-  "file": "ricardo-1257317964-9.jpg",
-  "image_url": "https://img.ricardostatic.ch/images/6b9b2921-5d6f-471b-b2c1-a9b14ce4a86d/t_1800x1350/gb-burai-fighter-deluxe-in-ovp-cib",
-  "page_url": "https://www.ricardo.ch/de/a/gb-burai-fighter-deluxe-in-ovp-cib-1257317964/",
-  "photo": 9,
-  "photos": 10,
-  "query": "Burai Fighter Color",
-  "searched_release": "CGB-AZYJ",
-  "searched_serial": "CGB-AZYJ-JPN",
-  "source": "ricardo-category",
-  "title_on_page": "GB Burai Fighter Deluxe in OVP CIB"
  },
  "c1bd40a78f149e75bc3e4577dc38834895068291": {
   "file": "ebay-hitjapan/dmg/DMG-ARYJ-JPN_2.jpg",
