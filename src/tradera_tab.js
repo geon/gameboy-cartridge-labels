@@ -10,13 +10,20 @@ const run = window.TR_RUN, key = 'TR.results.' + run;
 const TR = window.TR = {run, results: {}, queue: [], running: false, done: 0};
 try { TR.results = JSON.parse(localStorage.getItem(key) || '{}'); } catch (e) {}
 TR.sleep = ms => new Promise(r => setTimeout(r, ms));
+TR.array = function (text, a) {  // the JSON array starting at text[a] ("[" and "]" inside strings skipped: titles have them)
+  let d = 0, inStr = false, esc = false, j = a;
+  for (; j < text.length; j++) {
+    const c = text[j];
+    if (inStr) { if (esc) esc = false; else if (c === '\\') esc = true; else if (c === '"') inStr = false; continue; }
+    if (c === '"') inStr = true; else if (c === '[') d++; else if (c === ']') { d--; if (!d) break; }
+  }
+  return JSON.parse(text.slice(a, j + 1));
+};
 TR.items = function (html) {
   const text = [...html.matchAll(/self\.__next_f\.push\(\[1,("(?:[^"\\]|\\.)*")\]\)/g)].map(m => JSON.parse(m[1])).join('');
   const i = text.indexOf('"items":[{"itemId"');  // the results (other "items" arrays on the page are menus, ads)
   if (i < 0) return text.includes('"items":[],"relatedItems"') ? [] : null;  // no results: only "related" listings
-  let d = 0, j = i + 8;
-  for (; j < text.length; j++) { const c = text[j]; if (c === '[') d++; else if (c === ']') { d--; if (!d) break; } }
-  return JSON.parse(text.slice(i + 8, j + 1));
+  return TR.array(text, i + 8);
 };
 TR.page = async function (url) {
   const r = await fetch(url, {credentials: 'include'});
@@ -35,9 +42,7 @@ TR.photos = async function (id) {  // every photo of a listing, from its page (a
   const m = t.indexOf('"itemMainImageTemplate"');
   if (m < 0) return null;
   const a = t.indexOf('"images":[', m);
-  let d = 0, j = a + 9;
-  for (; j < t.length; j++) { const c = t[j]; if (c === '[') d++; else if (c === ']') { d--; if (!d) break; } }
-  return JSON.parse(t.slice(a + 9, j + 1)).map(x => (x.fullSize || x.normal || '').split('img.tradera.net/images/')[1]).filter(Boolean);
+  return TR.array(t, a + 9).map(x => (x.fullSize || x.normal || '').split('img.tradera.net/images/')[1]).filter(Boolean);
 };
 TR.search = async function (q) {
   const base = '/search?q=' + encodeURIComponent(q.query);
