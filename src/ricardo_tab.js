@@ -28,7 +28,11 @@ RC.get = async function (url) {
   return r.text();
 };
 RC.list = async function (query) {
-  const d = new DOMParser().parseFromString(await RC.get(window.RC_CATEGORY + encodeURIComponent(query) + '/'), 'text/html');
+  // HTTP 400: Ricardo refuses the query (some Japanese titles with Latin words, 2026-12-13): no results, not an error
+  let html;
+  try { html = await RC.get(window.RC_CATEGORY + encodeURIComponent(query) + '/'); }
+  catch (e) { if (e.http === 400) return []; throw e; }
+  const d = new DOMParser().parseFromString(html, 'text/html');
   const out = new Map();
   for (const a of d.querySelectorAll('a[href*="/a/"]')) {
     const m = a.getAttribute('href').match(/\/a\/([^/]+)-(\d{6,})\/?$/);
