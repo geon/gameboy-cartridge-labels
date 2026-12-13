@@ -1,6 +1,6 @@
 // Jauce (Yahoo! Auctions Japan) crawl in a www.jauce.com tab, for jauce_photos.py. Set before loading: window.JC_RUN
 // (the run id, src/search_run.py), window.JC_QUEUE (the queries). A search is a fetch() of /search/<words joined by +>
-// (the tab must have passed Jauce's "Loading..." cookie page once, by one search typed in its own search box); 404 with
+// (a "/" splits words too) (the tab must have passed Jauce's "Loading..." cookie page once, by one search typed in its own search box); 404 with
 // "No results found." is zero results. Results: {release: [{id, title, image (the path after auctions.c.yimg.jp/), w, h}]},
 // at most 10, boxed listings (box, manual, unopened) last; batches downloaded as jauce-<run>-batch-<n>.json.
 // window.JC_ALL_PHOTOS = n (the user, 2026-12-01): the first n results also get "images", every photo of the listing
@@ -15,7 +15,8 @@ JC.BOXED = /箱(?!なし|無)|説明書(?!なし|無)|未開封/;
 JC.norm = s => s.normalize('NFKC').toLowerCase();
 JC.sleep = ms => new Promise(r => setTimeout(r, ms));
 JC.search = async function (q) {
-  const r = await fetch('/search/' + q.query.split(/\s+/).map(encodeURIComponent).join('+'), {credentials: 'include'});
+  // "/" splits words too: an encoded slash (%2F) in the path gets a bare 404 (F/A-18F, 2026-12-13)
+  const r = await fetch('/search/' + q.query.split(/[\s\/]+/).filter(Boolean).map(encodeURIComponent).join('+'), {credentials: 'include'});
   const html = await r.text();
   if (r.status === 404 && /No results found/i.test(html)) return [];
   if (!r.ok) { const e = new Error('HTTP ' + r.status); e.http = r.status; throw e; }
