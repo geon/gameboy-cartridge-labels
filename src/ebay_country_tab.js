@@ -24,13 +24,14 @@ EB.search = async function (q) {
   const html = await r.text();
   const doc = new DOMParser().parseFromString(html, 'text/html');
   if (!/srp-results|srp-river/.test(html)) { const e = new Error('no result list (blocked?)'); e.http = 0; throw e; }
-  const items = doc.querySelectorAll('li.s-item, li.s-card');
+  // li.su-item-card: eBay's result markup since about 2026-12-09 (until 2026-12-14 every search came back empty)
+  const items = doc.querySelectorAll('li.s-item, li.s-card, li.su-item-card');
   const want = EB.words(q.title), other = new RegExp(q.exclude, 'i');
   const plain = [], boxed = [];
   for (const li of items) {
     const a = li.querySelector('a[href*="/itm/"]'); if (!a) continue;
     const item = (a.getAttribute('href').match(/\/itm\/(\d+)/) || [])[1]; if (!item || item === '123456') continue;
-    const title = ((li.querySelector('.s-item__title, .s-card__title') || {}).textContent || '').trim();
+    const title = ((li.querySelector('.s-item__title, .s-card__title, .su-item-card__title') || {}).textContent || '').trim();
     const img = [...li.querySelectorAll('img')].map(i => i.getAttribute('src') + ' ' + (i.getAttribute('data-src') || '') + ' ' + (i.getAttribute('srcset') || '')).join(' ');
     const image = (img.match(/i\.ebayimg\.com\/images\/g\/([A-Za-z0-9~_-]+)\//) || [])[1];
     if (!image || EB.BAD.test(title) || other.test(title)) continue;

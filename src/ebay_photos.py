@@ -258,6 +258,9 @@ if __name__ == "__main__":
     if sys.argv[1] == "queries":  # queries <site> <releases.json>
         json.dump(queries(json.load(open(sys.argv[3])), sys.argv[2]), sys.stdout, ensure_ascii=False)
     elif sys.argv[1] == "ingest":  # ingest <results> <queries>
-        ingest(sys.argv[2], sys.argv[3])
+        # One eBay ingest at a time: the ebay.com and ebay.de loops both rewrite sources.json whole (2026-12-14: they
+        # overlapped daily since 2026-12-09, crashing on sources.json.tmp). Its own lock: record() takes DOWNLOADED's.
+        with locked(os.path.join(DOWNLOADED, "ebay-ingest")):
+            ingest(sys.argv[2], sys.argv[3])
     elif sys.argv[1] == "store":  # store <listings.json> <store name>
         store(sys.argv[2], sys.argv[3])
