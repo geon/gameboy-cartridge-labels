@@ -121,12 +121,17 @@ def queries(releases, short=None, run=None):
         if title is None:
             continue
         serial = next((s for s in serials.cartridge_serials(r) if s.endswith("-JPN")), i)
+        region = "JPN"
+        if isinstance(t, dict) and t.get("region"):
+            # the planned region and serial, so the log records the search the plan asked for (2026-12-15: a J release
+            # planned for EUR was logged as JPN, EUR stayed due, and it was searched again in every run)
+            serial, region = t.get("serial") or serial, t["region"]
         if is_short:
             words = short_parts(title)
             q = {"parts": [w.lower() for w in words], "query": f"{' '.join(words)} {SHORT_SYSTEM[r['system']]}"}
         else:
             q = {"parts": parts(title), "query": f"{query_title(title)} {SYSTEM[r['system']]}"}
-        out.append({"release": i, "serial": serial, "region": "JPN", "title": title, **q, "exclude": NOT_GAME_BOY,
+        out.append({"release": i, "serial": serial, "region": region, "title": title, **q, "exclude": NOT_GAME_BOY,
                     "bad": NOT_A_CARTRIDGE,
                     "site": "jauce", "run": run})
     return out
