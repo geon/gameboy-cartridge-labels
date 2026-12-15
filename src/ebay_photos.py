@@ -91,7 +91,12 @@ def queries(releases, site="ebay.com", run=None):
         if r is None:
             continue
         serial, group = region_of(r)
-        if isinstance(t, dict) and t.get("serial") and REGION_GROUP.get(t["serial"].rsplit("-", 1)[-1]):
+        if isinstance(t, dict) and t.get("region"):
+            # the planned region, as the plan names it: the log records it so, and the planner reads it back (2026-12-15:
+            # serials like DMG-LS-USA-1 or DMG-JV-GPS gave no region by their suffix, so the release's own was searched
+            # instead, the planned one never was, and the same release came back in every run)
+            serial, group = t.get("serial") or serial, t["region"]
+        elif isinstance(t, dict) and t.get("serial") and REGION_GROUP.get(t["serial"].rsplit("-", 1)[-1]):
             serial, group = t["serial"], REGION_GROUP[t["serial"].rsplit("-", 1)[-1]]  # the planned region's serial
         if group is None or not re.search(r"[A-Za-z]", search_title(r)):
             continue
