@@ -55,9 +55,11 @@ def main():
     today = datetime.date.today().isoformat()
     store = stored_prints.Store(None if not args.sample else os.path.join(gen, "prints", stored_prints.FILE))
     of = store.print_of()
+    # the store and the log written before any photo is deleted: a run stopped part-way (2026-12-15: 79 photos deleted,
+    # the store never saved, so make prints stopped on their label photos) leaves photos not yet deleted, which the next
+    # run deletes, never stored label photos of deleted photos
     for s, ppm in sorted(low.items()):
         log[s] = {"px_per_mm": ppm, "source": sources.get(s), "date": today}
-        photos.delete(s)
         # its label photos out of their stored prints (automatic: open prints only, frozen ones were kept above)
         by_print = {}
         for k, pid in of.items():
@@ -69,6 +71,10 @@ def main():
     if low:
         store.save()
     steps.write_json(log_file, log)
+    still = photos.all_photos()
+    for s in sorted(low):
+        if s in still:
+            photos.delete(s)
     print(f"{len(low)} photos deleted (every label photo under {MIN_PX_PER_MM:g} px/mm); {len(log)} in all: {log_file}")
 
 
