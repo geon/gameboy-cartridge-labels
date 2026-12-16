@@ -183,6 +183,19 @@ def rank(keys, solved, reads, pair_differences):
 SITE = "https://geon.github.io/gameboy-cartridge-labels/"  # where make publish puts generated/publish (gh-pages)
 LENS_DIR = "label-photos"
 LENS_WIDTH, LENS_QUALITY = 300, 80  # low resolution is enough for a reverse image search (the user, 2026-12-01)
+# Lens finds more with the whole cartridge in the image than the label alone (the user, 2026-12-16): the label is
+# pasted on a photo of an empty cartridge of its shell's colour, the gameboy-cartridge-catalog's templates, placed as
+# that catalog places its labels (CATALOG_GEOMETRY, its CartridgeComponent.module.css, in mm: cartridge width and
+# height, label width and height, the label's top). The shell's colour as the catalog picks it: shell-colors.tsv's
+# for the release (or the start of a serial; the print's tag in brackets), else black for Game Boy Color enhanced
+# Game Boy releases, gray for the others, clear for Color, gray for Advance; a colour with no template gets that default.
+CATALOG = "../gameboy-cartridge-catalog"
+TEMPLATES = os.path.join(CATALOG, "public", "cartridge-templates")
+SHELL_COLORS = os.path.join(CATALOG, "shell-colors.tsv")
+CATALOG_GEOMETRY = {"dmg": (57, 65, 42.5, 37, 19.1), "cgb": (57, 65, 41.5, 37, 22.25), "agb": (60, 34.5, 43, 22, 8.2)}
+LABEL_RADIUS_MM = 1.4                 # the catalog's label corners
+SHADOW_MM, SHADOW_BLUR_MM, SHADOW_ALPHA = 0.2, 0.1, 0.2   # the catalog's label shadow: down, blur, opacity
+TEMPLATE_FILE = {("cgb", "clear"): "cgb.png", ("cgb", "clear-pink"): "cgb-tilt-pink.png"}  # else <shape>-<colour>.png
 
 
 def lens_key(keys, solved, gen):
@@ -194,32 +207,93 @@ def lens_key(keys, solved, gen):
 
 
 def lens_size(shape):
-    """A Lens image's width and height in px: the label (shapes.LABEL_MM) LENS_WIDTH px wide."""
-    lw, lh = shapes.LABEL_MM[shape]
-    return [LENS_WIDTH, round(lh * LENS_WIDTH / lw)]
+    """A Lens image's width and height in px: the whole cartridge (CATALOG_GEOMETRY), its label (shapes.LABEL_MM)
+    LENS_WIDTH px wide."""
+    cw, ch = CATALOG_GEOMETRY[shape][:2]
+    s = LENS_WIDTH / shapes.LABEL_MM[shape][0]
+    return [round(cw * s), round(ch * s)]
+
+
+def shell_colors():
+    """shell-colors.tsv: [(release id or start of a serial, tag or None, colour)]."""
+    out = []
+    for line in open(SHELL_COLORS, encoding="utf-8"):
+        f = line.rstrip("\n").split("\t")
+        if line.startswith("#") or len(f) < 2 or f[0] == "release":
+            continue
+        m = re.fullmatch(r"(.*?)(?:\[(.*)\])?", f[0])
+        out.append((m.group(1), m.group(2), f[1]))
+    return out
+
+
+def shell_color(e, shape, releases, colors):
+    """A wanted entry's shell colour (see CATALOG): colors (shell_colors()) the longest entry naming its release or
+    starting one of its serials, with its tag; else the default for its shape and release."""
+    hits = [(len(k), c) for k, tag, c in colors if tag == e.get("tag")
+            and (k == e["release"] or any(s.startswith(k) for s in e["serials"]))]
+    if hits:
+        return max(hits)[1]
+    if shape == "dmg":
+        return "black" if (releases.get(e["release"]) or {}).get("gameBoyColorEnhanced") else "gray"
+    return "clear" if shape == "cgb" else "gray"
+
+
+def template_file(shape, color):
+    """The template image for a shape and shell colour, the shape's default colour's if it has none."""
+    f = os.path.join(TEMPLATES, TEMPLATE_FILE.get((shape, color), f"{shape}-{color}.png"))
+    if os.path.exists(f):
+        return f
+    return os.path.join(TEMPLATES, TEMPLATE_FILE.get((shape, "clear"), f"{shape}-gray.png"))
 
 
 def lens_image(job):
     """Writes one label photo's straightened image cropped to the label (shapes.LABEL_MM, nothing more: the user,
-    2026-12-01) as a small JPEG, lens_size: job (source, destination, shape). False if unreadable."""
+    2026-12-01), with rounded corners and a shadow, on its cartridge template (centred on the catalog's label), over
+    white, as a small JPEG of lens_size: job (source, destination, shape, template). False if unreadable."""
     import cv2
-    src, dst, shape = job
+    src, dst, shape, template = job
     img = cv2.imread(src)
-    if img is None:
+    tpl = cv2.imread(template, cv2.IMREAD_UNCHANGED)
+    if img is None or tpl is None:
         return False
     lw, lh = shapes.LABEL_MM[shape]
     m = round(straighten.MARGIN * straighten.PX_PER_MM)
     img = img[m:m + round(lh * straighten.PX_PER_MM), m:m + round(lw * straighten.PX_PER_MM)]
-    return cv2.imwrite(dst, cv2.resize(img, tuple(lens_size(shape)), interpolation=cv2.INTER_AREA),
-                       [cv2.IMWRITE_JPEG_QUALITY, LENS_QUALITY])
+    W, H = lens_size(shape)
+    s = LENS_WIDTH / lw                                   # px per mm
+    tpl = cv2.resize(tpl, (W, H), interpolation=cv2.INTER_AREA).astype(np.float32) / 255
+    a = tpl[:, :, 3:] if tpl.shape[2] == 4 else np.ones((H, W, 1), np.float32)
+    out = tpl[:, :, :3] * a + (1 - a)                     # over white
+    cw, ch, _, clh, top = CATALOG_GEOMETRY[shape]
+    x0, y0 = (cw - lw) / 2 * s, (top + (clh - lh) / 2) * s
+    # The label's shape (a rounded rectangle) drawn 4 times larger and shrunk, for smooth edges.
+    k = 4
+    mask = np.zeros((H * k, W * k), np.uint8)
+    r = LABEL_RADIUS_MM * s * k
+    x1, y1, x2, y2 = x0 * k, y0 * k, (x0 + lw * s) * k, (y0 + lh * s) * k
+    cv2.rectangle(mask, (round(x1 + r), round(y1)), (round(x2 - r), round(y2)), 255, -1)
+    cv2.rectangle(mask, (round(x1), round(y1 + r)), (round(x2), round(y2 - r)), 255, -1)
+    for cx, cy in ((x1 + r, y1 + r), (x2 - r, y1 + r), (x2 - r, y2 - r), (x1 + r, y2 - r)):
+        cv2.circle(mask, (round(cx), round(cy)), round(r), 255, -1)
+    mask = cv2.resize(mask, (W, H), interpolation=cv2.INTER_AREA).astype(np.float32)[:, :, None] / 255
+    shadow = np.roll(mask, round(SHADOW_MM * s), axis=0)
+    shadow = cv2.GaussianBlur(shadow, (0, 0), max(SHADOW_BLUR_MM * s, 0.5))[:, :, None] * SHADOW_ALPHA
+    out *= 1 - shadow
+    label = np.ones_like(out)
+    X, Y = round(x0), round(y0)
+    label[Y:Y + round(lh * s), X:X + LENS_WIDTH] = cv2.resize(img, (LENS_WIDTH, round(lh * s)), interpolation=cv2.INTER_AREA).astype(np.float32) / 255
+    out = out * (1 - mask) + label * mask
+    return cv2.imwrite(dst, np.clip(out * 255 + 0.5, 0, 255).astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, LENS_QUALITY])
 
 
-def add_lens(out_dir, wanted, keys_of, solved, gen, workers):
+def add_lens(out_dir, wanted, keys_of, solved, gen, workers, releases):
     """For each row of wanted.html (games()), its best print's label photo published (<out_dir>/LENS_DIR/<print>.jpg:
-    lens_key's, straightened, cropped to the label, LENS_WIDTH px wide) and a Google Lens search by it as that print's
-    search link (the user, 2026-12-01: the only label photos published, see publish.py; one per row, not every wanted
-    print's). wanted: best first. keys_of: print id -> its label photos. Returns how many written."""
+    lens_key's, straightened, cropped to the label, LENS_WIDTH px wide, on its cartridge: lens_image) and a Google Lens
+    search by it as that print's search link (the user, 2026-12-01: the only label photos published, see publish.py;
+    one per row, not every wanted print's). wanted: best first. keys_of: print id -> its label photos. releases: the
+    database's, by id. Returns how many written."""
     os.makedirs(os.path.join(out_dir, LENS_DIR), exist_ok=True)
+    colors = shell_colors()
     jobs, found, rows = [], {}, set()
     for e in wanted:
         if (e["system"], e["game"], e["region"]) in rows:
@@ -228,8 +302,10 @@ def add_lens(out_dir, wanted, keys_of, solved, gen, workers):
         k = e["print"] and lens_key(keys_of.get(e["print"], []), solved, gen)
         if k:
             name = f"{LENS_DIR}/{e['print']}.jpg"
-            jobs.append((os.path.join(gen, "straighten", straighten.file_name(k)), os.path.join(out_dir, name), solved[k]["shape"]))
-            found[e["print"]] = name, lens_size(solved[k]["shape"])
+            shape = solved[k]["shape"]
+            jobs.append((os.path.join(gen, "straighten", straighten.file_name(k)), os.path.join(out_dir, name), shape,
+                         template_file(shape, shell_color(e, shape, releases, colors))))
+            found[e["print"]] = name, lens_size(shape)
     with multiprocessing.Pool(workers) as pool:
         ok = dict(zip((j[1] for j in jobs), pool.map(lens_image, jobs, chunksize=16)))
     for e in wanted:

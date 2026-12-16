@@ -1,7 +1,7 @@
 # publish (make build): the outputs collected into the folder given (generated/publish; make publish pushes it to gh-pages):
 #   prints/<print>.avif: each restored print, restore's image as it is (paper white where found, else median colours),
 #     named by the print's persistent id (it starts with the serial: DMG-APSJ-JPN-lisa.avif)
-#   label-photos/<print>.jpg: one small straightened label photo, cropped to the label, per row of wanted.html (its best print), for wanted.html's Google Lens links
+#   label-photos/<print>.jpg: one small straightened label photo, cropped to the label, on a cartridge template, per row of wanted.html (its best print), for wanted.html's Google Lens links
 #     (wanted.add_lens; the user, 2026-12-01). The only label photo images published:
 #   No other label photo images (the user, 2026-11-10: the straightened photos aren't worth distributing, over 1 GB): each
 #     label photo is in index.json, with where it came from. Poor fits (solve.poor_fit) are listed with
@@ -146,7 +146,7 @@ def main():
         differences[a, b] = differences[b, a] = int(tiles.sum())
     measured = optimize.measure_all(gen, measure_jobs, {k for k, r in solved.items() if solve_step.approximate_cut(r)}, args.workers)
     wanted_list = wanted.entries(prints["prints"], has_image, solved, serials, releases, src, differences, measured)
-    lens = wanted.add_lens(out_dir, wanted_list, {p["id"]: p["keys"] for p in prints["prints"]}, solved, gen, args.workers)
+    lens = wanted.add_lens(out_dir, wanted_list, {p["id"]: p["keys"] for p in prints["prints"]}, solved, gen, args.workers, releases)
     steps.write_json(os.path.join(out_dir, "wanted.json"), wanted_list)
     wanted.page(out_dir, wanted_list)
     copy_types(out_dir)
