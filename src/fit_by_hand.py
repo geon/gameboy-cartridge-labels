@@ -12,13 +12,18 @@
 # approximate cuts find's centre lies outside the fitted cut); find makes no label photo there on its next run, the photo
 # and its other label photos stay. Its entry in HAND_FILE goes, and it leaves the list.
 # No step reads HAND_FILE.
-# Usage: fit_by_hand.py [shape] [port]   (shape: dmg, cgb or agb; cgb by default)
+# --key KEY (make fit-by-hand KEY=..., repeatable; URL-encoded keys as copied from a page's link work too): only those
+# label photos, whatever their shape and fit, to see what's wrong with one (the user, 2026-12-16).
+# Whole photo (a button): the photo itself instead of the straightened label, its corners in the photo's own pixels, for
+# a label photo whose pose is so far off that its straightened image doesn't show the label (solve's cut where the label
+# isn't); saving writes them as they are. Switching keeps the corners as placed.
+# Usage: fit_by_hand.py [shape] [port] [--key KEY ...]   (shape: dmg, cgb or agb; cgb by default)
 import json, os, sys, threading, urllib.parse, datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cv2, numpy as np
-import solve as solve_step, straighten, cuts, shapes, steps, find as find_step, stored_prints
+import solve as solve_step, straighten, cuts, shapes, steps, find as find_step, stored_prints, photos
 
 GEN = "generated"
 HAND_FILE = "hand-fit-labels.json"  # {label photo key: {"corners": [[x, y] x 4: the cut's top left, top right, bottom right, bottom left, in the photo's pixels], "datetime"}}
@@ -41,16 +46,24 @@ def photo_to_view(photo_to_ink, pts):
 
 
 class Hand:
-    def __init__(self, shape):
+    def __init__(self, shape, only=None):
         self.shape = shape
         self.solved = json.load(open(os.path.join(GEN, "solve", "solve.json")))["label_photos"]
         self.hand = json.load(open(HAND_FILE)) if os.path.exists(HAND_FILE) else {}
         conf = lambda r: (r.get("edge") or {}).get("label_confidence") or 0.0
         marked = json.load(open(find_step.NOT_LABELS)) if os.path.exists(find_step.NOT_LABELS) else {}  # gone once find runs again
-        keys = [k for k, r in self.solved.items() if r["shape"] == shape and solve_step.approximate_cut(r)
-                and k not in marked and os.path.exists(self.base(k) + ".drawn.json")]
-        self.order = sorted(keys, key=lambda k: (conf(self.solved[k]), k))
+        if only:
+            missing = [k for k in only if k not in self.solved]
+            if missing:
+                sys.exit(f"not in solve.json: {', '.join(missing)}")
+            keys = list(dict.fromkeys(only))
+        else:
+            keys = [k for k, r in self.solved.items() if r["shape"] == shape and solve_step.approximate_cut(r)
+                    and k not in marked and os.path.exists(self.base(k) + ".drawn.json")]
+            keys = sorted(keys, key=lambda k: (conf(self.solved[k]), k))
+        self.order = keys
         self.conf = {k: conf(self.solved[k]) for k in keys}
+        self.photo_paths = photos.all_photos()
         self.found = {lp["key"]: lp["outline"] for lp in json.load(open(os.path.join(GEN, "find", "label-photos.json")))["label_photos"]}
 
     def base(self, key):
@@ -59,28 +72,52 @@ class Hand:
     def drawn(self, key):
         return json.load(open(self.base(key) + ".drawn.json"))
 
-    def item(self, key):
-        r, d = self.solved[key], self.drawn(key)
+    def has_view(self, key):
+        return os.path.exists(self.base(key) + ".drawn.json")
+
+    def item(self, key, whole=False):
+        r = self.solved[key]
+        whole = whole or not self.has_view(key)
+        w, h = shapes.LABEL_MM[r["shape"]]
+        photo_px_per_mm = solve_step.local_scale(np.array(r["cut_to_photo"]), [0, 0, w, h])
+        notes = [f"label confidence {self.conf[key]:.2f}", f"{photo_px_per_mm:.0f} px/mm in the photo (solve's pose)",
+                 f"family of {r['family_size']}"]
+        if r.get("fallback"):
+            notes.append(r["fallback"])
+        if r.get("carried"):
+            notes.append(f"pose carried from {r['carried']['from']}")
+        if key in self.hand:
+            notes.append(f"placed by hand {self.hand[key]['datetime']}")
+        if whole:  # the photo's own pixels
+            corners = np.float64(self.hand[key]["corners"]) if key in self.hand else \
+                cuts.corners_in_ink(np.float64(r["cut_to_photo"]), r["shape"], r.get("width_mm"), r.get("height_mm"))
+            return {"key": key, "whole": True, "can_straighten": self.has_view(key), "corners": np.round(corners, 2).tolist(),
+                    "label_mm": [w, h], "px_per_mm": max(photo_px_per_mm, 1.0), "notes": notes}
+        d = self.drawn(key)
         if key in self.hand:
             corners = photo_to_view(d["photo_to_ink"], self.hand[key]["corners"])
         else:  # solve's fitted cut, in the image as drawn (straighten.cut_inputs)
             ink = cuts.corners_in_ink(np.float64(d["photo_to_ink"]) @ np.float64(r["cut_to_photo"]), r["shape"], r.get("width_mm"), r.get("height_mm"))
             corners = cv2.perspectiveTransform(ink.reshape(-1, 1, 2), np.linalg.inv(PX_TO_MM)).reshape(-1, 2)
-        w, h = shapes.LABEL_MM[r["shape"]]
-        notes = [f"label confidence {self.conf[key]:.2f}", f"{solve_step.local_scale(np.array(r['cut_to_photo']), [0, 0, w, h]):.0f} px/mm in the photo",
-                 f"family of {r['family_size']}"]
-        if r.get("carried"):
-            notes.append(f"pose carried from {r['carried']['from']}")
-        if key in self.hand:
-            notes.append(f"placed by hand {self.hand[key]['datetime']}")
-        return {"key": key, "corners": np.round(corners, 2).tolist(), "label_mm": [w, h], "px_per_mm": straighten.PX_PER_MM, "notes": notes}
+        return {"key": key, "whole": False, "can_straighten": True, "corners": np.round(corners, 2).tolist(), "label_mm": [w, h],
+                "px_per_mm": straighten.PX_PER_MM, "notes": notes}
 
-    def image(self, key):
-        img = cv2.imread(os.path.join(GEN, "straighten", straighten.file_name(key)))
+    def to_photo(self, key, corners_view):
+        """Corners in the straightened image's pixels -> the photo's."""
+        return view_to_photo(self.drawn(key)["photo_to_ink"], corners_view)
+
+    def to_view(self, key, corners_photo):
+        return photo_to_view(self.drawn(key)["photo_to_ink"], corners_photo)
+
+    def image(self, key, whole=False):
+        if whole or not self.has_view(key):
+            img = photos.load(self.photo_paths[self.solved[key]["photo"]])
+        else:
+            img = cv2.imread(os.path.join(GEN, "straighten", straighten.file_name(key)))
         return cv2.imencode(".jpg", img, [cv2.IMWRITE_JPEG_QUALITY, 92])[1].tobytes()
 
-    def save(self, key, corners_view):
-        corners = view_to_photo(self.drawn(key)["photo_to_ink"], corners_view)
+    def save(self, key, corners_view, whole=False):
+        corners = np.float64(corners_view) if whole or not self.has_view(key) else self.to_photo(key, corners_view)
         with lock:
             self.hand[key] = {"corners": np.round(corners, 2).tolist(), "datetime": now()}
             steps.write_json(HAND_FILE, self.hand)
@@ -132,14 +169,14 @@ button#save{background:#070;color:#fff}button#notlabel{background:#b00;color:#ff
 <div id="side"><span id="summary"></span><canvas id="loupe" width="240" height="240"></canvas><div id="list"></div></div>
 <div id="main"><header>
 <button id="prev">← prev</button><span id="position"></span><button id="next">next (skip) →</button>
-<h2 id="title"></h2><button id="reset">Reset (R)</button><button id="save">Save (S)</button><button id="notlabel">Not a label</button><span id="status"></span>
+<h2 id="title"></h2><button id="whole">Whole photo</button><button id="reset">Reset (R)</button><button id="save">Save (S)</button><button id="notlabel">Not a label</button><span id="status"></span>
 <p id="notes"></p>
-<p id="help">Drag the label's corners (squares) onto the sticker's; the dots slide a side. Tab: next handle; arrow keys: nudge 1 px (Shift: 10 px); wheel: zoom; drag elsewhere: pan; S: save and go to the next; N: next without saving. Not a label (no key): marks the area as not a label for find, and goes to the next.</p>
+<p id="help">Whole photo: the photo itself, for a label the straightened view doesn't show (button only; the corners kept as placed). Drag the label's corners (squares) onto the sticker's; the dots slide a side. Tab: next handle; arrow keys: nudge 1 px (Shift: 10 px); wheel: zoom; drag elsewhere: pan; S: save and go to the next; N: next without saving. Not a label (no key): marks the area as not a label for find, and goes to the next.</p>
 </header><div id="stage"><canvas id="c"></canvas></div></div>
 <script>
 const $ = id => document.getElementById(id);
 const c = $("c"), ctx = c.getContext("2d"), lctx = $("loupe").getContext("2d");
-let list = [], i = 0, item = null, img = new Image();
+let list = [], i = 0, item = null, img = new Image(), whole = false;
 let corners = null, sel = 0, drag = -1, grab = null, startCorners = null, pan = null;
 let scale = 1, ox = 0, oy = 0;
 const apply = (H, [x, y]) => { const w = H[2][0] * x + H[2][1] * y + H[2][2]; return [(H[0][0] * x + H[0][1] * y + H[0][2]) / w, (H[1][0] * x + H[1][1] * y + H[1][2]) / w]; };
@@ -202,12 +239,30 @@ async function show() {
   $("position").textContent = `${i + 1} / ${list.length}`;
   $("title").textContent = key; $("status").textContent = "";
   showNames();
-  const it = await (await fetch("/item/" + encodeURIComponent(key))).json();
-  const im = await new Promise(done => { const x = new Image(); x.onload = () => done(x); x.src = "/image/" + encodeURIComponent(key); });
-  if (list[i].key !== key) return;
-  item = it; img = im;
-  $("notes").textContent = item.notes.join(" · ");
-  frame(); reset();
+  await load(key);
+  if (item && item.key === key) reset();
+}
+// The item and its image in the current view (whole photo or straightened); false if another was asked for meanwhile.
+async function load(key) {
+  const q = whole ? "?whole=1" : "";
+  const it = await (await fetch("/item/" + encodeURIComponent(key) + q)).json();
+  const im = await new Promise(done => { const x = new Image(); x.onload = () => done(x); x.src = "/image/" + encodeURIComponent(key) + q; });
+  if (list[i].key !== key) return false;
+  item = it; img = im; whole = it.whole;
+  $("whole").textContent = whole ? "Straightened" : "Whole photo";
+  $("whole").disabled = !it.can_straighten;
+  $("notes").textContent = item.notes.join(" · ") + (whole ? " · whole photo" : "");
+  frame();
+  return true;
+}
+// Switches the view, the corners as placed carried into the other's pixels.
+async function toggleWhole() {
+  if (!item || !item.can_straighten) return;
+  const key = item.key, to = whole ? "view" : "photo";
+  const r = await (await fetch(`/convert/${encodeURIComponent(key)}?to=${to}&c=${corners.flat().join(",")}`)).json();
+  whole = !whole;
+  if (!(await load(key))) return;
+  corners = r.corners; draw();
 }
 function reset() { corners = item.corners.map(q => q.slice()); sel = 0; draw(); }
 function frame() {
@@ -266,7 +321,7 @@ c.onwheel = e => {
 };
 async function save() {
   if (!corners) return;
-  const response = await fetch("/save", {method: "POST", body: JSON.stringify({key: item.key, corners})});
+  const response = await fetch("/save", {method: "POST", body: JSON.stringify({key: item.key, corners, whole})});
   if (!response.ok) return alert("Not saved: " + response.status);
   showSummary(await response.json());
   list[i].placed = true;
@@ -286,6 +341,7 @@ const go = k => { if (k >= 0 && k < list.length) { i = k; show(); } };
 $("prev").onclick = () => go(i - 1);
 $("next").onclick = () => go(i + 1);
 $("reset").onclick = () => reset();
+$("whole").onclick = () => toggleWhole();
 $("save").onclick = () => save();
 $("notlabel").onclick = () => notLabel();
 document.onkeydown = e => {
@@ -314,14 +370,21 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         parts = [urllib.parse.unquote(p) for p in self.path.split("?")[0].split("/")[1:]]
+        query = urllib.parse.parse_qs(self.path.split("?")[1]) if "?" in self.path else {}
+        whole = query.get("whole") == ["1"]
         if parts == [""]:
             self.send(PAGE.encode(), "text/html; charset=utf-8")
         elif parts == ["list"]:
             self.send(hand.listing())
         elif len(parts) == 2 and parts[0] == "item" and parts[1] in hand.conf:
-            self.send(hand.item(parts[1]))
+            self.send(hand.item(parts[1], whole))
         elif len(parts) == 2 and parts[0] == "image" and parts[1] in hand.conf:
-            self.send(hand.image(parts[1]), "image/jpeg")
+            self.send(hand.image(parts[1], whole), "image/jpeg")
+        elif len(parts) == 2 and parts[0] == "convert" and parts[1] in hand.conf and hand.has_view(parts[1]):
+            # corners carried between the two views: ?to=photo|view&c=x,y,x,y,x,y,x,y
+            c = np.float64([float(v) for v in query.get("c", [""])[0].split(",")]).reshape(4, 2)
+            out = hand.to_photo(parts[1], c) if query.get("to") == ["photo"] else hand.to_view(parts[1], c)
+            self.send({"corners": np.round(out, 2).tolist()})
         else:
             self.send_error(404)
 
@@ -336,7 +399,7 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(hand.listing())
         if data.get("key") not in hand.conf or np.shape(data.get("corners")) != (4, 2):
             return self.send_error(400)
-        hand.save(data["key"], data["corners"])
+        hand.save(data["key"], data["corners"], bool(data.get("whole")))
         self.send(hand.listing())
 
     def log_message(self, *args):
@@ -344,9 +407,18 @@ class Handler(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    shape = sys.argv[1] if len(sys.argv) > 1 else "cgb"
-    port = int(sys.argv[2]) if len(sys.argv) > 2 else 8771
-    hand = Hand(shape)
-    print(f"{len(hand.order)} {shape.upper()} approximate cuts, {sum(k in hand.hand for k in hand.order)} placed by hand; "
+    args, only = [], []
+    rest = sys.argv[1:]
+    while rest:
+        a = rest.pop(0)
+        if a == "--key":
+            only.append(urllib.parse.unquote(rest.pop(0)))
+        else:
+            args.append(a)
+    shape = args[0] if args else "cgb"
+    port = int(args[1]) if len(args) > 1 else 8771
+    hand = Hand(shape, only)
+    what = f"{len(hand.order)} label photos chosen" if only else f"{len(hand.order)} {shape.upper()} approximate cuts"
+    print(f"{what}, {sum(k in hand.hand for k in hand.order)} placed by hand; "
           f"place them at http://localhost:{port}/ (ctrl-C to stop)")
     ThreadingHTTPServer(("localhost", port), Handler).serve_forever()

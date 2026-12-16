@@ -114,6 +114,8 @@
 #   onto the sticker's; saved to hand-fit-labels.json in the photo's pixels, for training and testing the label edge
 #   model; no step reads it. Not a label: the area goes to not-labels.json, and make find makes no label photo there
 #   (src/fit_by_hand.py).
+#   make fit-by-hand KEY=<label photo key>: only that label photo, whatever its shape and fit (URL-encoded keys work).
+#   Whole photo (a button): the photo itself, to place the corners where the label really is when solve's pose is far off.
 #
 #   make todo-report NAME=<name> NOTE="what changed"
 #   A tool, not a step: the prints listed in todo.md restored with the current code as a new version
@@ -251,4 +253,4 @@ review-prints:
 
 SHAPE ?= cgb
 fit-by-hand:
-	$(PYTHON) src/fit_by_hand.py $(SHAPE)
+	$(PYTHON) src/fit_by_hand.py $(SHAPE) $(if $(KEY),--key '$(KEY)')
