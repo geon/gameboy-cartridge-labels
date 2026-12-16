@@ -72,3 +72,12 @@ def test_migrate_drops_pass_names_keeps_dates(tmp_path):
     assert [(e["site"], e["date"]) for e in log] == [("ebay.com", "2026-11-09"), ("ebay.de", "2026-11-20"),
                                                      ("tradera", "2026-11-25"), ("lens", "2026-11-28")]
     assert not any("pass" in json.dumps(e) for e in log)
+
+
+def test_lens_counts_only_cartridge_image_searches():
+    wanted = [row("AGB-AAAE", "USA", 2.0), row("AGB-BBBE", "USA", 2.0)]
+    log = {"AGB-AAAE": [search("lens", "2026-11-30", 0, "USA")],  # label alone, nothing found: due again
+           "AGB-BBBE": [{**search("lens", "2026-11-30", 0, "USA"), "image": "cartridge"}]}  # cartridge: waits
+    p = search_log.plan("lens", wanted, log, {}, TODAY, skip=set())
+    assert [x["release"] for x in p] == ["AGB-AAAE"]
+    assert p[0]["score"] == 2.0  # the label-only search doesn't count against its yield

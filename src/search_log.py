@@ -22,7 +22,8 @@ old Game Boy release id is shared by its regions), that are due on the site, bes
 Due: not searched on the site (eBay: on any eBay domain, one domain per search, the user 2026-11-25) for WAIT_FOUND days
 after a search that found listings, else WAIT_EMPTY days, doubled for each empty search before it in a row. Not due
 either: a release queued in a run (downloaded-photos/runs/<date>-<site>/queries.json) of the last WAIT_FOUND days that
-hasn't searched it yet (queued), unless the run was stopped (a file "stopped" in its folder).
+hasn't searched it yet (queued), unless the run was stopped (a file "stopped" in its folder). A site whose way of
+searching changed (CURRENT) counts only its searches made the current way.
 
 All sites search at once (the user, 2026-12-06), each release on one site only (assign): the releases are taken one by
 one, most short first (wanted.json), each put in the queue of the site where it scores best, among the sites it is due
@@ -50,6 +51,10 @@ SITES = {"ebay.com": "USA", "ebay.de": "EUR", "mercari": "USA", "jauce": "JPN", 
          "ricardo": "EUR", "huuto": "EUR", "lens": None}  # each site's region (None: every region alike)
 OTHER_REGION = 0.3
 WAIT_FOUND, WAIT_EMPTY = 7, 30  # days
+# Sites whose way of searching changed: only the searches made the current way count for them (due, yield). Google Lens
+# sends the label on a cartridge template since 2026-12-17 (src/lens_photos.py), the straightened label alone before:
+# the label-only searches that found nothing are worth redoing (the user).
+CURRENT = {"lens": {"image": "cartridge"}}
 
 
 def group(site):
@@ -164,6 +169,7 @@ def plan(site, wanted=None, log=None, checked=None, today=None, skip=None):
             continue
         here = sorted((e for e in log.get(release, []) if group(e["site"]) == group(site)
                        and e.get("region") in (None, region)), key=lambda e: e["date"])  # older searches: any region
+        here = [e for e in here if all(e.get(k) == v for k, v in CURRENT.get(site, {}).items())]
         if not due(here, today):
             continue
         mine = [e for e in here if e["site"] == site]
