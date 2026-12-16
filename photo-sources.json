@@ -287116,23 +287116,6 @@
   "source": "ricardo-category",
   "title_on_page": "GB - Side Pocket"
  },
- "b2960105edbcc669922e47692601e4e9f8e66bdc": {
-  "checked": {
-   "date": "2026-12-16",
-   "serials": [
-    "AGB-AFCJ-JPN"
-   ]
-  },
-  "fetched": "2026-12-16",
-  "file": "ebay-144847764032.jpg",
-  "image_url": "https://i.ebayimg.com/images/g/n2IAAOSwvNVjk2SY/s-l1600.jpg",
-  "page_url": "https://www.ebay.com/itm/144847764032",
-  "query": "Mega Man & Bass GBA PAL",
-  "searched_release": "AGB-A6MP",
-  "searched_serial": "AGB-A6MP-EUR",
-  "source": "ebay-search",
-  "title_on_page": "ROCKMAN & FORTE Mega Man & Bass Nintendo Game Boy Advance GBA Jap Japan (2)"
- },
  "b29824d70095cfe054ab50db918f35a4823ba414": {
   "fetched": "2026-11-25",
   "file": "ebay-336046787994.jpg",
@@ -412737,25 +412720,6 @@
   "image_url": "https://gbhwdb.gekkio.fi/static/AGB-BHUP-0/ikk5-1_01_front.jpg",
   "page": "https://gbhwdb.gekkio.fi/cartridges/AGB-BHUP-0/",
   "source": "gbhwdb"
- },
- "ff77faaade01bf78b59a7a64d6c8332f5b3d48ed": {
-  "checked": {
-   "date": "2026-12-15",
-   "serials": [
-    "AGB-ABFE-USA"
-   ]
-  },
-  "fetched": "2026-12-15",
-  "file": "ebay-940078325476-2.jpg",
-  "image_url": "https://i.ebayimg.com/images/g/KBYAAeSw82Rq8c9K/s-l1600.jpg",
-  "page_url": "https://www.ebay.com/itm/940078325476",
-  "photo": 2,
-  "photos": 8,
-  "query": "Breath of Fire GBA PAL",
-  "searched_release": "AGB-ABFX",
-  "searched_serial": "AGB-ABFX-EUU",
-  "source": "ebay-search",
-  "title_on_page": "Breath of Fire Gameboy Advance GBA TESTED AND WORKING *very good condition*"
  },
  "ff78a638208e5ef644e457a2ecf6fbe0822f8010": {
   "checked": {
