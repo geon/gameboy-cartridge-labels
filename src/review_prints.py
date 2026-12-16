@@ -31,6 +31,10 @@
 #     click wins). Accept, after a confirmation: the label photos left out deleted as "Delete label photo" does (one
 #     change in the log), the would-be image and its description written to <generated>/restore/ as the print's, and
 #     the print frozen with that image (the user, 2026-11-23), which takes it off this tab.
+#     Sorted by the page's select: the most total badness first, or the wanted ones first (the user, 2026-12-16: the
+#     prints whose optimizing would take them off the wanted list; accepting freezes the print, and a frozen print
+#     covers its game and region group, so that's every wanted one), the top of the wanted list first (the last make
+#     publish's wanted.json), then the most total badness.
 # Each print: its label photos sorted by straightened serial (none last), straighten's image as is (full resolution
 # and uncropped, for pinch-zooming), each with a tick box: "Split off ticked" makes the ticked a print of their own (the
 # serial their straightened reads give most, else the print's). A print's tick box marks it for joining: "Join ticked"
@@ -59,6 +63,7 @@ from read_serials import CORRECTIONS
 GEN = photos.generated(False)
 RESTORE_DIR = os.path.join(GEN, "restore")
 OPT_DIR = optimize.folder(GEN)
+WANTED_JSON = os.path.join(GEN, "publish", "wanted.json")  # make publish's (src/wanted.py), for Optimize's sorting
 SERIALS_PER_PAGE = 10
 PRINTS_PER_PAGE = 20
 SEARCH_MAX = 50
@@ -488,9 +493,25 @@ class Tool:
             lps, keep, _ = r
             removed = [lp for lp in lps if lp["key"] not in keep]
             if removed:
-                out.append({"id": pid, "total": round(sum(lp["badness"] for lp in removed), 2), "n": len(lps), "removed": len(removed)})
+                out.append({"id": pid, "total": round(sum(lp["badness"] for lp in removed), 2), "n": len(lps), "removed": len(removed),
+                            "wanted": self.wanted_rank().get(pid)})
         out.sort(key=lambda e: (-e["total"], e["id"]))
         self.opt_list = out
+
+    def wanted_rank(self):
+        """print id -> its place on the wanted list (0: the top), from the last make publish's wanted.json (WANTED_JSON),
+        read again when it changes; {} if there is none."""
+        try:
+            mtime = os.path.getmtime(WANTED_JSON)
+        except OSError:
+            return {}
+        if getattr(self, "wanted_mtime", None) != mtime:
+            rank = {}
+            for e in json.load(open(WANTED_JSON)):
+                if e["print"] and e["print"] not in rank:
+                    rank[e["print"]] = len(rank)
+            self.wanted_mtime, self.wanted_ranks = mtime, rank
+        return self.wanted_ranks
 
     def optimize_print(self, pid):
         r = self.proposal_of(pid, used_now=True)
@@ -809,14 +830,24 @@ function render() {
 }
 
 // --- Optimize: one print a page, the most total badness first
-let optSeq = 0, renderSeq = 0;
+let optSeq = 0, renderSeq = 0, optSort = "badness";
+const OPT_SORTS = {
+  badness: ["the most total badness first", (a, b) => b.total - a.total || (a.id < b.id ? -1 : 1)],
+  wanted: ["the wanted ones first, the top of the wanted list first (accepting freezes the print, which takes its game and region group off the wanted list), then the most total badness",
+           (a, b) => (a.wanted ?? Infinity) - (b.wanted ?? Infinity) || b.total - a.total || (a.id < b.id ? -1 : 1)],
+};
 async function optimizeTab(m) {
   const mine = renderSeq;
   const L = await (await fetch("/optimize/list")).json();
   if (mine !== renderSeq) return;
   const [done, total] = L.measuring;
+  L.list.sort(OPT_SORTS[optSort][1]);
+  const nWanted = L.list.filter(e => e.wanted != null).length;
   const refresh = el("button", {onclick: () => render()}, "Refresh");
-  m.append(el("p", {class: "note"}, `${L.list.length} restored prints with label photos to leave out, the most total badness first ` +
+  const sort = el("select", {onchange: () => { optSort = sort.value; page = 0; render(); }},
+    el("option", {value: "badness"}, "Most total badness first"), el("option", {value: "wanted"}, "Wanted first"));
+  sort.value = optSort;
+  m.append(el("p", {class: "note"}, "Sort: ", sort, ` ${L.list.length} restored prints with label photos to leave out (${nWanted} on the wanted list), ${OPT_SORTS[optSort][0]} ` +
     `(badness per label photo: 1 − detail, the share of the restored image's fine detail it carries, plus its divergence from the restored image / ${L.divergence_scale}, at most 1 each). ` +
     (done < total ? `Measuring in the background: ${done} of ${total} prints. ` : ""), refresh));
   if (!L.list.length) return;
