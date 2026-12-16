@@ -22756,23 +22756,6 @@
   "serial_on_label": "AGB-AFFJ-JPN",
   "source": "ebay-hitjapan"
  },
- "0e571e1f760aa9627da199012d8edbdf0e1790bb": {
-  "fetched": "2026-11-28",
-  "file": "lens-AGB-AR2P-EUR-joe-06.jpg",
-  "image_url": "https://media.base44.com/images/public/6a59bbbf052f4d0108fd6d78/ffc8975a9_front-view-of-a-gray-ready-2-rumble-boxing-round-2-game-boy-advance-game-cartridge-with-character-artwork-on-t.jpg",
-  "page_url": "https://nicestfinds.com/Product/ready-2-rumble-boxing-round-2-game-boy-advance-game-only",
-  "query_label_photo": "988ab14b2870b1e37de2412c2aeaf45824f0b487@48,64",
-  "query_text": "gameboy cartridge",
-  "searched_print": "AGB-AR2P-EUR-joe",
-  "searched_release": "AGB-AR2P",
-  "searched_serial": "AGB-AR2P-EUR",
-  "size_on_google": [
-   1024,
-   1024
-  ],
-  "source": "google-lens",
-  "title_on_page": "Ready 2 Rumble Boxing Round 2 - Game Boy Advance — $15.95 ..."
- },
  "0e58e5de8197ef7b2a94241c0220b93825804f60": {
   "category": 300201,
   "fetched": "2026-11-17",
@@ -35593,12 +35576,6 @@
   "source": "shop-dutch-game-boys",
   "system": "GBC",
   "title_on_page": "Gameboy Color – The Dukes Of Hazzard – Racing For Home – EUR"
- },
- "16be8d394722044f7013863debcab204e5f2c9ec": {
-  "file": "my-collection/dmg/DMG-KLA_2.heic",
-  "original_name": "IMG_7458.HEIC",
-  "serial_on_label": "DMG-KLA",
-  "source": "my-collection"
  },
  "16bfe836d7c00d4a2eedca66f0e2e54650c81156": {
   "fetched": "2026-11-23",
@@ -77500,24 +77477,6 @@
   "source": "ricardo-category",
   "title_on_page": "jeux game boy spirou"
  },
- "31250b68ff83bd84cd7fbe659b2c30ce7466a7fe": {
-  "checked": {
-   "date": "2026-12-11",
-   "serials": [
-    "AGB-AR2E-USA"
-   ]
-  },
-  "fetched": "2026-12-11",
-  "file": "mercari-m68374070785.jpg",
-  "image_url": "https://u-mercari-images.mercdn.net/photos/m68374070785_1.jpg",
-  "page_url": "https://www.mercari.com/us/item/m68374070785/",
-  "photo": 1,
-  "query": "Ready 2 Rumble Boxing: Round 2 GBA",
-  "searched_release": "AGB-AR2E",
-  "searched_serial": "AGB-AR2E-USA",
-  "source": "mercari-search",
-  "title_on_page": "Ready Rumble Boxing 2 For Nintendo Gameboy Advance"
- },
  "31283abbd2956e37b907083803f06a4f6922ffcf": {
   "fetched": "2026-11-12",
   "file": "mercari-m25843631694.jpg",
@@ -77991,24 +77950,6 @@
   "platform": "gba",
   "source": "golisto-category",
   "title_on_page": "PAC-MAN World"
- },
- "316e8fa02905208d0a7ebc9c65cd0eeb650ac323": {
-  "checked": {
-   "date": "2026-12-12",
-   "serials": [
-    "DMG-ANLE-USA"
-   ]
-  },
-  "fetched": "2026-12-12",
-  "file": "mercari-m38535968263.jpg",
-  "image_url": "https://u-mercari-images.mercdn.net/photos/m38535968263_1.jpg",
-  "page_url": "https://www.mercari.com/us/item/m38535968263/",
-  "photo": 1,
-  "query": "Madden '95 Game Boy",
-  "searched_release": "DMG-ANLE",
-  "searched_serial": "DMG-ANLE-USA",
-  "source": "mercari-search",
-  "title_on_page": "Madden 95 NFL Gameboy game"
  },
  "316ee5bf30d3cca57cfa867f4ea0d12ad74cf66a": {
   "checked": {
@@ -85120,17 +85061,6 @@
   "source": "ricardo-category",
   "title_on_page": "Super Kick Off GameBoy"
  },
- "35312df606a663068e940904f96cf88985167d67": {
-  "fetched": "2026-11-09",
-  "file": "ebay-920098978697.jpg",
-  "image_url": "https://i.ebayimg.com/images/g/wbMAAeSwnohq6UTO/s-l1600.jpg",
-  "page_url": "https://www.ebay.com/itm/920098978697",
-  "query": "Pro Pool Game Boy Color cartridge",
-  "searched_release": "CGB-BPLE",
-  "searched_serial": "CGB-BPLE-USA",
-  "source": "unrecorded",
-  "title_on_page": "Pro Pool (Nintendo Game Boy Color, 2000) Cartridge Only- Tested"
- },
  "35335745d988154e949355f71c6c822713ff106f": {
   "fetched": "2026-11-09",
   "file": "ebay-188257577803.jpg",
@@ -91764,17 +91694,6 @@
   "searched_serial": "DMG-AVTE-USA",
   "source": "mercari-search",
   "title_on_page": "Pokemon Red/Blue/Yellow/Rats Authentic"
- },
- "397303e7ba0980ec22ec9dd55d6dfb85ac20faa8": {
-  "fetched": "2026-11-09",
-  "file": "ebay-168658051491.jpg",
-  "image_url": "https://i.ebayimg.com/images/g/FQcAAeSwS7ZqmBnj/s-l1600.jpg",
-  "page_url": "https://www.ebay.com/itm/168658051491",
-  "query": "Super Puzzle Fighter II GBA cartridge",
-  "searched_release": "AGB-AZ8E",
-  "searched_serial": "AGB-AZ8E-USA",
-  "source": "unrecorded",
-  "title_on_page": "Super Puzzle Fighter II - Nintendo Gameboy Advance [cartridge only]"
  },
  "39735fb577ad29e63823d42844749849596e7249": {
   "fetched": "2026-11-11",
@@ -117114,25 +117033,6 @@
   "source": "ebay-search",
   "title_on_page": "Jagainu-kun Nintendo GameBoy Color Spiel JPN Getestet Gut F57會在新視窗或分頁中開啟"
  },
- "488f27eb575f439d93f01594e6db19b1dff89f02": {
-  "checked": {
-   "date": "2026-12-16",
-   "serials": [
-    "DMG-A4KP-EUR"
-   ]
-  },
-  "fetched": "2026-12-16",
-  "file": "ebay-840224146778.jpg",
-  "image_url": "https://i.ebayimg.com/images/g/3QwAAeSwJ55rIcZE/s-l1600.jpg",
-  "page_url": "https://www.ebay.com/itm/840224146778",
-  "photo": 1,
-  "photos": 7,
-  "query": "Mortal Kombat 4 Game Boy PAL",
-  "searched_release": "DMG-A4KP",
-  "searched_serial": "DMG-A4KP-EUR",
-  "source": "ebay-search",
-  "title_on_page": "Nintendo Game Boy Mortal Kombat 4 Cartridge Only DMG-A4KP-EUR Midway"
- },
  "488f5da99a4217456c7d836690417cc8f2dc734e": {
   "fetched": "2026-11-18",
   "file": "golisto-52195.jpg",
@@ -133941,25 +133841,6 @@
   "source": "shop-retro-nintendo-kopen",
   "system": "GBA",
   "title_on_page": "Yu-Gi-Oh Reshef of Destruction (German)"
- },
- "532544480780ca0461a7d1207ec45c5b24c5b115": {
-  "checked": {
-   "date": "2026-12-16",
-   "serials": [
-    "DMG-A4KP-EUR"
-   ]
-  },
-  "fetched": "2026-12-16",
-  "file": "ebay-840224146778-3.jpg",
-  "image_url": "https://i.ebayimg.com/images/g/kVAAAeSwuA1rIcZG/s-l1600.jpg",
-  "page_url": "https://www.ebay.com/itm/840224146778",
-  "photo": 3,
-  "photos": 7,
-  "query": "Mortal Kombat 4 Game Boy PAL",
-  "searched_release": "DMG-A4KP",
-  "searched_serial": "DMG-A4KP-EUR",
-  "source": "ebay-search",
-  "title_on_page": "Nintendo Game Boy Mortal Kombat 4 Cartridge Only DMG-A4KP-EUR Midway"
  },
  "532645a357a6ce9670b1ccd72cffbfa598fd7cf8": {
   "category": "https://superretro.com.au/collections/gameboy/Games",
@@ -166079,24 +165960,6 @@
   "source": "unrecorded",
   "title_on_page": "Starsky and Hutch GBA Nintendo Game Boy Advance Video Game Cartridge Only Tested"
  },
- "679d935957120db09cfcadf8197f8caeccae11d8": {
-  "checked": {
-   "date": "2026-12-11",
-   "serials": [
-    "AGB-BQ4E-USA"
-   ]
-  },
-  "fetched": "2026-12-11",
-  "file": "mercari-m22857784158-4.jpg",
-  "image_url": "https://u-mercari-images.mercdn.net/photos/m22857784158_4.jpg",
-  "page_url": "https://www.mercari.com/us/item/m22857784158/",
-  "photo": 4,
-  "query": "SpongeBob SquarePants: Creature from the Krusty Krab GBA",
-  "searched_release": "AGB-BQ4E",
-  "searched_serial": "AGB-BQ4E-USA",
-  "source": "mercari-search",
-  "title_on_page": "SpongeBob SquarePants: Creature from Krusty Krab for Gameboy Advance"
- },
  "679ee9564e7fbb3fd394c6af154fda15a359e511": {
   "fetched": "2026-11-18",
   "file": "golisto-145394.jpg",
@@ -197297,25 +197160,6 @@
   "source": "zockbar",
   "title_on_page": "Hugo"
  },
- "7ae8c9618825c8019caec509425013da0a179af0": {
-  "checked": {
-   "date": "2026-12-16",
-   "serials": [
-    "DMG-A4KP-EUR"
-   ]
-  },
-  "fetched": "2026-12-16",
-  "file": "ebay-860178831073-3.jpg",
-  "image_url": "https://i.ebayimg.com/images/g/1e8AAeSwUJNqviIC/s-l1600.jpg",
-  "page_url": "https://www.ebay.com/itm/860178831073",
-  "photo": 3,
-  "photos": 3,
-  "query": "Mortal Kombat 4 Game Boy PAL",
-  "searched_release": "DMG-A4KP",
-  "searched_serial": "DMG-A4KP-EUR",
-  "source": "ebay-search",
-  "title_on_page": "Nintendo Game Boy Spiel Mortal Kombat 4 mit Hülle"
- },
  "7aeffb0f34267a989d05977070d3ad71adad274e": {
   "fetched": "2026-11-10",
   "file": "ebay-197601090628.jpg",
@@ -223388,25 +223232,6 @@
   "source": "mercari-search",
   "title_on_page": "Yu-Gi-Oh! Duel Monsters 5 Expert 1 (Copy 1) Game Boy Advance GBA Japan Import"
  },
- "8a9c149bf278cd2d61e95591668413ff46065409": {
-  "checked": {
-   "date": "2026-12-15",
-   "serials": [
-    "DMG-R2J"
-   ]
-  },
-  "fetched": "2026-12-15",
-  "file": "ebay-820402683410.jpg",
-  "image_url": "https://i.ebayimg.com/images/g/-ZMAAeSw7gZrCJph/s-l1600.jpg",
-  "page_url": "https://www.ebay.com/itm/820402683410",
-  "photo": 1,
-  "photos": 6,
-  "query": "RoboCop 2 Game Boy Japan cartridge",
-  "searched_release": "DMG-R2J",
-  "searched_serial": "DMG-R2J-JPN",
-  "source": "ebay-search",
-  "title_on_page": "RoboCop 2 Robo Cop Nintendo Game Boy GB Cartridge Action Japan Import Tested"
- },
  "8a9cf3b2ce14c8130806e8963758da0c49890903": {
   "category": 300306,
   "fetched": "2026-11-17",
@@ -237276,24 +237101,6 @@
   "searched_serial": "CGB-B4PP-EUR",
   "source": "mercari-search",
   "title_on_page": "Sabrina: The Animated Series -- Spooked (Nintendo Game Boy Color)"
- },
- "938de36a07e94272ed5027b5b8ab4f74baf89cab": {
-  "checked": {
-   "date": "2026-12-11",
-   "serials": [
-    "AGB-BQ4E-USA"
-   ]
-  },
-  "fetched": "2026-12-11",
-  "file": "mercari-m92155527144.jpg",
-  "image_url": "https://u-mercari-images.mercdn.net/photos/m92155527144_1.jpg",
-  "page_url": "https://www.mercari.com/us/item/m92155527144/",
-  "photo": 1,
-  "query": "SpongeBob SquarePants: Creature from the Krusty Krab GBA",
-  "searched_release": "AGB-BQ4E",
-  "searched_serial": "AGB-BQ4E-USA",
-  "source": "mercari-search",
-  "title_on_page": "SpongeBob SquarePants Creature from the Krusty Krab Nintendo Gameboy Advance"
  },
  "938ee9e5b6fa06fc904ee9ca1ee3e866ad411a3c": {
   "fetched": "2026-11-26",
@@ -269070,25 +268877,6 @@
   "source": "tradera-category",
   "title_on_page": "The Hobbit - Nintendo Game Boy Advance"
  },
- "a7659e01bbe201a05cbf2c79c42567727115e084": {
-  "checked": {
-   "date": "2026-12-16",
-   "serials": [
-    "DMG-A4KP-EUR"
-   ]
-  },
-  "fetched": "2026-12-16",
-  "file": "ebay-860178831073.jpg",
-  "image_url": "https://i.ebayimg.com/images/g/2gMAAeSwvTxqviIC/s-l1600.jpg",
-  "page_url": "https://www.ebay.com/itm/860178831073",
-  "photo": 1,
-  "photos": 3,
-  "query": "Mortal Kombat 4 Game Boy PAL",
-  "searched_release": "DMG-A4KP",
-  "searched_serial": "DMG-A4KP-EUR",
-  "source": "ebay-search",
-  "title_on_page": "Nintendo Game Boy Spiel Mortal Kombat 4 mit Hülle"
- },
  "a768fe7d29a03049320a4977c8cbdce43c995d9c": {
   "fetched": "2026-11-11",
   "file": "yahoo-c1248040674.jpg",
@@ -272984,24 +272772,6 @@
   "original_sha1": "216562f23a5ae2e4d8cd6aa0a5c5c77819b9dfce",
   "serial_on_label": "DMG-OBJ",
   "source": "ebay-hitjapan"
- },
- "a9b933e3eb6182ce4a3e4361e56a650e5408f435": {
-  "checked": {
-   "date": "2026-12-11",
-   "serials": [
-    "AGB-AQHE-USA"
-   ]
-  },
-  "fetched": "2026-12-11",
-  "file": "mercari-m32132385553.jpg",
-  "image_url": "https://u-mercari-images.mercdn.net/photos/m32132385553_1.jpg",
-  "page_url": "https://www.mercari.com/us/item/m32132385553/",
-  "photo": 1,
-  "query": "Rescue Heroes: Billy Blazes GBA",
-  "searched_release": "AGB-AQHE",
-  "searched_serial": "AGB-AQHE-USA",
-  "source": "mercari-search",
-  "title_on_page": "Rescue Heroes Billy Blazes Nintendo Gameboy Advance GBA"
  },
  "a9bbc5cf4cd4c11253c83ac3ec2425c3d764b74a": {
   "category": 1001332,
@@ -283925,25 +283695,6 @@
   "page_url": "https://www.tradera.com/item/300201/750470384/disney-s-the-lion-king-nintendo-game-boy",
   "source": "tradera-category",
   "title_on_page": "Disney's The Lion King - Nintendo Game Boy"
- },
- "b07ac39ee71b56efd751c4395cecc4022dcfc154": {
-  "checked": {
-   "date": "2026-12-15",
-   "serials": [
-    "DMG-R2J"
-   ]
-  },
-  "fetched": "2026-12-15",
-  "file": "ebay-820402683410-2.jpg",
-  "image_url": "https://i.ebayimg.com/images/g/FUsAAeSwgZtrCJpg/s-l1600.jpg",
-  "page_url": "https://www.ebay.com/itm/820402683410",
-  "photo": 2,
-  "photos": 6,
-  "query": "RoboCop 2 Game Boy Japan cartridge",
-  "searched_release": "DMG-R2J",
-  "searched_serial": "DMG-R2J-JPN",
-  "source": "ebay-search",
-  "title_on_page": "RoboCop 2 Robo Cop Nintendo Game Boy GB Cartridge Action Japan Import Tested"
  },
  "b07bd19e1e603ea3670db3f59db3dd0b32ed8b7b": {
   "category": "https://superretro.com.au/collections/gameboy/Games",
@@ -308210,25 +307961,6 @@
   "source": "ebay-search",
   "title_on_page": "RACE DRIVIN NINTENDO GAMEBOY DMG 01 PAL UKV GEBRAUCHT"
  },
- "bf12302f271094f90f327ae8ced64f2f7c574a90": {
-  "checked": {
-   "date": "2026-12-02",
-   "serials": [
-    "AGB-AR2E"
-   ]
-  },
-  "fetched": "2026-12-02",
-  "file": "ebay-137433808801.jpg",
-  "image_url": "https://i.ebayimg.com/images/g/RRUAAeSw4iBqNbF4/s-l1600.jpg",
-  "page_url": "https://www.ebay.com/itm/137433808801",
-  "photo": 1,
-  "photos": 3,
-  "query": "Ready 2 Rumble Boxing: Round 2 GBA cartridge",
-  "searched_release": "AGB-AR2E",
-  "searched_serial": "AGB-AR2E",
-  "source": "ebay-search",
-  "title_on_page": "Ready 2 Rumble Boxing: Round 2 (Nintendo Game Boy Advance, 2001) Cartridge Only Opens in a new window or tab"
- },
  "bf13032be69c79b1b054350b51ee9e7f50e23552": {
   "fetched": "2026-11-18",
   "file": "game-outlet-9971f4bbdc.jpg",
@@ -323694,17 +323426,6 @@
   "system": "GB",
   "title_on_page": "Sabrina: The Animated Series – Spooked!"
  },
- "c87732cf171c7ded185a1c1427a1ddda97933fe5": {
-  "fetched": "2026-11-09",
-  "file": "ebay-257775550625.jpg",
-  "image_url": "https://i.ebayimg.com/images/g/dG8AAeSwIYZqvYIH/s-l1600.jpg",
-  "page_url": "https://www.ebay.com/itm/257775550625",
-  "query": "Pro Pool Game Boy Color cartridge",
-  "searched_release": "CGB-BPLE",
-  "searched_serial": "CGB-BPLE-USA",
-  "source": "unrecorded",
-  "title_on_page": "8 Pro Pool - Game Boy Color Gameboy"
- },
  "c8796b282fe21305ddb31dabba110247cf31b18e": {
   "fetched": "2026-11-13",
   "file": "mercari-m11428939686.jpg",
@@ -325304,24 +325025,6 @@
   "searched_serial": "AGB-B9TJ-JPN",
   "source": "ebay-search",
   "title_on_page": "Shark Tale Nintendo Game Boy Advance GBA Game Cartridge Only Tested & Working"
- },
- "c95a0bbab223d0ba6d6a1bcfa086d3165c85ba19": {
-  "checked": {
-   "date": "2026-12-11",
-   "serials": [
-    "AGB-AQHE-USA"
-   ]
-  },
-  "fetched": "2026-12-11",
-  "file": "mercari-m90057063944.jpg",
-  "image_url": "https://u-mercari-images.mercdn.net/photos/m90057063944_1.jpg",
-  "page_url": "https://www.mercari.com/us/item/m90057063944/",
-  "photo": 1,
-  "query": "Rescue Heroes: Billy Blazes GBA",
-  "searched_release": "AGB-AQHE",
-  "searched_serial": "AGB-AQHE-USA",
-  "source": "mercari-search",
-  "title_on_page": "Rescue heroes billy blazes gba nintendo gameboy advanced"
  },
  "c95a0dc0f90e2c73109cc27a5b880f9ad2382bb1": {
   "fetched": "2026-11-10",
@@ -330338,24 +330041,6 @@
   "serial_on_label": "AGB-ASRJ-JPN",
   "source": "otakaraou",
   "title_on_page": "スーパーロボット大戦A ゲームボーイアドバンスソフト"
- },
- "cc1ac4a2a06b58dcb0b5d61307f6af3fb70a12f5": {
-  "checked": {
-   "date": "2026-12-12",
-   "serials": [
-    "DMG-ANLE-USA"
-   ]
-  },
-  "fetched": "2026-12-12",
-  "file": "mercari-m38535968263-3.jpg",
-  "image_url": "https://u-mercari-images.mercdn.net/photos/m38535968263_3.jpg",
-  "page_url": "https://www.mercari.com/us/item/m38535968263/",
-  "photo": 3,
-  "query": "Madden '95 Game Boy",
-  "searched_release": "DMG-ANLE",
-  "searched_serial": "DMG-ANLE-USA",
-  "source": "mercari-search",
-  "title_on_page": "Madden 95 NFL Gameboy game"
  },
  "cc1b9a7a4fbf5dc7ce79a4c9fbf445608a3c5de8": {
   "fetched": "2026-11-18",
@@ -360195,13 +359880,6 @@
   "title_on_page": "【限定即決】ドラえもん あるけあるけラビリンス EPOCH エポック社 DMG-ADAJ E.1894 ゲームボーイ アドバンス レア レトロ",
   "via": "https://www.jauce.com/auction/q1240173060"
  },
- "deacdc412bfceace0bf3b4784db338969622a03d": {
-  "file": "launchbox-abeezy1388/dmg/DMG-ANLE-USA_2.png",
-  "note": "named by the serial read on it (exact)",
-  "original_name": "Madden 95 (USA, Europe).png",
-  "serial_on_label": "DMG-ANLE-USA",
-  "source": "launchbox-abeezy1388"
- },
  "deadb94156b853d38ffba38a542f3bcb385b5cf5": {
   "file": "otakaraou/agb/AGB-B6JJ-JPN.jpg",
   "image_url": "https://www.otakaraou.com/data/otakaraou/product/IMG_5956.JPEG",
@@ -360543,26 +360221,6 @@
   "page_url": "https://www.tradera.com/item/300201/744701301/teenage-mutant-hero-ninja-turtles-fall-of-the-foot-clan-till-gb-gbc-gba-tmnt",
   "source": "tradera-category",
   "title_on_page": "Teenage Mutant Hero/Ninja Turtles: Fall of the Foot Clan till GB/GBC/GBA - TMNT"
- },
- "deeaa685837c030b69984d82c0467483694042c4": {
-  "checked": {
-   "date": "2026-12-15",
-   "serials": [
-    "DMG-KLA"
-   ]
-  },
-  "fetched": "2026-12-15",
-  "file": "yahoo-o1228350571-6.jpg",
-  "image_url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0204/user/3da131835e54b0ef58d911e33efe489bde3cb14db01e124e1eb9c60ba9642e39/i-img1200x1067-17775383734333ytbduq188.jpg",
-  "page_url": "https://page.auctions.yahoo.co.jp/jp/auction/o1228350571",
-  "photo": 6,
-  "photos": 9,
-  "query": "Klax GB",
-  "searched_release": "DMG-KX",
-  "searched_serial": "DMG-KX-USA",
-  "source": "jauce-search",
-  "title_on_page": "4388 【未使用保管品】 ハドソン KLAX クラックス ゲームボーイ GB ソフト DMG-KLA",
-  "via": "https://www.jauce.com/auction/o1228350571"
  },
  "def2b956786856a9965d4585b0929ee40c815500": {
   "checked": {
@@ -363873,17 +363531,6 @@
   "source": "shop-retro-nintendo-kopen",
   "system": "GBA",
   "title_on_page": "007 Nightfire"
- },
- "e0fb9c0ac5e2036e259929c74df9022494bae141": {
-  "fetched": "2026-11-22",
-  "file": "ebay-317018565566.jpg",
-  "image_url": "https://i.ebayimg.com/images/g/KYwAAOSw~nJeebCr/s-l1600.jpg",
-  "page_url": "https://www.ebay.com/itm/317018565566",
-  "query": "Klax Game Boy Color PAL cartridge",
-  "searched_release": "CGB-ALXP",
-  "searched_serial": "CGB-ALXP-EUR",
-  "source": "ebay-search",
-  "title_on_page": "Gameboy KLAX Cartridge Only Nintendo gbc"
  },
  "e0fc2589f4f043a505a8ef0b19cbdf39fbeb2bd7": {
   "fetched": "2026-11-25",
@@ -404647,24 +404294,6 @@
   "image_url": "https://gbhwdb.gekkio.fi/static/AGB-AYZP-0/3615retro-1_01_front.jpg",
   "page": "https://gbhwdb.gekkio.fi/cartridges/AGB-AYZP-0/",
   "source": "gbhwdb"
- },
- "fa312e22bc3e60552acf740921519adaa3040a82": {
-  "checked": {
-   "date": "2026-12-15",
-   "serials": [
-    "DMG-ANLE-USA"
-   ]
-  },
-  "fetched": "2026-12-15",
-  "file": "mercari-m85050822518-2.jpg",
-  "image_url": "https://u-mercari-images.mercdn.net/photos/m85050822518_2.jpg",
-  "page_url": "https://www.mercari.com/us/item/m85050822518/",
-  "photo": 2,
-  "query": "Madden '95 Game Boy PAL",
-  "searched_release": "DMG-ANLP",
-  "searched_serial": "DMG-ANLP-EUR",
-  "source": "mercari-search",
-  "title_on_page": "Madden 95 Game Boy"
  },
  "fa31cb86fc4468adf25b5b55b720526f018eaaab": {
   "checked": {
