@@ -1,7 +1,8 @@
 // Google Lens searches, in a www.google.com tab (src/lens_photos.py): each queued label photo is posted to Lens's
 // upload form into a hidden frame, its "Visual matches" page (udm=44, with LQ_TEXT added to the image) fetched and its
 // matches read (LQ.parse). Batches of results are saved to ~/Downloads/lens-<run>-batch-<n>.json, taken in by
-// src/lens_photos.py ingest. One search every 60 to 90 s (the user: very slow); stops when Google asks if it's a robot.
+// src/lens_photos.py ingest. Paced by src/google_pace.js (loaded before this script): one Google request every 60 to
+// 90 s from all Google tabs together (the user: very slow); every Google tab stops when Google asks if it's a robot.
 // window.LQ_RUN: the run (src/search_run.py). The label photos come in bundles (the run folder's lens-bundle-<n>.bin,
 // LQ_BUNDLES of them), loaded through the file input this script adds (#lensq): a 4-byte big-endian header length, the
 // header {labels: {print: label photo}, files: [[name, offset, length]]}, then the JPEGs. The prints searched are kept
@@ -64,10 +65,14 @@ LQ.run = async function () {
   if (LQ.running) return 'already running'; LQ.running = true; LQ.stop = false; let errors = 0;
   while (!LQ.stop && LQ.queue.length) {
     const f = LQ.queue[0]; const p = f.name.replace(/\.jpg$/, '');
+    if (!await GOOGLE_PACE.slot(() => LQ.stop)) {
+      if (GOOGLE_PACE.blocked()) LQ.log.push(new Date().toISOString() + ' Google blocked since ' + GOOGLE_PACE.blocked());
+      break;
+    }
     let r;
     try { r = await LQ.search(f, LQ.TEXT); } catch (e) { r = {error: String(e)}; }
     const fr = document.getElementById('lensframe');
-    if (LQ.blocked(fr, r && r.html)) { LQ.stop = true; LQ.log.push(new Date().toISOString() + ' BLOCKED at ' + p); break; }
+    if (LQ.blocked(fr, r && r.html)) { GOOGLE_PACE.block(); LQ.stop = true; LQ.log.push(new Date().toISOString() + ' BLOCKED at ' + p); break; }
     if (fr) { fr.src = 'about:blank'; fr.remove(); }
     if (r.error) {
       errors++; LQ.log.push(new Date().toISOString() + ' error ' + p + ': ' + r.error);
@@ -80,8 +85,7 @@ LQ.run = async function () {
       LQ.count = (LQ.count || 0) + 1;
     }
     if (LQ.pending.length >= 5 || Date.now() - LQ.lastSave > 15 * 60e3) LQ.save();
-    const wait = 60e3 + Math.random() * 30e3; LQ.next = new Date(Date.now() + wait).toISOString();
-    await new Promise(res => setTimeout(res, wait));
+    LQ.next = GOOGLE_PACE.next();
   }
   LQ.save(); LQ.running = false; LQ.log.push(new Date().toISOString() + ' run ended, queue ' + LQ.queue.length);
 };

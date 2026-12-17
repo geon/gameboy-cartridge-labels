@@ -17,7 +17,7 @@ kept; they have no files (listings: the listings downloaded then).
 Which releases a site searches next (plan): those wanted.json says are short of good photos (short > 0), per region (an
 old Game Boy release id is shared by its regions), that are due on the site, best first by
     short (wanted.json: how far the release's best print is from enough good photos)
-    x region weight (1 for the site's own region, OTHER_REGION for others; Google Lens: 1 for all)
+    x region weight (1 for the site's own region, OTHER_REGION for others; Google Lens and the image searches: 1 for all)
     x yield on the site ((searches that gave photos + 1) / (searches + 1): 1 for a site never tried).
 Due: not searched on the site (eBay: on any eBay domain, one domain per search, the user 2026-11-25) for WAIT_FOUND days
 after a search that found listings, else WAIT_EMPTY days, doubled for each empty search before it in a row. Not due
@@ -48,7 +48,8 @@ RUNS = os.path.join(DOWNLOADED, "runs")
 CHECKED = os.path.join(DOWNLOADED, "checked.json")
 WANTED = "generated/publish/wanted.json"
 SITES = {"ebay.com": "USA", "ebay.de": "EUR", "mercari": "USA", "jauce": "JPN", "tradera": "EUR", "blocket": "EUR",
-         "ricardo": "EUR", "huuto": "EUR", "lens": None}  # each site's region (None: every region alike)
+         "ricardo": "EUR", "huuto": "EUR", "lens": None,
+         "google-images": None, "bing-images": None, "yahoo-images": None}  # each site's region (None: every region alike)
 OTHER_REGION = 0.3
 WAIT_FOUND, WAIT_EMPTY = 7, 30  # days
 # Sites whose way of searching changed: only the searches made the current way count for them (due, yield). Google Lens

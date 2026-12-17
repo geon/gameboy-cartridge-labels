@@ -5,7 +5,8 @@ queries written, ready to run. All sites search at once (the user, 2026-12-06).
 
 n per engine: eBay's domains share one queue of n (one rate limit, one set of listings). Writes, for each site,
 downloaded-photos/runs/<run>/ (run: <date>-<site>, -2, -3, ... for more the same day): queries.json, and for the sites
-searched in a browser tab (eBay, Mercari, Jauce, Tradera, Ricardo) run.js (the tab's settings, queue and script, to load
+searched in a browser tab (eBay, Mercari, Jauce, Tradera, Ricardo, and the image searches of Google, Bing and Yahoo:
+src/image_search_photos.py) run.js (the tab's settings, queue and script, to load
 in a tab of the site) and ingest-loop.sh (takes in the tab's batches from ~/Downloads as they come, one at a time; log
 in ingest.log there). Blocket and Huuto are searched with curl: their command is printed. Google Lens (src/lens_tab.js,
 in a www.google.com tab): also the label photos, queue.json and lens-bundle-<n>.bin for the tab's file input. Before a tab runs on a site
@@ -18,6 +19,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ebay_photos  # noqa: E402
+import image_search_photos  # noqa: E402
 import jauce_photos  # noqa: E402
 import lens_photos  # noqa: E402
 import mercari_photos  # noqa: E402
@@ -30,12 +32,24 @@ SRC = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(SRC)
 
 
-def tab(script, settings, queue_var):
+def tab(script, settings, queue_var, before=()):
+    """The run file maker: the settings, the queue, then the scripts (before: shared ones, e.g. google_pace.js)."""
     def run_file(queue, run):
         values = {k: (run if v == "<run>" else v) for k, v in settings.items()}
         return ("".join(f"window.{k}={json.dumps(v, ensure_ascii=False)};" for k, v in values.items()) +
-                f"window.{queue_var}={json.dumps(queue, ensure_ascii=False)};\n" + open(os.path.join(SRC, script)).read())
+                f"window.{queue_var}={json.dumps(queue, ensure_ascii=False)};\n" +
+                "".join(open(os.path.join(SRC, f)).read() + "\n" for f in (*before, script)))
     return run_file
+
+
+GOOGLE = ("google_pace.js",)  # every www.google.com tab shares Google's pace (the user, 2026-12-17)
+
+
+def image_search(site):
+    return (lambda r, run: image_search_photos.queries(r, site, run),
+            tab("image_search_tab.js", {"IS_ENGINE": site.split("-")[0], "IS_RUN": "<run>"}, "IS_QUEUE",
+                GOOGLE if site == "google-images" else ()),
+            site + "-{run}-batch-*.json", "image_search_photos.py")
 
 
 # site: (queries(releases, run), run file maker or None, batch file glob, ingest module)
@@ -59,9 +73,13 @@ SITES = {
     "blocket": (lambda r, run: tradera_photos.search_queries(r, "blocket", run), None, None, "blocket_photos.py"),
     "huuto": (lambda r, run: tradera_photos.search_queries(r, "huuto", run), None, None, "huuto_photos.py"),
     "lens": (lambda r, run: [{"release": k, **t, "site": "lens", "run": run} for k, t in lens_photos.targets(r).items()],
-             tab("lens_tab.js", {"LQ_RUN": "<run>", "LQ_TEXT": "gameboy cartridge"}, "LQ_QUEUE"), "lens-{run}-batch-*.json",
-             "lens_photos.py"),
+             tab("lens_tab.js", {"LQ_RUN": "<run>", "LQ_TEXT": "gameboy cartridge"}, "LQ_QUEUE", GOOGLE),
+             "lens-{run}-batch-*.json", "lens_photos.py"),
+    **{site: image_search(site) for site in image_search_photos.SITES},
 }
+TAB_HOST = {"ebay.com": "www.ebay.com", "ebay.de": "www.ebay.de", "mercari": "www.mercari.com", "jauce": "www.jauce.com",
+            "tradera": "www.tradera.com", "ricardo": "www.ricardo.ch", "lens": "www.google.com",
+            "google-images": "www.google.com", "bing-images": "www.bing.com", "yahoo-images": "images.search.yahoo.com"}
 
 LOOP = """#!/usr/bin/env bash
 # Takes in the {site} tab's batches of run {run} (src/{module} ingest), one at a time, as they come.
@@ -108,7 +126,7 @@ def prepare(sites, n):
         if site == "lens":  # the label photos, in bundles for the tab; the queue is theirs (LQ_QUEUE unused)
             lens_photos.write_images(folder, queries)
             run_file = tab("lens_tab.js", {"LQ_RUN": "<run>", "LQ_TEXT": "gameboy cartridge",
-                                           "LQ_BUNDLES": lens_photos.bundles(folder)}, "LQ_QUEUE")
+                                           "LQ_BUNDLES": lens_photos.bundles(folder)}, "LQ_QUEUE", GOOGLE)
         if run_file:
             queue = [q["print"] for q in queries] if site == "lens" else queries
             open(os.path.join(folder, "run.js"), "w").write(run_file(queue, run))
@@ -133,7 +151,7 @@ def main():
             print(f"  load {out}/run.js in a www.google.com tab, then its lens-bundle-*.bin in the tab's #lensq input; "
                   f"take its batches in with: nohup {out}/ingest-loop.sh > {out}/ingest.log 2>&1 &")
         elif SITES[site][1]:
-            print(f"  load {out}/run.js in a {site} tab; take its batches in with: nohup {out}/ingest-loop.sh > {out}/ingest.log 2>&1 &")
+            print(f"  load {out}/run.js in a {TAB_HOST[site]} tab; take its batches in with: nohup {out}/ingest-loop.sh > {out}/ingest.log 2>&1 &")
         else:
             print(f"  run: nohup .venv/bin/python src/{SITES[site][3]} search {out}/queries.json > {out}/search.log 2>&1 &")
 

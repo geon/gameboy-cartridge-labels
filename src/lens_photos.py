@@ -287,11 +287,13 @@ def via(u):
     return u
 
 
-def fetch(name, record, label):
-    """Downloads record's image_url into DROP as name, with its listing.json entry; records it in SOURCES (ok or
-    failed). Whether it was downloaded."""
-    tmp = os.path.join(DROP, name + ".part")
-    os.makedirs(DROP, exist_ok=True)
+def fetch(name, record, label, drop=None, sources_file=None):
+    """Downloads record's image_url into drop (default DROP) as name, with its listing.json entry; records it in
+    sources_file (default SOURCES; ok or failed). Whether it was downloaded. Also used by src/image_search_photos.py."""
+    drop, sources_file = drop or DROP, sources_file or SOURCES
+    listing_file = os.path.join(drop, "listing.json")
+    tmp = os.path.join(drop, name + ".part")
+    os.makedirs(drop, exist_ok=True)
     u = via(record["image_url"])
     rc = subprocess.run(["curl", "-sSL", "--max-time", "60", "-A", UA, "-o", tmp, u]).returncode
     kind = subprocess.run(["file", "-b", "--mime-type", tmp], capture_output=True, text=True).stdout.strip() \
@@ -299,14 +301,14 @@ def fetch(name, record, label):
     if u != record["image_url"]:
         record = {**record, "via": u}
     with locked(OUT):
-        sources = load(SOURCES)
+        sources = load(sources_file)
         if rc == 0 and kind.startswith("image/"):
             data = open(tmp, "rb").read()
-            with locked(DROP):
-                os.replace(tmp, os.path.join(DROP, name))
-                listing = load(LISTING)
+            with locked(drop):
+                os.replace(tmp, os.path.join(drop, name))
+                listing = load(listing_file)
                 listing[name] = record
-                save(LISTING, listing)
+                save(listing_file, listing)
             sources[name] = {**record, "sha1": hashlib.sha1(data).hexdigest(), "bytes": len(data)}
             print(f"{label} ok {name}", flush=True)
             ok = True
@@ -316,7 +318,7 @@ def fetch(name, record, label):
             sources[name] = {**record, "failed": f"curl {rc}, {kind or 'no file'}"}
             print(f"{label} FAILED {name} curl {rc} {kind}", flush=True)
             ok = False
-        save(SOURCES, sources)
+        save(sources_file, sources)
     return ok
 
 

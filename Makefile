@@ -25,7 +25,8 @@
 #   Plans the sites' next title searches together from the current wanted.json and the search log (src/search_log.py:
 #   downloaded-photos/search-log.json), a release on one site only, n per site (eBay's domains share one n), and writes
 #   their run folders, downloaded-photos/runs/<date>-<site>/ (src/search_run.py). Sites (default all): ebay.com ebay.de
-#   mercari jauce tradera ricardo (in a browser tab) blocket huuto (curl) lens (Google Lens runner).
+#   mercari jauce tradera ricardo google-images bing-images yahoo-images (in a browser tab) blocket huuto (curl) lens
+#   (Google Lens runner). The image searches (src/image_search_photos.py) search the wanted.json rows with no print.
 #
 #   make all
 #   Runs every step below in order, remove-low-resolution through search-index (not add-photos or publish), each skipping what it has
