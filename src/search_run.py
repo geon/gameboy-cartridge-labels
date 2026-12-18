@@ -5,7 +5,7 @@ queries written, ready to run. All sites search at once (the user, 2026-12-06).
 
 n per engine: eBay's domains share one queue of n (one rate limit, one set of listings). Writes, for each site,
 downloaded-photos/runs/<run>/ (run: <date>-<site>, -2, -3, ... for more the same day): queries.json, and for the sites
-searched in a browser tab (eBay, Mercari, Jauce, Tradera, Ricardo, and the image searches of Google, Bing and Yahoo:
+searched in a browser tab (eBay, Mercari, Mercari Japan, Jauce, Tradera, Ricardo, and the image searches of Google, Bing and Yahoo:
 src/image_search_photos.py) run.js (the tab's settings, queue and script, to load
 in a tab of the site) and ingest-loop.sh (takes in the tab's batches from ~/Downloads as they come, one at a time; log
 in ingest.log there). Blocket and Huuto are searched with curl: their command is printed. Google Lens (src/lens_tab.js,
@@ -22,6 +22,7 @@ import ebay_photos  # noqa: E402
 import image_search_photos  # noqa: E402
 import jauce_photos  # noqa: E402
 import lens_photos  # noqa: E402
+import mercari_jp_photos  # noqa: E402
 import mercari_photos  # noqa: E402
 import ricardo_photos  # noqa: E402
 import search_log  # noqa: E402
@@ -62,6 +63,8 @@ SITES = {
                     "EB_QUEUE"), "ebay-de-batch-{run}-*.json", "ebay_photos.py"),
     "mercari": (lambda r, run: mercari_photos.queries(r, run), tab("mercari_tab.js", {"MC_RUN": "<run>"}, "MC_QUEUE"),
                 "mercari-{run}-batch-*.json", "mercari_photos.py"),
+    "mercari-jp": (mercari_jp_photos.queries, tab("mercari_jp_tab.js", {"MJ_RUN": "<run>"}, "MJ_QUEUE"),
+                   "mercari-jp-{run}-batch-*.json", "mercari_jp_photos.py"),
     "jauce": (lambda r, run: jauce_photos.queries(r, run=run),
               tab("jauce_tab.js", {"JC_RUN": "<run>", "JC_ALL_PHOTOS": 5}, "JC_QUEUE"), "jauce-{run}-batch-*.json",
               "jauce_photos.py"),
@@ -77,7 +80,8 @@ SITES = {
              "lens-{run}-batch-*.json", "lens_photos.py"),
     **{site: image_search(site) for site in image_search_photos.SITES},
 }
-TAB_HOST = {"ebay.com": "www.ebay.com", "ebay.de": "www.ebay.de", "mercari": "www.mercari.com", "jauce": "www.jauce.com",
+TAB_HOST = {"ebay.com": "www.ebay.com", "ebay.de": "www.ebay.de", "mercari": "www.mercari.com", "mercari-jp": "jp.mercari.com",
+            "jauce": "www.jauce.com",
             "tradera": "www.tradera.com", "ricardo": "www.ricardo.ch", "lens": "www.google.com",
             "google-images": "www.google.com", "bing-images": "www.bing.com", "yahoo-images": "images.search.yahoo.com"}
 

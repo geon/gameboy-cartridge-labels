@@ -87,13 +87,14 @@ def short_parts(title):
     return taken + numbers
 
 
-def queries(releases, short=None, run=None):
+def queries(releases, short=None, run=None, site="jauce"):
     """The queries for the given releases (search_log.plan's, in that order); a Japanese one by the
     Japanese-script title and the system's Japanese name; short, by the title's first word and the numbers in it and
     the system's short name (GBA, GBC, GB), a release without a Japanese-script title by its romanized one; others by
-    their English title and the system's short name."""
+    their English title and the system's short name. site: the site searched with them (Mercari Japan uses them too:
+    src/mercari_jp_photos.py)."""
     db = {r["id"]: r for r in serials.releases()}
-    run = run or search_log.run_id("jauce")
+    run = run or search_log.run_id(site)
     log = load(search_log.LOG) if short is None else {}
     out = []
     for t in releases:
@@ -110,10 +111,10 @@ def queries(releases, short=None, run=None):
                 continue
             out.append({"release": i, "serial": serial, "region": region, "title": title, "parts": parts(title),
                         "query": f"{ebay_photos.query_title(title)} {SHORT_SYSTEM[r['system']]}", "exclude": NOT_GAME_BOY,
-                        "bad": NOT_A_CARTRIDGE, "site": "jauce", "run": run})
+                        "bad": NOT_A_CARTRIDGE, "site": site, "run": run})
             continue
         if short is None:  # short when the last search, by the full title, found nothing
-            last = [e for e in log.get(i, []) if e["site"] == "jauce"][-1:]
+            last = [e for e in log.get(i, []) if e["site"] == site][-1:]
             is_short = bool(last) and not last[0].get("candidates") and not re.search(r"\b(GBA|GBC|GB)$", last[0].get("query") or "")
         else:
             is_short = short
@@ -133,7 +134,7 @@ def queries(releases, short=None, run=None):
             q = {"parts": parts(title), "query": f"{query_title(title)} {SYSTEM[r['system']]}"}
         out.append({"release": i, "serial": serial, "region": region, "title": title, **q, "exclude": NOT_GAME_BOY,
                     "bad": NOT_A_CARTRIDGE,
-                    "site": "jauce", "run": run})
+                    "site": site, "run": run})
     return out
 
 
