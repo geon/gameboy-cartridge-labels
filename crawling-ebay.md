@@ -459,3 +459,7 @@ Spanish classifieds, searched with curl through its search API (api.wallapop.com
 ## Subito (2026-12-19): skipped
 
 Italian classifieds; plain curl works (www.subito.it/annunci-italia/vendita/usato/?q=<lowercase query>: an uppercase query is redirected; the ads are in __NEXT_DATA__'s items.originalList with subject, body and images[].cdnBaseUrl; rule fullscreen-2x-auto gives 1200 px). Few Game Boy ads: the 6 European releases of the other trials found none (with or without "game boy" in the query), 6 wanted Italian variants found 4 ads (Joe & Mac, Aerostar, a Worms Armageddon), 15 photos, 4 kept, none at 10 px/mm (7.2–8.9). The user skipped it.
+
+## Marktplaats (2026-12-19): skipped
+
+Dutch classifieds; plain curl through www.marktplaats.nl/lrp/api/search?query=...&limit=30 (JSON, every listing's pictures; rule ecg_mp_eps$_57 gives 1200x1600 for private sellers, shop ads "a..." 1024 px or less). Trial on the 6 European releases: 15–17 results each but 0–2 Game Boy ads; 5 ads, 8 photos, 3 kept, one at 10 px/mm or more (14.8). The user skipped it; 2dehands (Belgium) is the same platform and wasn't tried.
