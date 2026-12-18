@@ -24,7 +24,11 @@
 # outside its own sticker's cut moved cuts.INSET mm inward (plastic, and the highlight or shadow on the cut's edge); in
 # coarser bands, a pixel partly where it counts counts by the part (its weight). Outside where it counts, each is filled
 # from its nearest pixel that counts before it's split into bands (so neither black nor plastic leaks into the coarse
-# bands). Before combining, the label photos are registered finely at full resolution (register). Combined per band by
+# bands). Before combining, the label photos are registered finely at full resolution (register), on their straightened
+# images; each is then drawn straight from its original photo through straighten's pose, the registration and the flow
+# together (from_photo), resampled once (the user, 2026-12-18: the straightened image had been resampled bilinearly
+# and stored as AVIF before restore resampled it again; on 8 prints the restored image's fine detail rose 4-18 %, 5 %
+# slower). Combined per band by
 # the weighted median (weighted_median).
 # (Was, until 2026-11-25: in coarser bands only where the whole pixel counts. At a label's edge, where few label photos
 # reach it (approximate cuts stop 1 mm further in), no band pixel 0.8-1.6 mm tall was whole there, so those bands had no
@@ -229,9 +233,46 @@ def coarse_shifts(grays, valids):
     return Ms
 
 
+_photo_paths = None
+
+
+def photo_path(key):
+    """The original photo of a label photo (key: <SHA-1>@x,y), or None."""
+    global _photo_paths
+    if _photo_paths is None:
+        _photo_paths = photos.all_photos()
+    return _photo_paths.get(key.split("@")[0])
+
+
+def from_photo(photo, photo_to_ink, shape, origin, size, M, flow, photo_per_mm):
+    """The label photo drawn into the registered area straight from its original photo, resampled once: out px x ->
+    x + flow(x) -> M (the straightened area's px) -> + origin (the straightened canvas's px) -> ink mm -> photo px. Where
+    the photo has more pixels per mm than straighten's, drawn at up to 3 times that and shrunk (as straighten does), so
+    it isn't aliased. BGR 0..1."""
+    w, h = size
+    _, px_to_mm = straighten.canvas(shape)
+    T = np.array([[1, 0, origin[0]], [0, 1, origin[1]], [0, 0, 1.0]])
+    H = np.linalg.inv(np.float64(photo_to_ink)) @ px_to_mm @ T @ np.float64(M)
+    ss = int(np.clip(np.ceil(photo_per_mm / straighten.PX_PER_MM), 1, 3))
+    u = (np.arange(w * ss, dtype=np.float32) + 0.5) / ss - 0.5
+    v = (np.arange(h * ss, dtype=np.float32) + 0.5) / ss - 0.5
+    gx, gy = np.meshgrid(u, v)
+    if flow is not None:
+        fl = cv2.remap(flow, gx, gy, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE) if ss > 1 else flow
+        gx, gy = gx + fl[..., 0], gy + fl[..., 1]
+    d = H[2, 0] * gx + H[2, 1] * gy + H[2, 2]
+    px = ((H[0, 0] * gx + H[0, 1] * gy + H[0, 2]) / d).astype(np.float32)
+    py = ((H[1, 0] * gx + H[1, 1] * gy + H[1, 2]) / d).astype(np.float32)
+    big = cv2.remap(photo, px, py, WARP_INTERPOLATION, borderMode=cv2.BORDER_CONSTANT, borderValue=0)
+    out = cv2.resize(big, (w, h), interpolation=cv2.INTER_AREA) if ss > 1 else big
+    return np.clip(out.astype(np.float32) / 255, 0, 1)
+
+
 def register(entries, joined=False):
-    """A print's own label photos (image, valid, px/mm) aligned to their median: a homography each, then a smooth
-    local correction. joined: a print joined across families: first coarse_shifts."""
+    """A print's own label photos (image, valid, px/mm, original or None) aligned to their median: a homography each,
+    then a smooth local correction. joined: a print joined across families: first coarse_shifts. Each found on the
+    straightened image, then drawn from its original photo (original: (path, photo_to_ink, shape, origin)) where
+    there is one, else from the straightened image."""
     valids = [e[1].astype(np.uint8) for e in entries]
     grays = [evened_gray(e[0], v > 0) for e, v in zip(entries, valids)]
     Ms = coarse_shifts(grays, valids) if joined else [np.eye(3, dtype=np.float32) for _ in entries]
@@ -245,7 +286,15 @@ def register(entries, joined=False):
         ref = np.median(np.stack(cur), 0)
         ref_valid = np.sum(cur_valid, 0) * 2 > len(cur_valid)   # the median's: where most label photos count
         flows = [composed(f, flow_to(ref, c, smooth_mm, max_px, cv & ref_valid)) for f, c, cv in zip(flows, cur, cur_valid)]
-    return [(warp(e[0], M, f), warp(e[1].astype(np.uint8), M, f, nearest=True) > 0, e[2])
+    def drawn(e, M, f):
+        if e[3] is None:
+            return warp(e[0], M, f)
+        path, photo_to_ink, shape, origin = e[3]
+        photo = photos.load(path)  # one at a time: a print's originals together would fill the memory
+        if photo is None:
+            return warp(e[0], M, f)
+        return from_photo(photo, photo_to_ink, shape, origin, e[0].shape[1::-1], M, f, e[2])
+    return [(drawn(e, M, f), warp(e[1].astype(np.uint8), M, f, nearest=True) > 0, e[2])
             for e, M, f in zip(entries, Ms, flows)]
 
 
@@ -364,7 +413,15 @@ def restore_print(job):
         if cut is not None:
             valid &= cuts.mask(cut, shape, size, px_to_mm, cuts.INSET + (APPROXIMATE_INSET if key in approximate else 0))
         img = img[ey0:ey1, ex0:ex1].astype(np.float32) / 255
-        return img, valid[ey0:ey1, ex0:ex1], px_per_mm.get(key, P)
+        return img, valid[ey0:ey1, ex0:ex1], px_per_mm.get(key, P), original(key, path)
+
+    def original(key, path):  # (the original photo's path, the photo_to_ink its straightened image was drawn by, shape, origin) or None
+        try:
+            photo_to_ink = json.load(open(straighten.drawn_file(path)))["photo_to_ink"]
+        except (OSError, ValueError, KeyError):
+            return None
+        p = photo_path(key)
+        return (p, photo_to_ink, shape, (ex0, ey0)) if p else None
 
     loaded = [(k, load(k, path)) for k, path in own]
     loaded = [(k, e) for k, e in loaded if e is not None]
