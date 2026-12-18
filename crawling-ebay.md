@@ -455,3 +455,7 @@ French classifieds. curl gets a block page; a www.leboncoin.fr tab works: /reche
 ## Wallapop (2026-12-19)
 
 Spanish classifieds, searched with curl through its search API (api.wallapop.com/api/v3/search?keywords=..., header X-DeviceOS: 0); it needs a location (Madrid given; without one it searched around Sweden, nothing). Items carry their photo links (cdn.wallapop.com, pictureSize=W1024 the largest: up to 1200 px; bigger sizes give 320 px). Trial on the 6 European releases of the Leboncoin trial: World Beach Volley 9 ads, Agassi Tennis Generation 9, Hammerin Harry 5 (one box and manual only), 3 releases nothing; 61 photos, 15 kept with a serial, 7 at 10 px/mm or more (some of other variants: DMG-WV-ESP, DMG-DIJ). The user approved it: src/wallapop_photos.py, candidates as Leboncoin's and not box or manual only.
+
+## Subito (2026-12-19): skipped
+
+Italian classifieds; plain curl works (www.subito.it/annunci-italia/vendita/usato/?q=<lowercase query>: an uppercase query is redirected; the ads are in __NEXT_DATA__'s items.originalList with subject, body and images[].cdnBaseUrl; rule fullscreen-2x-auto gives 1200 px). Few Game Boy ads: the 6 European releases of the other trials found none (with or without "game boy" in the query), 6 wanted Italian variants found 4 ads (Joe & Mac, Aerostar, a Worms Armageddon), 15 photos, 4 kept, none at 10 px/mm (7.2–8.9). The user skipped it.
