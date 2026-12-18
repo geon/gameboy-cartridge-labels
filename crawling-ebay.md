@@ -447,3 +447,7 @@ Suruga-ya (www.suruga-ya.jp) answers curl with a Cloudflare check; in a tab the 
 ## Kleinanzeigen (2026-12-18)
 
 German classifieds, plain curl for searches and ads (no tab). Trial on 4 European releases from that day's eBay.de plan: Hammerin Harry 1 ad, Agassi Tennis Generation 10 hits of which 2 for the GBA (the rest PS2, PC), Uno Free Fall 2 (and a DS game), Defender / Joust none. The 5 Game Boy ads' 13 photos (1200x1600 at rule $_57): 3 kept with the searched serial, 13.8, 11.9 and 9.8 px/mm. The user approved it as a regular site, kleinanzeigen: src/kleinanzeigen_photos.py (the title must hold all the searched title's numbers and the ad must name the Game Boy).
+
+## Leboncoin (2026-12-19)
+
+French classifieds. curl gets a block page; a www.leboncoin.fr tab works: /recherche?text=<query> carries every ad of the page (35) in __NEXT_DATA__ (props.pageProps.searchData.ads: list_id, subject, body, category_name, url, images.urls_large), so ad pages are not needed. Photos from img.leboncoin.fr with curl, rule ad-large the largest (other rule names 404): mostly 800 px, some 1200 px wide. Trial: 6 European releases, 10 Game Boy ads, 29 photos, 7 kept with the searched serial, 3 at 10 px/mm or more (18.4, 10.5, 10.5, 10.1). Many hits for French releases (Un Indien dans la Ville: 35). The user approved it: src/leboncoin_tab.js and src/leboncoin_photos.py, candidates as Kleinanzeigen's (a serial in the title counts as naming the Game Boy).

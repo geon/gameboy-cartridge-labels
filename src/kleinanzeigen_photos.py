@@ -41,7 +41,7 @@ SOURCES = os.path.join(ebay_photos.DOWNLOADED, "kleinanzeigen-sources.json")
 PER_RELEASE = tradera_photos.PER_RELEASE
 MAX_PHOTOS = 20
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131 Safari/537.36"
-GAME_BOY = re.compile(r"game ?boy|\bgba\b|\bgbc\b|\bgb\b", re.I)
+GAME_BOY = re.compile(r"game ?boy|\bgba\b|\bgbc\b|\bgb\b|\b(dmg|cgb|agb)-", re.I)  # or a serial
 NOT_CARTRIDGE_DE = re.compile(r"\b(nur (die )?(ovp|anleitung|verpackung|hülle|box|karton)|leerkarton|leerverpackung|"
                               r"ohne (modul|spiel|cartridge)|lösungsbuch|spieleberater|berater|konsole)\b", re.I)
 PHOTO = re.compile(r"https://img\.kleinanzeigen\.de/api/v1/prod-ads/images/[0-9a-f]{2}/[0-9a-f-]{36}")
