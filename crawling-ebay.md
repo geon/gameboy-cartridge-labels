@@ -439,3 +439,11 @@ Buyee's search pages are server-rendered (fetch works) but show English machine 
 ## Rakuma (2026-12-18): skipped for now
 
 Trial on the same 3 rare releases as Mercari Japan and Yahoo Flea Market. Rakuma (fril.jp) needs no proxy and no tab: search pages (fril.jp/s?query=<query>, 40 results a page, each with item_id and item_name in its link's dataLayer JSON) and listing pages (item.fril.jp/<key>) load with plain curl; the listing's own photos are img.fril.jp/img/<item_id>/l/<n>.jpg, 1080 px (some listings 640 px). 12 cartridge listings, 32 photos, 8 kept by check-downloads with the searched serial, only 2 at 10 px/mm or more (15.5, 11.7; one at 9.9); nothing for Pitan. The user skipped it for now: fewer usable photos than Yahoo Flea Market (6) for the same searches. Low-resolution photos can't be skipped before downloading (px/mm needs the fit on the full photo; a 42 mm label at 10 px/mm needs 420 px, so the pixel size alone rules out almost nothing). Trial script: rakuma_trial.py in that session's scratchpad (gone); rebuild from these notes if it is taken up again.
+
+## Suruga-ya (2026-12-18): ruled out
+
+Suruga-ya (www.suruga-ya.jp) answers curl with a Cloudflare check; in a tab the check passes by itself. But a product has one catalogue photo, at most 384 px (database/pics/game/<id>.jpg; no larger version found): below the 420 px a 42 mm label needs at 10 px/mm. Not trialled further.
+
+## Kleinanzeigen (2026-12-18)
+
+German classifieds, plain curl for searches and ads (no tab). Trial on 4 European releases from that day's eBay.de plan: Hammerin Harry 1 ad, Agassi Tennis Generation 10 hits of which 2 for the GBA (the rest PS2, PC), Uno Free Fall 2 (and a DS game), Defender / Joust none. The 5 Game Boy ads' 13 photos (1200x1600 at rule $_57): 3 kept with the searched serial, 13.8, 11.9 and 9.8 px/mm. The user approved it as a regular site, kleinanzeigen: src/kleinanzeigen_photos.py (the title must hold all the searched title's numbers and the ad must name the Game Boy).
