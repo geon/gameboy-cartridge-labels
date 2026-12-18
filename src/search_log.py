@@ -49,7 +49,7 @@ CHECKED = os.path.join(DOWNLOADED, "checked.json")
 WANTED = "generated/publish/wanted.json"
 SITES = {"ebay.com": "USA", "ebay.de": "EUR", "mercari": "USA", "mercari-jp": "JPN", "yahoo-flea": "JPN", "jauce": "JPN",
          "tradera": "EUR", "blocket": "EUR", "ricardo": "EUR", "huuto": "EUR",
-         "kleinanzeigen": "EUR", "leboncoin": "EUR", "lens": None,
+         "kleinanzeigen": "EUR", "leboncoin": "EUR", "wallapop": "EUR", "lens": None,
          "google-images": None, "bing-images": None, "yahoo-images": None}  # each site's region (None: every region alike)
 OTHER_REGION = 0.3
 WAIT_FOUND, WAIT_EMPTY = 7, 30  # days

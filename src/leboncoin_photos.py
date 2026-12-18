@@ -49,8 +49,9 @@ def short_title(title):
     return " ".join(re.sub(r"[:!?&,/()]", " ", re.split(r":| - ", title)[0]).split())
 
 
-def queries(releases, run=None):
-    return [{**q, "short": short_title(q["title"])} for q in tradera_photos.search_queries(releases, SITE, run)]
+def queries(releases, run=None, site=SITE):
+    """tradera_photos' queries, with the short title for a second search (also Wallapop's)."""
+    return [{**q, "short": short_title(q["title"])} for q in tradera_photos.search_queries(releases, site, run)]
 
 
 def candidate(want, ad):
