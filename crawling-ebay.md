@@ -493,3 +493,7 @@ UK classifieds; plain curl at first. Only 121 Game Boy ads in its whole video-ga
 ## Catawiki (2026-12-19): skipped
 
 Europe-wide curated auctions; curl 403, works from a tab. Trial: 5 European releases found no Game Boy lot (search fills up with unrelated lots); "game boy" gives mostly consoles and accessories, rarely a loose cartridge. The user skipped it.
+
+## ShopGoodwill (2026-12-19): skipped
+
+US charity auctions; plain curl through buyerapi.shopgoodwill.com (POST Search/ItemListing; ItemDetail/GetItemDetailModelByItemId/<id> gives imageServer + imageUrlString). About 331 Game Boy items at a time, mostly common games. Trial on 7 US releases from the eBay.com plan: none found (title + "game boy" gave 0–1 results; title alone gave comics, DVDs, plush). The user skipped it.
