@@ -517,3 +517,7 @@ New Zealand marketplace; only from a Chrome tab (curl gets 406; the API needs ap
 ## willhaben (2026-12-19): search site
 
 Austrian classifieds; plain curl. The search page (`www.willhaben.at/iad/kaufen-und-verkaufen/marktplatz?keyword=<words>`) carries every ad's text and all photo paths in `__NEXT_DATA__`, so no ad pages; photos at `cache.willhaben.at/mmo/<path>` (mostly 1000–1200 px). Trial on 6 European releases: Hammerin Harry 3 ads (one manual only), World Beach Volley 3, Uno Free Fall 1; 23 photos, 8 kept, 4 at 10 px/mm or more (11.3–19.4). Approved by the user; src/willhaben_photos.py (manual-only titles left out with MANUAL_ONLY).
+
+## 2dehands (2026-12-19): skipped
+
+Belgian classifieds on the Marktplaats platform; plain curl through the same search API (`www.2dehands.be/lrp/api/search`), with listings of its own. 7 searches (6 European releases plus "Defender Joust"): 5 listings, 11 photos (all 1024 px or less), 2 kept: DMG-ADJP-UKV at 13.7 px/mm and DMG-ARLP-EUR at 6.7.
