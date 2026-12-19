@@ -497,3 +497,7 @@ Europe-wide curated auctions; curl 403, works from a tab. Trial: 5 European rele
 ## ShopGoodwill (2026-12-19): skipped
 
 US charity auctions; plain curl through buyerapi.shopgoodwill.com (POST Search/ItemListing; ItemDetail/GetItemDetailModelByItemId/<id> gives imageServer + imageUrlString). About 331 Game Boy items at a time, mostly common games. Trial on 7 US releases from the eBay.com plan: none found (title + "game boy" gave 0–1 results; title alone gave comics, DVDs, plush). The user skipped it.
+
+## Bunjang (2026-12-19): skipped
+
+Korean secondhand marketplace; plain curl through globalbunjang.com (machine-translated English titles; search page links /product/<pid>; photos media.bunjang.co.kr/product/<pid>_<n>_<t>_w1200.jpg, mostly 900–1200 px squares). Trial on the 10 Korean/Asian wanted releases, Korean and English queries: Tetris 17 listings; Korean Pokémon Geum/Eun only via Korean query ("Daewon official release"); the other 7 nothing. 27 photos of 10 listings: 3 kept, all 4.3–6.2 px/mm, other games' serials. The user skipped it.
