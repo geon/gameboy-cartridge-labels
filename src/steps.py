@@ -12,14 +12,14 @@ def stale(out, code):
 
 
 def write_json(path, data):
-    tmp = path + ".tmp"
+    tmp = f"{path}.{os.getpid()}.tmp"  # per process: two workers may write the same file (same photo twice)
     with open(tmp, "w") as f:
         json.dump(data, f, ensure_ascii=False)
     os.replace(tmp, path)
 
 
 def write_npz(path, **arrays):
-    tmp = path + ".tmp.npz"
+    tmp = f"{path}.{os.getpid()}.tmp.npz"  # per process, as in write_json
     np.savez(tmp, **arrays)
     os.replace(tmp, path)
 
