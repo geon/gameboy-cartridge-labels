@@ -475,3 +475,7 @@ Poland's largest marketplace. allegro.pl refuses curl (403), works from a tab; i
 ## Finn.no (2026-12-19): skipped
 
 Norwegian classifieds (FINN Torget); plain curl, results in the search page's ld+json (CollectionPage mainEntity). Trial on 6 European releases: 4–25 results each, none the searched game. A separate test search "defender joust game boy" found one ad, its only photo 562×738 at most. The user skipped it.
+
+## DBA (2026-12-19): skipped for now
+
+Danish classifieds, same platform as Finn.no (Vend); plain curl. Search results in the page's ld+json (CollectionPage mainEntity, one image each); an ad's gallery on its page as images.dbastatic.dk/dynamic/<size>/item/<ad id>/<uuid> (older ads: dated vertical-0 paths), up to 1600×2133 at 1600w (older ads 886 px). Search ranks loosely: "Arcade Classic No. 4 game boy" lists Arcade Classic 1–3 first. Trial on the same 6 European releases: none found. An extra search "Defender Joust" found 2 ads, 3 photos: one kept (DMG-ADJP-GPS, 9.9 px/mm), one at 14.2 px/mm without a serial read. The user skipped it for now; it could be tried again with shorter queries.
