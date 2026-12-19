@@ -509,3 +509,7 @@ Ruten (Taiwan): plain curl through its search API works, but listings are found 
 ## Kijiji (2026-12-19): skipped
 
 Canadian classifieds; plain curl works (search page `kijiji.ca/b-canada/<words>/k0l0` has listings in `__NEXT_DATA__` Apollo state; item photos up to ~1200×1600 with `?rule=kijijica-1600-jpg`). Search needs all words, so long titles find nothing; shorter variants were tried. 7 wanted US releases: none found (other Castlevania and Kong games only). Common games (Tetris, 30 ads) are plentiful, but wanted releases are not.
+
+## Trade Me (2026-12-19): skipped
+
+New Zealand marketplace; only from a Chrome tab (curl gets 406; the API needs app credentials). Search pages fetched from the tab list listings as `/listing/<id>` links; photos at `trademe.tmcdn.co.nz/photoserver/full/<photo id>.jpg`, only 540–600 px for the listings tried. 13 sample releases (6 European, 7 US): only Defender / Joust found 2 Game Boy listings; 1 photo kept (DMG-ADJE-USA, 5.5 px/mm).
