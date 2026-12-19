@@ -8,7 +8,7 @@ downloaded-photos/runs/<run>/ (run: <date>-<site>, -2, -3, ... for more the same
 searched in a browser tab (eBay, Mercari, Mercari Japan, Yahoo Flea Market (through Buyee), Leboncoin, Jauce, Tradera, Ricardo, and the image searches of Google, Bing and Yahoo:
 src/image_search_photos.py) run.js (the tab's settings, queue and script, to load
 in a tab of the site) and ingest-loop.sh (takes in the tab's batches from ~/Downloads as they come, one at a time; log
-in ingest.log there). Blocket, Huuto, Kleinanzeigen and Wallapop are searched with curl: their command is printed. Google Lens (src/lens_tab.js,
+in ingest.log there). Blocket, Huuto, Kleinanzeigen, Wallapop and OLX are searched with curl: their command is printed. Google Lens (src/lens_tab.js,
 in a www.google.com tab): also the label photos, queue.json and lens-bundle-<n>.bin for the tab's file input. Before a tab runs on a site
 not used before, Chrome must allow the site multiple downloads (a probe of two downloads from the tab).
 """
@@ -31,6 +31,7 @@ import ricardo_photos  # noqa: E402
 import search_log  # noqa: E402
 import tradera_photos  # noqa: E402
 import wallapop_photos  # noqa: E402
+import olx_photos  # noqa: E402
 
 RUNS = os.path.join(ebay_photos.DOWNLOADED, "runs")
 SRC = os.path.dirname(os.path.abspath(__file__))
@@ -85,6 +86,7 @@ SITES = {
     "huuto": (lambda r, run: tradera_photos.search_queries(r, "huuto", run), None, None, "huuto_photos.py"),
     "kleinanzeigen": (kleinanzeigen_photos.queries, None, None, "kleinanzeigen_photos.py"),
     "wallapop": (wallapop_photos.queries, None, None, "wallapop_photos.py"),
+    "olx": (olx_photos.queries, None, None, "olx_photos.py"),
     "lens": (lambda r, run: [{"release": k, **t, "site": "lens", "run": run} for k, t in lens_photos.targets(r).items()],
              tab("lens_tab.js", {"LQ_RUN": "<run>", "LQ_TEXT": "gameboy cartridge"}, "LQ_QUEUE", GOOGLE),
              "lens-{run}-batch-*.json", "lens_photos.py"),

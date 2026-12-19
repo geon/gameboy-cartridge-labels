@@ -463,3 +463,7 @@ Italian classifieds; plain curl works (www.subito.it/annunci-italia/vendita/usat
 ## Marktplaats (2026-12-19): skipped
 
 Dutch classifieds; plain curl through www.marktplaats.nl/lrp/api/search?query=...&limit=30 (JSON, every listing's pictures; rule ecg_mp_eps$_57 gives 1200x1600 for private sellers, shop ads "a..." 1024 px or less). Trial on the 6 European releases: 15–17 results each but 0–2 Game Boy ads; 5 ads, 8 photos, 3 kept, one at 10 px/mm or more (14.8). The user skipped it; 2dehands (Belgium) is the same platform and wasn't tried.
+
+## OLX Poland (2026-12-19): search site
+
+Polish classifieds; plain curl. The JSON API (/api/v1/offers) refuses curl (403), but the search page www.olx.pl/oferty/q-<words>/ carries its 40 ads with every photo link in window.__PRERENDERED_STATE__. Photos at full upload size (700 px to 6000×4000). Search is loose: always 40 results, so the candidate filter does all the work. Trial on 6 European releases: Defender / Joust 4 ads, Cross Country Racing 2, the other four nothing; 16 photos, 5 kept with the searched serial, 4 at 10 px/mm or more (24.3, 18.4, 16.7, 12.6). The user said use it: src/olx_photos.py, site `olx`. Allegro (Poland's largest) refuses curl (403) and needs a tab.
