@@ -471,3 +471,7 @@ Polish classifieds; plain curl. The JSON API (/api/v1/offers) refuses curl (403)
 ## Allegro (2026-12-19): skipped
 
 Poland's largest marketplace. allegro.pl refuses curl (403), works from a tab; its search results also carry Allegro Lokalnie classifieds (allegrolokalnie.pl, plain curl, photos in the page's data-photo-carousel, 1024×580). Search results are mostly shop items and catalogue products (consoles, RC cars, other games). Trial on 6 European releases: only Defender / Joust found Game Boy listings (a shop offer, 7 photos at 2560 px, one at 21.4 px/mm; a Lokalnie ad, 6 photos, one at 6.5 px/mm). The user skipped it: too few hits, and OLX covers Poland with curl.
+
+## Finn.no (2026-12-19): skipped
+
+Norwegian classifieds (FINN Torget); plain curl, results in the search page's ld+json (CollectionPage mainEntity). Trial on 6 European releases: 4–25 results each, none the searched game. A separate test search "defender joust game boy" found one ad, its only photo 562×738 at most. The user skipped it.
