@@ -513,3 +513,7 @@ Canadian classifieds; plain curl works (search page `kijiji.ca/b-canada/<words>/
 ## Trade Me (2026-12-19): skipped
 
 New Zealand marketplace; only from a Chrome tab (curl gets 406; the API needs app credentials). Search pages fetched from the tab list listings as `/listing/<id>` links; photos at `trademe.tmcdn.co.nz/photoserver/full/<photo id>.jpg`, only 540–600 px for the listings tried. 13 sample releases (6 European, 7 US): only Defender / Joust found 2 Game Boy listings; 1 photo kept (DMG-ADJE-USA, 5.5 px/mm).
+
+## willhaben (2026-12-19): search site
+
+Austrian classifieds; plain curl. The search page (`www.willhaben.at/iad/kaufen-und-verkaufen/marktplatz?keyword=<words>`) carries every ad's text and all photo paths in `__NEXT_DATA__`, so no ad pages; photos at `cache.willhaben.at/mmo/<path>` (mostly 1000–1200 px). Trial on 6 European releases: Hammerin Harry 3 ads (one manual only), World Beach Volley 3, Uno Free Fall 1; 23 photos, 8 kept, 4 at 10 px/mm or more (11.3–19.4). Approved by the user; src/willhaben_photos.py (manual-only titles left out with MANUAL_ONLY).
