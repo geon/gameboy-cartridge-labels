@@ -25,6 +25,7 @@ MJ.load = async function (query) {
     for (let i = 0; i < 40; i++) {  // the result grid, up to 40 s
       await MJ.sleep(1000);
       d = f.contentDocument;
+      if (d && d.querySelector('[data-testid="item-grid-empty-state"]')) return [];  // no results (stopped the run, 2026-12-19)
       if (d && d.querySelector('[data-testid="search-item-grid"] li[data-testid="item-cell"]')) break;
       d = null;
     }
