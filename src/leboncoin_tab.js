@@ -54,7 +54,7 @@ LB.run = async function () {
       if (!ok) break;
       LB.done++;
       try { localStorage.setItem(key, JSON.stringify(LB.results)); } catch (e) {}
-      await LB.sleep(20000 + Math.random() * 10000);
+      await LB.sleep(60000 + Math.random() * 30000);  // 20–30 s tripped DataDome after 4 searches (2026-12-19)
     }
   } finally { LB.running = false; LB.flush(); }
 };
