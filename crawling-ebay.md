@@ -505,3 +505,7 @@ Korean secondhand marketplace; plain curl through globalbunjang.com (machine-tra
 ## Ruten and Xianyu (2026-12-19): skipped
 
 Ruten (Taiwan): plain curl through its search API works, but listings are found only by their Chinese titles (Japanese titles found nothing), and the photos the API gives are 342 px; item pages with larger photos are behind a Cloudflare challenge. Xianyu (China) not tried: it is used mostly through its own app.
+
+## Kijiji (2026-12-19): skipped
+
+Canadian classifieds; plain curl works (search page `kijiji.ca/b-canada/<words>/k0l0` has listings in `__NEXT_DATA__` Apollo state; item photos up to ~1200×1600 with `?rule=kijijica-1600-jpg`). Search needs all words, so long titles find nothing; shorter variants were tried. 7 wanted US releases: none found (other Castlevania and Kong games only). Common games (Tetris, 30 ads) are plentiful, but wanted releases are not.
