@@ -485,3 +485,7 @@ Leboncoin's first run (2026-12-19, searches 20–30 s apart) was blocked by its 
 ## Tori.fi (2026-12-19): skipped
 
 Finnish classifieds, same platform as Finn.no and DBA (img.tori.net); plain curl. Trial on the 6 European releases plus "Defender Joust": 4–17 results each, none the searched game. The user skipped it.
+
+## Gumtree UK (2026-12-19): skipped
+
+UK classifieds; plain curl at first. Only 121 Game Boy ads in its whole video-games category; the first 3 trial searches found 0; after about 5 searches it answered with an empty HTTP 247 (a block). The user skipped it.
