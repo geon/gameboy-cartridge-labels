@@ -489,3 +489,7 @@ Finnish classifieds, same platform as Finn.no and DBA (img.tori.net); plain curl
 ## Gumtree UK (2026-12-19): skipped
 
 UK classifieds; plain curl at first. Only 121 Game Boy ads in its whole video-games category; the first 3 trial searches found 0; after about 5 searches it answered with an empty HTTP 247 (a block). The user skipped it.
+
+## Catawiki (2026-12-19): skipped
+
+Europe-wide curated auctions; curl 403, works from a tab. Trial: 5 European releases found no Game Boy lot (search fills up with unrelated lots); "game boy" gives mostly consoles and accessories, rarely a loose cartridge. The user skipped it.
