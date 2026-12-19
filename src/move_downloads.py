@@ -41,7 +41,9 @@ def move(downloaded=DOWNLOADED, target=TARGET):
 def main():
     import check_downloads
     counts = check_downloads.run()  # every download checked first (the user, 2026-12-01)
-    if counts["kept"] or counts["deleted"]:
+    if counts is None:
+        print("check-downloads: another check is running (make check-downloads WATCH=1?); moving what it has checked")
+    elif counts["kept"] or counts["deleted"]:
         print(f"check-downloads: {counts['kept']} kept, {counts['deleted']} deleted (no cartridge with its serial read)")
     moved = move()
     for sub, n in moved.items():

@@ -15,8 +15,11 @@
 # With --watch (make check-downloads WATCH=1), it keeps checking new downloads as they come, alongside the downloaders
 # (the user, 2026-12-01: the check takes about 5 s a photo with 4 workers, the downloads 1-8 s each), so make
 # move-downloads finds them checked.
+# One check at a time (a lock, downloaded-photos/.check-lock, held for a whole run): with the watch running, make
+# move-downloads doesn't check too, it moves what the watch has checked (two checks deleted photos under each other,
+# 2026-12-20). A photo gone before its check (deleted meanwhile) is skipped.
 # Usage: check_downloads.py [--workers N] [--watch]
-import argparse, contextlib, datetime, hashlib, io, json, os, sys, time
+import argparse, contextlib, datetime, fcntl, hashlib, io, json, os, sys, time
 from multiprocessing import Pool
 import numpy as np
 
@@ -43,7 +46,10 @@ def init_worker():
 def check(job):
     """(name, {"sha1", "kept", "serials", "why"}) for one photo: job (name, path, work dir)."""
     name, path, work = job
-    sha1 = sha1_of(path)
+    try:
+        sha1 = sha1_of(path)
+    except FileNotFoundError:  # deleted meanwhile
+        return name, None
     image = photos.load(path)
     if image is None:
         return name, {"sha1": sha1, "kept": False, "serials": [], "why": "not readable"}
@@ -109,8 +115,26 @@ def apply(sub, results, downloaded=DOWNLOADED, today=None):
         save(os.path.join(src, "listing.json"), listing)
 
 
+@contextlib.contextmanager
+def only_check(downloaded=DOWNLOADED):
+    """True while this is the only check running (holding the check lock), False if another one holds it."""
+    os.makedirs(downloaded, exist_ok=True)
+    with open(os.path.join(downloaded, ".check-lock"), "w") as f:
+        try:
+            fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            yield False
+            return
+        yield True
+
+
 def run(workers=4, downloaded=DOWNLOADED, work=WORK):
-    """Checks every pending photo; {"kept": n, "deleted": n}."""
+    """Checks every pending photo; {"kept": n, "deleted": n}, or None if another check is running."""
+    with only_check(downloaded) as alone:
+        return _run(workers, downloaded, work) if alone else None
+
+
+def _run(workers, downloaded, work):
     record = load(RECORD)
     todo = pending(downloaded, record)
     if not todo:
@@ -121,10 +145,11 @@ def run(workers=4, downloaded=DOWNLOADED, work=WORK):
     jobs = [(f"{sub}/{n}", os.path.join(downloaded, sub, n), work) for sub, n in todo]
     with Pool(workers, initializer=init_worker) as pool:
         for i, (name, r) in enumerate(pool.imap_unordered(check, jobs), 1):
-            record[name] = {"date": today, **r}
-            sub, n = name.split("/", 1)
-            by_folder.setdefault(sub, {})[n] = r
-            counts["kept" if r["kept"] else "deleted"] += 1
+            if r is not None:  # None: gone
+                record[name] = {"date": today, **r}
+                sub, n = name.split("/", 1)
+                by_folder.setdefault(sub, {})[n] = r
+                counts["kept" if r["kept"] else "deleted"] += 1
             if i % 50 == 0 or i == len(jobs):
                 for s, results in by_folder.items():
                     apply(s, results, downloaded, today)
@@ -142,7 +167,11 @@ def main():
     args = ap.parse_args()
     while True:
         counts = run(args.workers)
-        if counts["kept"] or counts["deleted"] or not args.watch:
+        if counts is None:
+            if not args.watch:
+                print("check-downloads: another check is running (make check-downloads WATCH=1?); nothing done", flush=True)
+                break
+        elif counts["kept"] or counts["deleted"] or not args.watch:
             print(f"check-downloads: {counts['kept']} kept, {counts['deleted']} deleted (no cartridge with its serial read)", flush=True)
         if not args.watch:
             break
