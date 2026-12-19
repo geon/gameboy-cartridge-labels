@@ -501,3 +501,7 @@ US charity auctions; plain curl through buyerapi.shopgoodwill.com (POST Search/I
 ## Bunjang (2026-12-19): skipped
 
 Korean secondhand marketplace; plain curl through globalbunjang.com (machine-translated English titles; search page links /product/<pid>; photos media.bunjang.co.kr/product/<pid>_<n>_<t>_w1200.jpg, mostly 900–1200 px squares). Trial on the 10 Korean/Asian wanted releases, Korean and English queries: Tetris 17 listings; Korean Pokémon Geum/Eun only via Korean query ("Daewon official release"); the other 7 nothing. 27 photos of 10 listings: 3 kept, all 4.3–6.2 px/mm, other games' serials. The user skipped it.
+
+## Ruten and Xianyu (2026-12-19): skipped
+
+Ruten (Taiwan): plain curl through its search API works, but listings are found only by their Chinese titles (Japanese titles found nothing), and the photos the API gives are 342 px; item pages with larger photos are behind a Cloudflare challenge. Xianyu (China) not tried: it is used mostly through its own app.
