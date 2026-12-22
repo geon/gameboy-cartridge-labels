@@ -155,7 +155,7 @@ search:
 todo-report:
 	$(PYTHON) src/todo_report.py $(if $(NAME),$(NAME) --note "$(NOTE)",--page)
 
-STEPS := remove-low-resolution read-text features edges match find solve straighten read-serials prints restore select-visually-distinct build search-index
+STEPS := read-text features edges match find solve straighten read-serials prints restore select-visually-distinct build search-index
 
 all:
 	set -e; for step in $(STEPS); do $(MAKE) $$step; done
