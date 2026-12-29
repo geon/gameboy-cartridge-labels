@@ -2099,10 +2099,6 @@
   "system": "GBA",
   "title_on_page": "GBA Rayman Hoodlum's Revenge"
  },
- "014eb63a1a6ebe181d35fdb4749dc9acb529ce34": {
-  "file": "m25195816098_14.jpg",
-  "source": "google"
- },
  "014fed25ae8aba0198889de610799a161db8c17b": {
   "fetched": "2026-11-18",
   "file": "games-co-52c4d8b06b.jpg",
@@ -5921,18 +5917,6 @@
   "platform": "game-boy",
   "source": "golisto-category",
   "title_on_page": "The Lion King(GB Classic) - US label"
- },
- "036a5ca8c0591826e952c2e25b670633c6475b3d": {
-  "fetched": "2026-11-11",
-  "file": "yahoo-c1251662275.jpg",
-  "image_url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0211/user/f192beb0e9bd374a4d4a5e590c46665c8dc99b073999180eb8b0916ef41c462d/i-img1200x1200-17942107211225iehl1q36.jpg",
-  "page_url": "https://page.auctions.yahoo.co.jp/jp/auction/c1251662275",
-  "query": "ユグドラ・ユニオン ゲームボーイアドバンス",
-  "searched_release": "AGB-BYUJ",
-  "searched_serial": "AGB-BYUJ-JPN",
-  "source": "jauce-search",
-  "title_on_page": "GBA ゲームボーイアドバンス ユグドラ・ユニオン ソフトのみ 起動確認済",
-  "via": "https://www.jauce.com/auction/c1251662275"
  },
  "036d667b4e175018253f6b5b35b3d585d5ea3cf0": {
   "checked": {
@@ -18358,16 +18342,6 @@
   ],
   "source": "google-lens",
   "title_on_page": "Gameboy Color SPIDER-MAN Spiderman Cartridge Only Nintendo ..."
- },
- "0a6a36150dab5e969aee9fb35c35b95c7a0f936c": {
-  "fetched": "2026-11-18",
-  "file": "retro-game-world-48bcd4eea0.jpg",
-  "image_url": "https://retrogameworld.ch/wp-content/uploads/2022/10/IMG_6443.jpg",
-  "page_url": "https://retrogameworld.ch/shop/sonic-battle-gameboy-advance-modul/",
-  "shop": "Retro Game World",
-  "source": "shop-retro-game-world",
-  "system": "GBA",
-  "title_on_page": "Sonic Battle (Gameboy Advance Modul)"
  },
  "0a6e530f11221d5393098373683bd031db8127f0": {
   "fetched": "2026-11-29",
@@ -35459,24 +35433,6 @@
   "serial_on_label": "DMG-OL-UKV",
   "source": "google"
  },
- "145a64f9d43ae7e0e0ece8c76b08a05198bd140f": {
-  "checked": {
-   "date": "2026-12-18",
-   "serials": [
-    "AGB-BYUJ-JPN"
-   ]
-  },
-  "fetched": "2026-12-18",
-  "file": "yahoo-images-AGB-BYUP-2026-12-18-19.jpg",
-  "image_url": "https://media.karousell.com/media/photos/products/2023/5/2/gameboy_advance_yggdra_union_r_1683045840_8396cd70_progressive.jpg",
-  "page_url": "https://www.carousell.ph/p/gameboy-advance-yggdra-union-retro-rpg-1229815066/",
-  "query_text": "gameboy cartridge Yggdra Union",
-  "rank": 19,
-  "searched_release": "AGB-BYUP",
-  "searched_serial": "AGB-BYUP",
-  "source": "yahoo-images",
-  "title_on_page": "www.carousell.phGameboy Advance YGGDRA UNION Retro RPG, Video Gaming, Video Game ...810x1080"
- },
  "145d92a6ea28aa22d99296e2ed27c06a83d6a06a": {
   "checked": {
    "date": "2026-12-16",
@@ -47009,15 +46965,6 @@
   "searched_serial": "AGB-A9GE",
   "source": "mercari-search",
   "title_on_page": "Stadium Games Nintendo Game Boy Advance Ignition Entertainment AGB-A9GE-USA-1"
- },
- "1b6fb80fa4fc57a97d25b71df616265681beeacb": {
-  "category": 300306,
-  "fetched": "2026-11-17",
-  "file": "tradera-756559330.jpg",
-  "image_url": "https://img.tradera.net/images/546/664765546_56cb25a1-3f72-4850-b74a-90682da5e19a.jpg",
-  "page_url": "https://www.tradera.com/item/300306/756559330/sonic-advance-2-nintendo-game-boy-advance",
-  "source": "tradera-category",
-  "title_on_page": "Sonic Advance 2 - Nintendo Game Boy Advance"
  },
  "1b71ca40224892510e701fe47869818cabfc6327": {
   "also": [
@@ -64673,18 +64620,6 @@
   "source": "zockbar",
   "title_on_page": "Pierre le Chef is Out to Lunch"
  },
- "25696f8f9468953166992caf9b0247a6f5faceb0": {
-  "fetched": "2026-11-22",
-  "file": "yahoo-1109183677.jpg",
-  "image_url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0410/users/a14d82310022e822a0e7db57804d16c298d680fc/i-img1200x1200-1696733270ug8psh922742.jpg",
-  "page_url": "https://page.auctions.yahoo.co.jp/jp/auction/1109183677",
-  "query": "大工の源さん GB",
-  "searched_release": "DMG-BGNJ",
-  "searched_serial": "DMG-BGNJ-JPN",
-  "source": "jauce-search",
-  "title_on_page": "大工の源さん　ゲームボーイ　GBナナリスト",
-  "via": "https://www.jauce.com/auction/1109183677"
- },
  "256a052bb0e0042cc0ba8fc61f2853b99f4677bc": {
   "fetched": "2026-11-18",
   "file": "el-rincon-del-retro-23e5ccba36.jpg",
@@ -67351,17 +67286,6 @@
   "source": "ebay-search",
   "title_on_page": "Battlebots Design and Destroy GBA Authentic, Tested - GameBoy Advance"
  },
- "26e08c5136c018be4c3cc6d18ff37e5123421fdf": {
-  "fetched": "2026-11-22",
-  "file": "ebay-168827002000.jpg",
-  "image_url": "https://i.ebayimg.com/images/g/l6oAAeSwAeRq5Mvh/s-l1600.jpg",
-  "page_url": "https://www.ebay.com/itm/168827002000",
-  "query": "Outburst Game Boy Japan cartridge",
-  "searched_release": "DMG-OBJ",
-  "searched_serial": "DMG-OBJ-JPN",
-  "source": "ebay-search",
-  "title_on_page": "OUTBURST Nintendo Gameboy GB GAME BOY JP Japan Import US Seller TESTED"
- },
  "26e1a437ae76276abd202522e030f9302a23ab44": {
   "checked": {
    "date": "2026-12-02",
@@ -69743,10 +69667,6 @@
   "searched_serial": "AGB-APLP-EUR",
   "source": "ebay-search",
   "title_on_page": "GAME BOY GAMEBOY ADVANCE GBA BOXED BOITE NINTENDO *Pinball Challenge Deluxe*GB34"
- },
- "2836723022b0258d35b147291b63c2120b265297": {
-  "file": "images (2).jpeg",
-  "source": "google"
  },
  "2838926e19c12f62910a2037ab6d6ec0dd089bb6": {
   "checked": {
@@ -83520,25 +83440,6 @@
   "serial_on_label": "DMG-CU-USA",
   "source": "jnlgame"
  },
- "30296c8197d3c8448d1b338cf2f139c64f8eacde": {
-  "checked": {
-   "date": "2026-12-02",
-   "serials": [
-    "AGB-ANCE-USA"
-   ]
-  },
-  "fetched": "2026-12-02",
-  "file": "ebay-168872898978.jpg",
-  "image_url": "https://i.ebayimg.com/images/g/RZUAAOSwv6BmpVbv/s-l1600.jpg",
-  "page_url": "https://www.ebay.com/itm/168872898978",
-  "photo": 1,
-  "photos": 2,
-  "query": "ZooCube GBA cartridge",
-  "searched_release": "AGB-ANCE",
-  "searched_serial": "AGB-ANCE",
-  "source": "ebay-search",
-  "title_on_page": "Nintendo Game Boy Advance Zoocube Authentic Acclaim GBA 2002 Cartridge OnlyOpens in a new window or tab"
- },
  "302a4bde7ab4068cb36515afc17889dfb74f5bc1": {
   "fetched": "2026-11-18",
   "file": "2-hg-ad62090b2b.jpg",
@@ -84691,20 +84592,6 @@
   "searched_serial": "AGB-BLNE-USA",
   "source": "unrecorded",
   "title_on_page": "Looney Tunes Double Pack Nintendo Gameboy Advance (Cartridge)"
- },
- "30cd15e27173ed1bd5173ba83f62aaaf939c4dcc": {
-  "checked": {
-   "date": "2026-12-02",
-   "serials": [
-    "DMG-WA-USA"
-   ]
-  },
-  "fetched": "2026-12-02",
-  "file": "ricardo-1299439598.jpg",
-  "image_url": "https://img.ricardostatic.ch/images/21ea0631-0c3b-4451-937f-728e88ba674b/t_1800x1350/gameboy-spiel-jetsky-wave-race",
-  "page_url": "https://www.ricardo.ch/de/a/gameboy-spiel-jetsky-wave-race-1299439598/",
-  "source": "ricardo-category",
-  "title_on_page": "Gameboy Spiel Jetsky, Wave Race"
  },
  "30d571a0c48a7fb3d8f53e33e2ebf19c1749266e": {
   "fetched": "2026-11-26",
@@ -105502,17 +105389,6 @@
   "source": "zockbar",
   "title_on_page": "Der König der Löwen"
  },
- "3bcab52c19e2129590f034e2f81b12b237842729": {
-  "fetched": "2026-11-12",
-  "file": "ebay-117502338380.jpg",
-  "image_url": "https://i.ebayimg.com/images/g/3WcAAeSwRydqUzDP/s-l1600.jpg",
-  "page_url": "https://www.ebay.com/itm/117502338380",
-  "query": "College Slam Game Boy cartridge",
-  "searched_release": "DMG-ANYE",
-  "searched_serial": "DMG-ANYE-USA",
-  "source": "ebay-search",
-  "title_on_page": "Acclaim College Slam Basketball (Nintendo Game Boy) NTSC-U/C 1996 Tested"
- },
  "3bcb5aeca8f4ba4c48177e5887575b0922c69c7d": {
   "fetched": "2026-11-11",
   "file": "yahoo-p1251910558.jpg",
@@ -111355,25 +111231,6 @@
   "source": "ebay-search",
   "title_on_page": "Sanrio Carnival GB GameBoy Character Soft pre-owned Nintendo  Te"
  },
- "3edf5aa60f8cfc8b5d2852bd175510de5741b69b": {
-  "checked": {
-   "date": "2026-12-02",
-   "serials": [
-    "DMG-DIJ"
-   ]
-  },
-  "fetched": "2026-12-02",
-  "file": "ebay-820403145175-11.jpg",
-  "image_url": "https://i.ebayimg.com/images/g/W2cAAeSwrH1rCMdG/s-l1600.jpg",
-  "page_url": "https://www.ebay.com/itm/820403145175",
-  "photo": 11,
-  "photos": 18,
-  "query": "Hammerin Harry: Ghost Building Company Game Boy PAL",
-  "searched_release": "DMG-DI",
-  "searched_serial": "DMG-DI-FRG",
-  "source": "ebay-search",
-  "title_on_page": "Daiku no Gen San Hammerin' Harry Ghost Building Company Game Boy GB mit Box getestetWird in neuem Fenster oder Tab geöffnet"
- },
  "3edf76f8ecc368e9d670fdbf35cdbb7811ce3778": {
   "checked": {
    "date": "2026-12-16",
@@ -111518,10 +111375,6 @@
   "searched_serial": "DMG-ADHE-USA",
   "source": "mercari-search",
   "title_on_page": "Dragonheart for Nintendo Gameboy"
- },
- "3eff44dfcf2311827e63169d32767b46c470d448": {
-  "file": "images (1).jpeg",
-  "source": "google"
  },
  "3f014aec1e1e44a38df21446b8d3f0911101d0c8": {
   "file": "$_57 (3).png",
@@ -116413,10 +116266,6 @@
   "searched_serial": "DMG-F1-GPS",
   "source": "ebay-search",
   "title_on_page": "F-1 Race | F1 Game Boy Spiel Modul | Nintendo Gameboy Classic | GUT"
- },
- "41bec90193702485e52ccb4abd0a070e6964bbee": {
-  "file": "m91007487183_1.jpg",
-  "source": "google"
  },
  "41c5c0dd21c4a5ed2314aec24f68bc1a5ded0b03": {
   "file": "otakaraou/agb/AGB-A9LJ-JPN_2.jpg",
@@ -123292,10 +123141,6 @@
  },
  "45962bd74790024cb22b5ab2805081a315e8e5ca": {
   "file": "image_dba3fe97-a270-460a-8a81-2f5e7f9e0a64.avif",
-  "source": "google"
- },
- "4597dc4913ce83431467a3615396b3590121165b": {
-  "file": "il_fullxfull.7005570105_2xx2.jpg",
   "source": "google"
  },
  "4598226f54598ec40af24cfd0089067b26986898": {
@@ -131418,16 +131263,6 @@
   "source": "ebay-search",
   "title_on_page": "Nintendo Game Boy Advance GBA 3 Game Animal Pet Lot Dogz 2 Petz Vet Paws ClawsOpens in a new window or tab"
  },
- "4a32a91feccbff80389c51bf8c1ccb16fbdf4abe": {
-  "fetched": "2026-11-18",
-  "file": "retro-game-collector-heaven-7b1cab977d.jpg",
-  "image_url": "https://retrogamecollectorheaven.de/images/large/newstuffApril28_2020_107_LRG.jpg",
-  "page_url": "https://retrogamecollectorheaven.de/index.php?main_page=product_info&cPath=210_4_18&products_id=54198",
-  "shop": "Retro Game Collector Heaven",
-  "source": "shop-retro-game-collector-heaven",
-  "system": "GB",
-  "title_on_page": "GB Yoshi's Cookie JPN"
- },
  "4a34f6a6cef047ad0c961b7c93e9a4326295c776": {
   "collection": "game-boy-color-games",
   "file": "retroraven/cgb/CGB-ARNE-USA_2.jpg",
@@ -135773,17 +135608,6 @@
   "source": "shop-el-rincon-del-retro",
   "system": "GB+GBC+GBA",
   "title_on_page": "DEADLY SKIES GAMEBOY ADVANCE"
- },
- "4c9132f5ee8a403fd7eae7fc503deb851bc49dbc": {
-  "fetched": "2026-11-11",
-  "file": "ebay-327449837150.jpg",
-  "image_url": "https://i.ebayimg.com/images/g/y7MAAeSwdpBq81NN/s-l1600.jpg",
-  "page_url": "https://www.ebay.com/itm/327449837150",
-  "query": "Alex Rider Stormbreaker GBA PAL cartridge",
-  "searched_release": "AGB-BAWX",
-  "searched_serial": "AGB-BAWX-EUR",
-  "source": "ebay-search",
-  "title_on_page": "New ListingGBA - Alex Rider Stormbreaker (Loose)"
  },
  "4c92e7e27cb2c75320e69a16b18dc7012a46d2c1": {
   "category": 300201,
@@ -144780,17 +144604,6 @@
   "title_on_page": "ドカポン?! ミレニアムクエスト　※GH-22126",
   "via": "https://www.jauce.com/auction/e1220455271"
  },
- "51f0958682bd80322a710a863f0c294bf237acff": {
-  "fetched": "2026-11-11",
-  "file": "ebay-285780559809.jpg",
-  "image_url": "https://i.ebayimg.com/images/g/QGkAAOSwlh1l~yxT/s-l1600.jpg",
-  "page_url": "https://www.ebay.com/itm/285780559809",
-  "query": "Alex Rider Stormbreaker GBA PAL cartridge",
-  "searched_release": "AGB-BAWX",
-  "searched_serial": "AGB-BAWX-EUR",
-  "source": "ebay-search",
-  "title_on_page": "Alex Rider Stormbreaker-Gameboy Advance"
- },
  "51f20922da0a57352b674ba2b7026a455406598f": {
   "fetched": "2026-11-26",
   "file": "ebay-365670882716.jpg",
@@ -146762,16 +146575,6 @@
   "source": "unrecorded",
   "title_on_page": "Bomberman Tournament - Nintendo Game Boy Advance GBA - TESTED!"
  },
- "532b4f75692056e68503b790acbc9ebb38f1ab92": {
-  "fetched": "2026-11-18",
-  "file": "retro-nintendo-kopen-05115e5a37.jpg",
-  "image_url": "https://www.retronintendokaufen.de/Files/2/40000/40305/ProductPhotos/Source/460061675.jpg",
-  "page_url": "https://www.retronintendokopen.nl/gameboy/games/gameboy-advance-gba/sonic-battle",
-  "shop": "Retro Nintendo Kopen",
-  "source": "shop-retro-nintendo-kopen",
-  "system": "GBA",
-  "title_on_page": "Sonic Battle"
- },
  "532e794c5cb49a2555a7d176bbae7042e1366fa1": {
   "fetched": "2026-11-10",
   "file": "ebay-306676761945.jpg",
@@ -147447,15 +147250,6 @@
   "source": "otakaraou",
   "title_on_page": "トイロボフォース ゲームボーイアドバンスソフト"
  },
- "53a0d4db90a9b6909dd53631241286658cb93321": {
-  "category": 300306,
-  "fetched": "2026-11-17",
-  "file": "tradera-759320201.jpg",
-  "image_url": "https://img.tradera.net/images/109/666930109_252a6aea-fa7d-414f-90d9-20cd7018159b.jpg",
-  "page_url": "https://www.tradera.com/item/300306/759320201/alex-rider-stormbreaker-game-boy-advance",
-  "source": "tradera-category",
-  "title_on_page": "Alex Rider: Stormbreaker - Game Boy Advance"
- },
  "53a1b5c2b16a2631882214f557851ed70932043b": {
   "checked": {
    "date": "2026-12-14",
@@ -147694,29 +147488,6 @@
   "searched_serial": "DMG-VN-UKV",
   "source": "ebay-search",
   "title_on_page": "Battletoads / Double Dragon (Nintendo Game Boy, DMG-VN-USA) – Cartridge Only"
- },
- "53c43874a024b62801eaa067e37a3f8142084969": {
-  "checked": {
-   "date": "2026-12-04",
-   "serials": [
-    "DMG-AZMP-EUR"
-   ]
-  },
-  "fetched": "2026-12-04",
-  "file": "ebay-407372250647-3.jpg",
-  "image_url": "https://i.ebayimg.com/images/g/rh8AAeSw6iJq~bJi/s-l1600.jpg",
-  "page_url": "https://www.ebay.com/itm/407372250647",
-  "photo": 3,
-  "photos": 3,
-  "query": "Montezuma's Return Game Boy PAL",
-  "searched_release": "DMG-AMTP",
-  "searched_serial": "DMG-AMTP-EUR",
-  "source": "ebay-search",
-  "title_on_page": "Montezuma's Return | Nintendo Game Boy | Gameboy | Nur ModulWird in neuem Fenster oder Tab geöffnet"
- },
- "53c47795c257f4821b24ebbd5391826f9cc6d668": {
-  "file": "m81322275649_2.jpg",
-  "source": "google"
  },
  "53c6feb47655e23e0048c4030b30853a9ba3928e": {
   "fetched": "2026-11-18",
@@ -149289,17 +149060,6 @@
   "source": "shop-retro-nintendo-kopen",
   "system": "GBA",
   "title_on_page": "Simpsons Road Rage"
- },
- "54ade7242d98728009ea75486fa79e975e031521": {
-  "fetched": "2026-11-13",
-  "file": "ebay-177953988674.jpg",
-  "image_url": "https://i.ebayimg.com/images/g/gyAAAeSwkshps1Kp/s-l1600.jpg",
-  "page_url": "https://www.ebay.com/itm/177953988674",
-  "query": "College Slam Game Boy cartridge",
-  "searched_release": "DMG-ANYE",
-  "searched_serial": "DMG-ANYE-USA",
-  "source": "ebay-search",
-  "title_on_page": "College Slam (Nintendo Game Boy, 1996) Tested Working"
  },
  "54ae29e6b2e312ffbef85bbdcec9e6953edd8875": {
   "fetched": "2026-11-29",
@@ -154216,17 +153976,6 @@
   "source": "ebay-search",
   "title_on_page": "Tiny Toon Adventures: Wacky Sports (Nintendo Game Boy, 1994) Cartridge Only!Opens in a new window or tab"
  },
- "5782ad8f2438e3e1f455e65fe341316d430f1a7d": {
-  "fetched": "2026-11-10",
-  "file": "ebay-257842289265.jpg",
-  "image_url": "https://i.ebayimg.com/images/g/EzUAAeSw2U5q8Liy/s-l1600.jpg",
-  "page_url": "https://www.ebay.com/itm/257842289265",
-  "query": "Sonic Advance GBA PAL cartridge",
-  "searched_release": "AGB-ASOP",
-  "searched_serial": "AGB-ASOP-EUR",
-  "source": "ebay-search",
-  "title_on_page": "Sonic Battle Nintendo Game Boy Advance GBA PAL Cartridge Only Authentic"
- },
  "57846b025689521ee5873186999c75831ad5d991": {
   "category": 300201,
   "fetched": "2026-11-17",
@@ -155102,18 +154851,6 @@
   "source": "tradera-category",
   "title_on_page": "Army Men: Operation Green til Game Boy Advance"
  },
- "581bbb01fa7f7010bb288e67d9d869c1b0aa3818": {
-  "fetched": "2026-11-11",
-  "file": "yahoo-r339378645.jpg",
-  "image_url": "https://auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0508/users/0d93233509ab369c4aa7db26264e9de272a984f5/i-img1200x900-15649427608uu0uj536611.jpg",
-  "page_url": "https://page.auctions.yahoo.co.jp/jp/auction/r339378645",
-  "query": "甲子園ポケット ゲームボーイ",
-  "searched_release": "DMG-AKSJ",
-  "searched_serial": "DMG-AKSJ-JPN",
-  "source": "jauce-search",
-  "title_on_page": "甲子園ポケット　（中古商品）　同梱可能です",
-  "via": "https://www.jauce.com/auction/r339378645"
- },
  "581c5c38ce3d51bd16b742d90fd5facf7f75ef11": {
   "file": "61HpDzpBTUL.jpg",
   "source": "google"
@@ -155971,10 +155708,6 @@
   "searched_serial": "DMG-AJHJ-JPN",
   "source": "mercari-jp-search",
   "title_on_page": "GBゲームボーイGOGOヒッチハイク"
- },
- "58a70cd12b85565e96f070c43901f350d56546a7": {
-  "file": "s-l1200 (5).jpg",
-  "source": "google"
  },
  "58a8b65159a5f57d6da106f80a7357ab24cc3a4c": {
   "fetched": "2026-11-22",
@@ -157036,25 +156769,6 @@
   "searched_serial": "AGB-B3MJ-JPN",
   "source": "mercari-jp-search",
   "title_on_page": "【GBA】マーメイドメロディー ぴちぴちピッチ ぴちぴちっとライブスタート！"
- },
- "59292409bd99b295db06075f0346e4a5e979df92": {
-  "checked": {
-   "date": "2026-12-02",
-   "serials": [
-    "DMG-DIJ"
-   ]
-  },
-  "fetched": "2026-12-02",
-  "file": "ebay-377614011255-10.jpg",
-  "image_url": "https://i.ebayimg.com/images/g/jCUAAeSwGV1q5~DN/s-l1600.jpg",
-  "page_url": "https://www.ebay.com/itm/377614011255",
-  "photo": 10,
-  "photos": 17,
-  "query": "Hammerin Harry: Ghost Building Company Game Boy PAL",
-  "searched_release": "DMG-DI",
-  "searched_serial": "DMG-DI-FRG",
-  "source": "ebay-search",
-  "title_on_page": "Hammerin Harry Daiku no Gen-san Ghost Building Company Game Boy Irem OVP B4392Wird in neuem Fenster oder Tab geöffnet"
  },
  "592945c016cd4a8e10588ba2b6aa5f7045d03a10": {
   "fetched": "2026-11-18",
@@ -160434,10 +160148,6 @@
   "page_url": "https://www.tradera.com/item/300201/743223591/fortified-zone-nintendo-game-boy-original",
   "source": "tradera-category",
   "title_on_page": "Fortified Zone – Nintendo Game Boy – Original"
- },
- "5b15a4f7ecadd2dd1cce881919571c119a84fcca": {
-  "file": "m44498231615_18.jpg",
-  "source": "google"
  },
  "5b1c6996905eca7ae744d2724fdcb7b9ba14100a": {
   "category": 300306,
@@ -168190,23 +167900,6 @@
   "source": "otakaraou",
   "title_on_page": "ファミコンミニ06 パックマン ゲームボーイアドバンスソフト"
  },
- "5f964b61dec144978abe4b41baa79285f36289e8": {
-  "checked": {
-   "date": "2026-12-04",
-   "serials": [
-    "DMG-AZMP-EUR"
-   ]
-  },
-  "fetched": "2026-12-04",
-  "file": "ebay-188426113354.jpg",
-  "image_url": "https://i.ebayimg.com/images/g/YWkAAeSwEPFqFXwr/s-l1600.jpg",
-  "page_url": "https://www.ebay.com/itm/188426113354",
-  "query": "Montezuma's Return Game Boy PAL",
-  "searched_release": "DMG-AMTP",
-  "searched_serial": "DMG-AMTP-EUR",
-  "source": "ebay-search",
-  "title_on_page": "GBC - Montezuma´s Return für Nintendo GameBoy ColorWird in neuem Fenster oder Tab geöffnet"
- },
  "5f99b9945f5bdf0b3ec3dfb5eb29fa76bb60e975": {
   "category": 300306,
   "fetched": "2026-11-17",
@@ -170523,25 +170216,6 @@
   "searched_serial": "CGB-BLAE-USA",
   "source": "ebay-search",
   "title_on_page": "Looney Tunes Marvin Strikes Back Nintendo Gameboy Color"
- },
- "60e3d2472c7ab1b8fefc4f71df6c92bdcb5b5b22": {
-  "checked": {
-   "date": "2026-12-15",
-   "serials": [
-    "AGB-BKMP-EUR"
-   ]
-  },
-  "fetched": "2026-12-15",
-  "file": "ebay-287742016900-9.jpg",
-  "image_url": "https://i.ebayimg.com/images/g/93oAAeSwxSJq~1D~/s-l1600.jpg",
-  "page_url": "https://www.ebay.com/itm/287742016900",
-  "photo": 9,
-  "photos": 10,
-  "query": "Kim Possible GBA Japan",
-  "searched_release": "AGB-BKMJ",
-  "searched_serial": "AGB-BKMJ-JPN",
-  "source": "ebay-search",
-  "title_on_page": "Kim Possible Drakken's Demise GBA Modul Nintendo GameBoy Advance | NEUWERTIG"
  },
  "60e4737303e2e282585e326279ae123f91c6f301": {
   "category": 300201,
@@ -177787,15 +177461,6 @@
   "source": "mercari-search",
   "title_on_page": "Nintendo Game Boy Madden 97 NFL Video Game Cartridge DMG-A7ME-USA Retro 90s"
  },
- "64e748eee0aeac52e3d6567df28b526eb96b3194": {
-  "category": 300306,
-  "fetched": "2026-11-17",
-  "file": "tradera-744144495.jpg",
-  "image_url": "https://img.tradera.net/images/247/655101247_783b2e3f-416d-4d38-a158-e12fc90c6e54.jpg",
-  "page_url": "https://www.tradera.com/item/300306/744144495/sonic-battle-game-boy-advance",
-  "source": "tradera-category",
-  "title_on_page": "Sonic Battle Game Boy Advance"
- },
  "64e757dbf8ba6c654be053398e85e94e5dfc220e": {
   "checked": {
    "date": "2026-12-19",
@@ -178509,24 +178174,6 @@
   "searched_serial": "AGB-AGXP",
   "source": "mercari-search",
   "title_on_page": "Guilty Gear X Advance Edition for Gameboy Advance"
- },
- "65561a3738ffa4c71a8fb4b4a6e99cca74d78db6": {
-  "checked": {
-   "date": "2026-12-10",
-   "serials": [
-    "AGB-AKCE-USA"
-   ]
-  },
-  "fetched": "2026-12-10",
-  "file": "mercari-m89798377588.jpg",
-  "image_url": "https://u-mercari-images.mercdn.net/photos/m89798377588_1.jpg",
-  "page_url": "https://www.mercari.com/us/item/m89798377588/",
-  "photo": 1,
-  "query": "Konami Collector's Series: Arcade Classics GBA PAL",
-  "searched_release": "AGB-AKCP",
-  "searched_serial": "AGB-AKCP-EUR",
-  "source": "mercari-search",
-  "title_on_page": "Game Boy Advance GBA Arcade Advanced Konami Collector's Series Cartridge Works"
  },
  "655839ca2f4e2b7fe8fe63729ea39580e2e1c6dd": {
   "checked": {
@@ -179895,25 +179542,6 @@
   "searched_serial": "CGB-ASNE-USA",
   "source": "tradera-category",
   "title_on_page": "The Smurfs' Nightmare - Nintendo Game Boy Color"
- },
- "66433a639bc4dd435e1d8e8aa18ea7f1340fa195": {
-  "checked": {
-   "date": "2026-12-04",
-   "serials": [
-    "DMG-AZMP-EUR"
-   ]
-  },
-  "fetched": "2026-12-04",
-  "file": "ebay-407372250647.jpg",
-  "image_url": "https://i.ebayimg.com/images/g/rt4AAeSwy2dq~bJi/s-l1600.jpg",
-  "page_url": "https://www.ebay.com/itm/407372250647",
-  "photo": 1,
-  "photos": 3,
-  "query": "Montezuma's Return Game Boy PAL",
-  "searched_release": "DMG-AMTP",
-  "searched_serial": "DMG-AMTP-EUR",
-  "source": "ebay-search",
-  "title_on_page": "Montezuma's Return | Nintendo Game Boy | Gameboy | Nur ModulWird in neuem Fenster oder Tab geöffnet"
  },
  "66435be55935e34764967db766b0f1ad11d1d0bc": {
   "checked": {
@@ -185712,24 +185340,6 @@
   "searched_serial": "AGB-AVZE-USA",
   "source": "ebay-search",
   "title_on_page": "Super Bubble Pop (Nintendo Game Boy Advance, 2002) Authentic GBA Cart + Case EXOpens in a new window or tab"
- },
- "699fa94097a54903c80a60595f2e6fc4af5dc18a": {
-  "checked": {
-   "date": "2026-12-14",
-   "serials": [
-    "AGB-AKCE-USA"
-   ]
-  },
-  "fetched": "2026-12-14",
-  "file": "mercari-m96533335096-4.jpg",
-  "image_url": "https://u-mercari-images.mercdn.net/photos/m96533335096_4.jpg",
-  "page_url": "https://www.mercari.com/us/item/m96533335096/",
-  "photo": 4,
-  "query": "Kim Possible GBA Japan",
-  "searched_release": "AGB-BKMJ",
-  "searched_serial": "AGB-BKMJ-JPN",
-  "source": "mercari-search",
-  "title_on_page": "Spongebob namco museum advanced arcade pacman Kim possible Britney dancebeat gba"
  },
  "69a18c33094202192d8beaba7bed12ff7e4fd385": {
   "category": 300306,
@@ -194918,17 +194528,6 @@
   "source": "ebay-search",
   "title_on_page": "Nicktoons Collection Vol. 1 & 2 (Game Boy Advance Video) NTSC-U/COpens in a new window or tab"
  },
- "6e96884a9489242b8e9ef4c0b704b8b126405625": {
-  "fetched": "2026-11-13",
-  "file": "ebay-206651244315.jpg",
-  "image_url": "https://i.ebayimg.com/images/g/T3sAAeSwLQJq14f4/s-l1600.jpg",
-  "page_url": "https://www.ebay.com/itm/206651244315",
-  "query": "College Slam Game Boy cartridge",
-  "searched_release": "DMG-ANYE",
-  "searched_serial": "DMG-ANYE-USA",
-  "source": "ebay-search",
-  "title_on_page": "College Slam (Nintendo Game Boy, 1996) Authentic Cartridge Only Tested"
- },
  "6e97716615e8a95acf2b53e7ad096c38f6793710": {
   "fetched": "2026-11-29",
   "file": "lens-AGB-AICJ-JPN-dave-19.jpg",
@@ -198018,17 +197617,6 @@
   "searched_serial": "AGB-BIJE-USA",
   "source": "unrecorded",
   "title_on_page": "Sonic The Hedgehog Genesis (Nintendo Gameboy Advance GBA) Video Game Cart Only"
- },
- "7099bd1b4cb5a035dfc7513b34b47f74b33557d0": {
-  "fetched": "2026-11-22",
-  "file": "ebay-377600289684.jpg",
-  "image_url": "https://i.ebayimg.com/images/g/VeUAAeSwRb5q4C3m/s-l1600.jpg",
-  "page_url": "https://www.ebay.com/itm/377600289684",
-  "query": "Outburst Game Boy Japan cartridge",
-  "searched_release": "DMG-OBJ",
-  "searched_serial": "DMG-OBJ-JPN",
-  "source": "ebay-search",
-  "title_on_page": "GB Outburst Game Boy Nintendo Tested Cartridge Only Japan Import"
  },
  "709a2a181b4395de1937858b7609e3dc5e48379c": {
   "fetched": "2026-11-18",
@@ -205324,65 +204912,6 @@
   "title_on_page": "GB ゲームボーイ 星のカービィ2 ソフトのみ 起動確認済",
   "via": "https://www.jauce.com/auction/l1247282202"
  },
- "74acf5595fdf8c2e4957eff6e8d92a84cb2e27c6": {
-  "also": [
-   {
-    "checked": {
-     "date": "2026-12-17",
-     "serials": [
-      "AGB-BVDJ-JPN"
-     ]
-    },
-    "fetched": "2026-12-17",
-    "file": "ebay-860192853591-3.jpg",
-    "image_url": "https://i.ebayimg.com/images/g/r84AAeSwHsRrDoCe/s-l1600.jpg",
-    "page_url": "https://www.ebay.com/itm/860192853591",
-    "photo": 3,
-    "photos": 4,
-    "query": "bit Generations: Boundish GBA Japan",
-    "searched_release": "AGB-BVDJ",
-    "searched_serial": "AGB-BVDJ-JPN",
-    "source": "ebay-search",
-    "title_on_page": "Boundish Bit Generations Game Boy Advance GBA Japan Import Cartridge"
-   },
-   {
-    "checked": {
-     "date": "2026-12-17",
-     "serials": [
-      "AGB-BVDJ-JPN"
-     ]
-    },
-    "fetched": "2026-12-17",
-    "file": "ebay-880047089014-3.jpg",
-    "image_url": "https://i.ebayimg.com/images/g/2CUAAeSw3rBq3NhH/s-l1600.jpg",
-    "page_url": "https://www.ebay.com/itm/880047089014",
-    "photo": 3,
-    "photos": 4,
-    "query": "bit Generations: Boundish GBA Japan",
-    "searched_release": "AGB-BVDJ",
-    "searched_serial": "AGB-BVDJ-JPN",
-    "source": "ebay-search",
-    "title_on_page": "Boundish Bit Generations Game Boy Advance Nintendo Cartridge AGB-P-BVDJ NTSC-J"
-   }
-  ],
-  "checked": {
-   "date": "2026-12-17",
-   "serials": [
-    "AGB-BVDJ-JPN"
-   ]
-  },
-  "fetched": "2026-12-17",
-  "file": "ebay-137878964719-3.jpg",
-  "image_url": "https://i.ebayimg.com/images/g/TjQAAeSwmJNq4GoL/s-l1600.jpg",
-  "page_url": "https://www.ebay.com/itm/137878964719",
-  "photo": 3,
-  "photos": 4,
-  "query": "bit Generations: Boundish GBA Japan",
-  "searched_release": "AGB-BVDJ",
-  "searched_serial": "AGB-BVDJ-JPN",
-  "source": "ebay-search",
-  "title_on_page": "Nintendo BOUNDISH Bit Generations AGB-P-BVDJ Game Boy Advance GBA Videospiel"
- },
  "74b262655ae1516b4d97b613887012614c3bf317": {
   "file": "s-l1600 (8).webp",
   "source": "ebay-orevi-store"
@@ -209063,25 +208592,6 @@
   "original_sha1": "19099ef278d6e636fb44960aed9b0a47d08d515f",
   "serial_on_label": "DMG-HXJ",
   "source": "ebay-elrocinante"
- },
- "7703894c1a1cf0ddca5dab41b5d9164c21649a5a": {
-  "checked": {
-   "date": "2026-12-19",
-   "serials": [
-    "AGB-BVDJ-JPN"
-   ]
-  },
-  "fetched": "2026-12-19",
-  "file": "yflea-z605485172-1.jpg",
-  "image_url": "https://cdnyauction.buyee.jp/image/dr000/auc0205/users/49b4a21d68a7522b8674a742660d886da54a54da/i-img1200x1200-1778114457479j529ks.jpg",
-  "page_url": "https://paypayfleamarket.yahoo.co.jp/item/z605485172",
-  "photo": 1,
-  "photos": 8,
-  "query": "BOUNDISH ゲームボーイアドバンス",
-  "searched_release": "AGB-BVDJ",
-  "searched_serial": "AGB-BVDJ-JPN",
-  "source": "yahoo-flea-search",
-  "title_on_page": "BOUNDISH バウンディッシュ bit Generations"
  },
  "7704717f0d9d49dbea65480e96923b84968e9936": {
   "checked": {
@@ -222157,23 +221667,6 @@
   "system": "GBA",
   "title_on_page": "TEXAS HOLD EM POKER"
  },
- "7dec04dd8553b08543065a8e104d9f4c3be83e47": {
-  "checked": {
-   "date": "2026-12-15",
-   "serials": [
-    "AGB-ANCE-USA"
-   ]
-  },
-  "fetched": "2026-12-15",
-  "file": "ebay-128092075429.jpg",
-  "image_url": "https://i.ebayimg.com/images/g/S~kAAeSwAMdqsepI/s-l1600.jpg",
-  "page_url": "https://www.ebay.com/itm/128092075429",
-  "query": "ZooCube GBA cartridge",
-  "searched_release": "AGB-ANCE",
-  "searched_serial": "AGB-ANCE-USA",
-  "source": "ebay-search",
-  "title_on_page": "ZooCube (Nintendo Game Boy Advance, 2002) tested works"
- },
  "7dec873a4302b1f626134a67c4b97e1c782b6da9": {
   "checked": {
    "date": "2026-12-01",
@@ -223069,25 +222562,6 @@
   "site": "www.retronintendostore.com",
   "source": "retronintendostore",
   "title_on_page": "Pokemon Blue  - Budget"
- },
- "7e5fe6634c0e4fd66f5a10d1cf2c4e2baa60b46e": {
-  "checked": {
-   "date": "2026-12-20",
-   "serials": [
-    "AGB-BYUJ-JPN"
-   ]
-  },
-  "fetched": "2026-12-20",
-  "file": "yflea-z745933174-3.jpg",
-  "image_url": "https://cdnyauction.buyee.jp/image/dr000/auc0212/users/bacd343a7c4cea11a04108b03569829fa0b05da4/i-img1200x1181-1797078301507m35f6h.jpg",
-  "page_url": "https://paypayfleamarket.yahoo.co.jp/item/z745933174",
-  "photo": 3,
-  "photos": 11,
-  "query": "ユグドラ・ユニオン ゲームボーイアドバンス",
-  "searched_release": "AGB-BYUJ",
-  "searched_serial": "AGB-BYUJ-JPN",
-  "source": "yahoo-flea-search",
-  "title_on_page": "ゲームボーイアドバンスソフト3本セット ユグドラ・ユニオン 黒ひげのゴルフしようよ ウイニングポストforゲームボーイアドバンス"
  },
  "7e60f9513b6a07d5c2555cf8427772e2f3a41058": {
   "fetched": "2026-11-11",
@@ -239001,24 +238475,6 @@
   "source": "huuto-category",
   "title_on_page": "GBA Fire Emblem The Sacred Stones"
  },
- "870e22928cc409f448aa145c5c65813ae5adc3c4": {
-  "checked": {
-   "date": "2026-12-06",
-   "serials": [
-    "DMG-YOJ"
-   ]
-  },
-  "fetched": "2026-12-06",
-  "file": "mercari-m55745119469.jpg",
-  "image_url": "https://u-mercari-images.mercdn.net/photos/m55745119469_1.jpg",
-  "page_url": "https://www.mercari.com/us/item/m55745119469/",
-  "photo": 1,
-  "query": "Yoshi’s Cookie Game Boy PAL",
-  "searched_release": "DMG-CI",
-  "searched_serial": "DMG-CI-AUS",
-  "source": "mercari-search",
-  "title_on_page": "Yoshi & Yoshi's Cookie Game Bundle Lot - Nintendo Game Boy GB - Japan Import"
- },
  "87128b28f2c4b6b144330fb855d9e8a9df31dab0": {
   "checked": {
    "date": "2026-12-02",
@@ -243731,15 +243187,6 @@
   "searched_serial": "DMG-S2-USA",
   "source": "ricardo-category",
   "title_on_page": "The Final Fantasy Legend inkl. Spielanleitung Game Boy"
- },
- "89e592356c19379b2f860717b55ed6d8c1503241": {
-  "category": 300306,
-  "fetched": "2026-11-17",
-  "file": "tradera-755609581.jpg",
-  "image_url": "https://img.tradera.net/images/672/655940672_3641b44c-6047-4e36-9197-87b648ba9cd2.jpg",
-  "page_url": "https://www.tradera.com/item/300306/755609581/alex-rider-stormbreaker-gameboy",
-  "source": "tradera-category",
-  "title_on_page": "Alex Rider Stormbreaker - Gameboy"
  },
  "89e6215ba8483417d27c6a8aa6b279757aefec4a": {
   "checked": {
@@ -251255,21 +250702,6 @@
   "original_sha1": "e7dde29396b4b12a811bc5e5523dc486e23d7ac0",
   "serial_on_label": "DMG-RA-USA",
   "source": "jnlgame"
- },
- "8e4fba5e2c3e64548e8c8fd92413f6acc4af42fe": {
-  "category": "Muut pelit",
-  "checked": {
-   "date": "2026-12-02",
-   "serials": [
-    "DMG-CIJ"
-   ]
-  },
-  "fetched": "2026-12-01",
-  "file": "huuto-655031518.jpg",
-  "image_url": "https://images.huuto.net/v1/75b3/a0332b8f07fd9d7be3321985caa/579048383-orig.jpg",
-  "page_url": "https://www.huuto.net/kohteet/yoshis-cookie-gameboy-l/655031518",
-  "source": "huuto-category",
-  "title_on_page": "Yoshi's Cookie (GameBoy), L"
  },
  "8e54f782b04de9b85a76a9f2c107da7950739212": {
   "category": 300201,
@@ -270016,25 +269448,6 @@
   "source": "ebay-search",
   "title_on_page": "Trip World + Hülle - Nintendo Gameboy Classic Spiel - Sunsoft - PAL - NOE"
  },
- "9941545800595d21a07bf1b463e99f35298477f5": {
-  "checked": {
-   "date": "2026-12-20",
-   "serials": [
-    "AGB-BYUJ-JPN"
-   ]
-  },
-  "fetched": "2026-12-20",
-  "file": "yflea-z694276202-1.jpg",
-  "image_url": "https://cdnyauction.buyee.jp/image/dr000/auc0209/users/ba05d18659a682a7fd21c3bd9cb9c4707ecc923b/i-img1200x697-1790632077415hiqech.jpg",
-  "page_url": "https://paypayfleamarket.yahoo.co.jp/item/z694276202",
-  "photo": 1,
-  "photos": 2,
-  "query": "ユグドラ・ユニオン ゲームボーイアドバンス",
-  "searched_release": "AGB-BYUJ",
-  "searched_serial": "AGB-BYUJ-JPN",
-  "source": "yahoo-flea-search",
-  "title_on_page": "ゲームボーイアドバンス ユグドラユニオン"
- },
  "99450efe65961604eddb9c684a6cf27ce72efd15": {
   "file": "gbhwdb/cgb/CGB-BECP-EUR.jpg",
   "image_url": "https://gbhwdb.gekkio.fi/static/CGB-BECP-0/ikk5-1_01_front.jpg",
@@ -275562,10 +274975,6 @@
   "site": "www.retronintendostore.com",
   "source": "retronintendostore",
   "title_on_page": "720"
- },
- "9c7a9e5657ee5461d5da018f812e13e63162ab3f": {
-  "file": "images (3).jpeg",
-  "source": "google"
  },
  "9c7ab5a460d0636cee797452fc2d751f17cf6520": {
   "checked": {
@@ -281881,15 +281290,6 @@
   "source": "ricardo-category",
   "title_on_page": "Road Rash GAMEBOY"
  },
- "a009af7d1aabf632a775021624a064ba67c9700a": {
-  "category": 300201,
-  "fetched": "2026-11-17",
-  "file": "tradera-757738654.jpg",
-  "image_url": "https://img.tradera.net/images/303/665705303_0695e2ac-d041-49fb-b2b3-3aac35564cd8.jpg",
-  "page_url": "https://www.tradera.com/item/300201/757738654/outburst-raging-fighter-till-game-boy",
-  "source": "tradera-category",
-  "title_on_page": "Outburst / Raging Fighter till Game Boy"
- },
  "a00acdb9067c464a4d6ab2ae165ddc4bbbf64670": {
   "fetched": "2026-11-22",
   "file": "ebay-880101072967.jpg",
@@ -282513,10 +281913,6 @@
  },
  "a06d84db8e51a6657c7ae77d50f505675eab1afd": {
   "file": "images (9).jpeg",
-  "source": "google"
- },
- "a06de94b069c5f468df4c23748a8691fa4f462db": {
-  "file": "m45361179289_1.jpg",
   "source": "google"
  },
  "a06fc4d70c11c0937caf9fc753df0f9cfabb774a": {
@@ -286455,24 +285851,6 @@
   "searched_serial": "DMG-TR-ASI",
   "source": "olx-search",
   "title_on_page": "Tetris - Nintendo Game Boy + Hugo 2"
- },
- "a27631e27ce6d5a83526fc28fb3c166777f26c92": {
-  "checked": {
-   "date": "2026-12-12",
-   "serials": [
-    "CGB-AZCE-USA"
-   ]
-  },
-  "fetched": "2026-12-12",
-  "file": "mercari-m76647787387.jpg",
-  "image_url": "https://u-mercari-images.mercdn.net/photos/m76647787387_1.jpg",
-  "page_url": "https://www.mercari.com/us/item/m76647787387/",
-  "photo": 1,
-  "query": "Catz Game Boy Color PAL",
-  "searched_release": "CGB-AZCP",
-  "searched_serial": "CGB-AZCP-EUR",
-  "source": "mercari-search",
-  "title_on_page": "Catz Nintendo Gameboy Color game"
  },
  "a2785963d1f3f50425b7a01ba175f20c2932e0eb": {
   "checked": {
@@ -298784,13 +298162,6 @@
   "source": "mercari-search",
   "title_on_page": "Wario Blast for Nintendo Gameboy"
  },
- "a9b8b2a64f9b850e31fb8634da6cc9c3d95ff35d": {
-  "file": "ebay-hitjapan/dmg/DMG-OBJ_2.jpg",
-  "original_name": "s-l1600 (64).webp",
-  "original_sha1": "216562f23a5ae2e4d8cd6aa0a5c5c77819b9dfce",
-  "serial_on_label": "DMG-OBJ",
-  "source": "ebay-hitjapan"
- },
  "a9bbc5cf4cd4c11253c83ac3ec2425c3d764b74a": {
   "category": 1001332,
   "fetched": "2026-11-26",
@@ -299820,10 +299191,6 @@
   "searched_serial": "DMG-AV2P-EUR",
   "source": "ebay-search",
   "title_on_page": "Gameboy Space Station Silicon Valley Spiel nur Cartridge DMG-AV2P-EUR"
- },
- "aa3b38f2414bdab82131cffbf459060c7520e4be": {
-  "file": "71zyyPBgoAL.jpg",
-  "source": "google"
  },
  "aa3be1d38c87e6cc3038b4be03b2b80e1169d3cb": {
   "also": [
@@ -312981,17 +312348,6 @@
   "title_on_page": "GB ゲームボーイ カエルの為に鐘は鳴る ソフトのみ 起動確認済",
   "via": "https://www.jauce.com/auction/o1250363024"
  },
- "b1e0bed167a999b91827bdc9928ef995a0b0928d": {
-  "fetched": "2026-11-09",
-  "file": "ebay-206684443097.jpg",
-  "image_url": "https://i.ebayimg.com/images/g/awkAAeSw2yZq4hTr/s-l1600.jpg",
-  "page_url": "https://www.ebay.com/itm/206684443097",
-  "query": "Sonic Advance 2 GBA cartridge",
-  "searched_release": "AGB-A2NE",
-  "searched_serial": "AGB-A2NE-USA",
-  "source": "unrecorded",
-  "title_on_page": "Sonic Advance 2 Game Boy Advance Game Only Tested Authentic"
- },
  "b1e0d97be3abf3823d331db799b11fd93e7e1528": {
   "fetched": "2026-11-18",
   "file": "2-hg-bb3b0635e3.jpg",
@@ -314514,13 +313870,6 @@
   ],
   "source": "google-lens",
   "title_on_page": "Game Boy :: Game Boy Color Games :: Cross Hunter: X Hunter ..."
- },
- "b2c4ea59b197e16a192add0016c74cbc067b62be": {
-  "file": "launchbox-abeezy1388/dmg/DMG-ANYE-USA_2.png",
-  "note": "named by the serial read on it (exact)",
-  "original_name": "College Slam (USA).png",
-  "serial_on_label": "DMG-ANYE-USA",
-  "source": "launchbox-abeezy1388"
  },
  "b2c59b5f20e5c8701b50ff719d0e8ec6ca21397a": {
   "checked": {
@@ -320300,25 +319649,6 @@
   "source": "jauce-search",
   "title_on_page": "Nintendo ニンテンドー ゲームボーイアドバンス用『GET! ボクのムシつかまえて』※ソフトのみ ゲームソフト □UR1465",
   "via": "https://www.jauce.com/auction/u1251412629"
- },
- "b6395dc6a8418f353880c552a42ec15aeba12b44": {
-  "checked": {
-   "date": "2026-12-20",
-   "serials": [
-    "AGB-BYUJ-JPN"
-   ]
-  },
-  "fetched": "2026-12-20",
-  "file": "yflea-z740713240-1.jpg",
-  "image_url": "https://cdnyauction.buyee.jp/image/dr000/auc0212/users/59ce736449c8248ac567628e36465916d0811512/i-img1200x1200-1796525953860sjhfkk.jpg",
-  "page_url": "https://paypayfleamarket.yahoo.co.jp/item/z740713240",
-  "photo": 1,
-  "photos": 2,
-  "query": "ユグドラ・ユニオン ゲームボーイアドバンス",
-  "searched_release": "AGB-BYUJ",
-  "searched_serial": "AGB-BYUJ-JPN",
-  "source": "yahoo-flea-search",
-  "title_on_page": "ゲームボーイアドバンス ユグドラユニオン ソフトのみ GBA"
  },
  "b63d3443f50c93e6d19f8ed8d91b7517c8f9854d": {
   "fetched": "2026-11-12",
@@ -334190,22 +333520,6 @@
   "source": "ebay-search",
   "title_on_page": "Quiz Sekai wa Show by Shoubai!! (Game Boy, 1992) Japanese Import"
  },
- "bd968c30c3c87a17cf1f8a6b21cdeaecd52851e4": {
-  "checked": {
-   "date": "2026-12-02",
-   "serials": [
-    "DMG-WA-USA"
-   ]
-  },
-  "fetched": "2026-12-02",
-  "file": "ricardo-1254598614.jpg",
-  "image_url": "https://img.ricardostatic.ch/images/803a88e8-301c-4cb8-ba6e-6041a28674d3/t_1800x1350/wave-race-fur-gameboy",
-  "page_url": "https://www.ricardo.ch/de/a/wave-race-fuer-gameboy-1254598614/",
-  "photo": 1,
-  "photos": 2,
-  "source": "ricardo-category",
-  "title_on_page": "Wave Race für Gameboy"
- },
  "bd969cee6a23499551a0bead131dc8752410dffb": {
   "file": "google/dmg/DMG-F9-USA_3.jpg",
   "note": "named by the serial read on it (exact)",
@@ -339616,17 +338930,6 @@
   "serial_on_label": "AGB-A83J-JPN",
   "source": "otakaraou",
   "title_on_page": "ハムスター物語3 GBA ゲームボーイアドバンスソフト"
- },
- "c0a019a51ced6647660774a43c393631623e4fad": {
-  "fetched": "2026-11-22",
-  "file": "ebay-403970174681.jpg",
-  "image_url": "https://i.ebayimg.com/images/g/0IEAAOSwsIVjYHCc/s-l1600.jpg",
-  "page_url": "https://www.ebay.com/itm/403970174681",
-  "query": "Outburst Game Boy Japan cartridge",
-  "searched_release": "DMG-OBJ",
-  "searched_serial": "DMG-OBJ-JPN",
-  "source": "ebay-search",
-  "title_on_page": "Japanese Outburst (DMG-OBJ) Gameboy Game Boy GB Cart Only Japan Import US SELLER"
  },
  "c0a260cd3f5bf96e69fa15841e45f06d46d33da4": {
   "fetched": "2026-11-12",
@@ -346304,22 +345607,6 @@
   "source": "ebay-search",
   "title_on_page": "VINTAGE 1990s GAME BOY COMPACT VIDEO GAME SYSTEM LEMMINGS CARTRIDGE GAME PALOpens in a new window or tab"
  },
- "c4203be25cd790647016778261a0441f76ee414e": {
-  "checked": {
-   "date": "2026-12-02",
-   "serials": [
-    "DMG-WA-USA"
-   ]
-  },
-  "fetched": "2026-12-02",
-  "file": "ricardo-1289933742-2.jpg",
-  "image_url": "https://img.ricardostatic.ch/images/cd2f054b-618c-4b7f-a04d-111693cc762a/t_1800x1350/game-boy-spiel-wave-race-modul-hulle-rar",
-  "page_url": "https://www.ricardo.ch/de/a/game-boy-spiel-wave-race-modul-huelle-rar!-1289933742/",
-  "photo": 2,
-  "photos": 2,
-  "source": "ricardo-category",
-  "title_on_page": "Game Boy Spiel: Wave Race, Modul + Hülle, Rar!"
- },
  "c42088435e84100929c04bc1987525ed08ee6c61": {
   "fetched": "2026-11-25",
   "file": "ebay-236805291681.jpg",
@@ -348266,22 +347553,6 @@
   "searched_serial": "AGB-AB4J-JPN",
   "source": "ebay-search",
   "title_on_page": "SUMMON NIGHT CRAFT SWORD MONOGATARI Japan GameBoy Advance GBA"
- },
- "c562e58433041afe5cbc66667f2b3e14d3793aa9": {
-  "checked": {
-   "date": "2026-12-02",
-   "serials": [
-    "DMG-CIJ"
-   ]
-  },
-  "fetched": "2026-12-02",
-  "file": "ricardo-1327315568-2.jpg",
-  "image_url": "https://img.ricardostatic.ch/images/e0526658-f3ea-405e-8a55-9ad0e4fdc49a/t_1800x1350/nintendo-gameboy-gb-mario-yoshi-cookies-japanische-version",
-  "page_url": "https://www.ricardo.ch/de/a/nintendo-gameboy-gb-mario-yoshi-cookies-japanische-version-1327315568/",
-  "photo": 2,
-  "photos": 5,
-  "source": "ricardo-category",
-  "title_on_page": "Nintendo Gameboy GB Mario Yoshi Cookies Japanische Version"
  },
  "c56394772ac5934d8c2bddf52aa720aca4afe0d9": {
   "checked": {
@@ -359947,24 +359218,6 @@
   "source": "ebay-search",
   "title_on_page": "Parasol Stars Rainbow Islands II Nintendo Game Boy DMG-P6-UKV Retro Game"
  },
- "cb8e808dd2f1e58c88e91794a6ca02e6228891d4": {
-  "checked": {
-   "date": "2026-12-06",
-   "serials": [
-    "DMG-CIJ"
-   ]
-  },
-  "fetched": "2026-12-06",
-  "file": "mercari-m55745119469-8.jpg",
-  "image_url": "https://u-mercari-images.mercdn.net/photos/m55745119469_8.jpg",
-  "page_url": "https://www.mercari.com/us/item/m55745119469/",
-  "photo": 8,
-  "query": "Yoshi’s Cookie Game Boy PAL",
-  "searched_release": "DMG-CI",
-  "searched_serial": "DMG-CI-AUS",
-  "source": "mercari-search",
-  "title_on_page": "Yoshi & Yoshi's Cookie Game Bundle Lot - Nintendo Game Boy GB - Japan Import"
- },
  "cb8ecf0b29e9e2d7ed490521930a5a81fff47b6e": {
   "category": 300306,
   "fetched": "2026-11-17",
@@ -361998,17 +361251,6 @@
   "page_url": "https://www.tradera.com/item/300201/742959380/donkey-kong-land-nintendo-game-boy",
   "source": "tradera-category",
   "title_on_page": "Donkey Kong Land - Nintendo Game Boy"
- },
- "ccc850fe440ccb1e0e4c038970ea2516dd754668": {
-  "fetched": "2026-11-22",
-  "file": "ebay-407263995065.jpg",
-  "image_url": "https://i.ebayimg.com/images/g/cmQAAeSwS7Zqk2qh/s-l1600.jpg",
-  "page_url": "https://www.ebay.com/itm/407263995065",
-  "query": "Sports Illustrated for Kids Baseball GBA",
-  "searched_release": "AGB-AKBE",
-  "searched_serial": "AGB-AKBE",
-  "source": "ebay-search",
-  "title_on_page": "Sports Illustrated for Kids Baseball Nintendo GBA Spiel Cartridge Handbuch"
  },
  "ccca7eb2923b286ee501dc78a1f4683485b05386": {
   "also": [
@@ -364163,28 +363405,6 @@
   "original_sha1": "66207956a07a0ad1836a099cc44ffda1d68fea33",
   "serial_on_label": "DMG-QF-USA",
   "source": "jnlgame"
- },
- "cdf1088b7553dcce16369777930cd61425179834": {
-  "checked": {
-   "date": "2026-12-20",
-   "serials": [
-    "DMG-ASRP-EUR"
-   ]
-  },
-  "fetched": "2026-12-20",
-  "file": "google-images-DMG-ASRJ-2026-12-20-03.jpg",
-  "image_url": "https://i.ebayimg.com/images/g/vkEAAOSwksdms3ql/s-l1600.jpg",
-  "page_url": "https://www.ebay.co.uk/itm/226281887404",
-  "query_text": "gameboy cartridge Street Racer",
-  "rank": 3,
-  "searched_release": "DMG-ASRJ",
-  "searched_serial": "DMG-ASRJ-JPN",
-  "size_on_engine": [
-   900,
-   1200
-  ],
-  "source": "google-images",
-  "title_on_page": "Genuine STREET RACER Nintendo Game Boy Game | eBay UK eBay UK"
  },
  "cdf34ef090cbb6c941dd364e79b9da3beba8b343": {
   "file": "jauce/dmg/DMG-UEJ.jpg",
@@ -367807,24 +367027,6 @@
   "source": "tradera-category",
   "title_on_page": "Bomberman Max 2/II: Red Advance till Nintendo Game Boy Advance GBA"
  },
- "cfe628d5ade7c0386783281d87bcf89eb857965f": {
-  "checked": {
-   "date": "2026-12-06",
-   "serials": [
-    "DMG-CIJ"
-   ]
-  },
-  "fetched": "2026-12-06",
-  "file": "mercari-m55745119469-2.jpg",
-  "image_url": "https://u-mercari-images.mercdn.net/photos/m55745119469_2.jpg",
-  "page_url": "https://www.mercari.com/us/item/m55745119469/",
-  "photo": 2,
-  "query": "Yoshi’s Cookie Game Boy PAL",
-  "searched_release": "DMG-CI",
-  "searched_serial": "DMG-CI-AUS",
-  "source": "mercari-search",
-  "title_on_page": "Yoshi & Yoshi's Cookie Game Bundle Lot - Nintendo Game Boy GB - Japan Import"
- },
  "cfe79319e02dd53999c98d17f579e6b241fdb9bf": {
   "fetched": "2026-11-28",
   "file": "lens-AGB-B64E-USA-bob-13.jpg",
@@ -368962,17 +368164,6 @@
  "d07e30647f306bd74219b69e19ef218f4ec249f9": {
   "file": "frogger_8c04702a-0104-4c37-8dbc-2b8d9e850a84_grande.avif",
   "source": "google"
- },
- "d0802387fdfacbcde362f32761761fa142282cd1": {
-  "fetched": "2026-11-22",
-  "file": "ebay-257863725512.jpg",
-  "image_url": "https://i.ebayimg.com/images/g/104AAeSwTC9rAVQJ/s-l1600.jpg",
-  "page_url": "https://www.ebay.com/itm/257863725512",
-  "query": "Outburst Game Boy Japan",
-  "searched_release": "DMG-OBJ",
-  "searched_serial": "DMG-OBJ-JPN",
-  "source": "ebay-search",
-  "title_on_page": "Konami Outburst an Japan Ver."
  },
  "d081fe232f601c31705077f43f2ab75d47a4bdff": {
   "fetched": "2026-11-12",
@@ -373686,17 +372877,6 @@
   "source": "ebay-search",
   "title_on_page": "Nintendo Game Boy Color The Legend of Zelda Oracle of Seasons GameBoy Cartridge"
  },
- "d324499cb34d2b8300618c58a54db3d724c75c01": {
-  "fetched": "2026-11-12",
-  "file": "ebay-920082262933.jpg",
-  "image_url": "https://i.ebayimg.com/images/g/JFMAAeSw2hFq4geL/s-l1600.jpg",
-  "page_url": "https://www.ebay.com/itm/920082262933",
-  "query": "College Slam Game Boy cartridge",
-  "searched_release": "DMG-ANYE",
-  "searched_serial": "DMG-ANYE-USA",
-  "source": "ebay-search",
-  "title_on_page": "Nintendo College Slam Nintendo Game Boy Cartridge Acclaim KA 1996 NTSC-U/C"
- },
  "d32537cca6b4a5473136659f63f3158f3c66fa71": {
   "checked": {
    "date": "2026-12-15",
@@ -374950,17 +374130,6 @@
   "page_url": "https://www.tradera.com/item/300201/746593221/donkey-kong-game-boy",
   "source": "tradera-category",
   "title_on_page": "Donkey Kong Game Boy"
- },
- "d3ed0e27347a59a14a38af9dce9392a0068fa3d6": {
-  "fetched": "2026-11-09",
-  "file": "ebay-257805058366.jpg",
-  "image_url": "https://i.ebayimg.com/images/g/oOUAAeSwBotq1RLr/s-l1600.jpg",
-  "page_url": "https://www.ebay.com/itm/257805058366",
-  "query": "Sonic Battle GBA cartridge",
-  "searched_release": "AGB-BSBE",
-  "searched_serial": "AGB-BSBE-USA",
-  "source": "unrecorded",
-  "title_on_page": "Genuine Sonic Battle Game GBA / Gameboy Advance Cartridge Only Tested"
  },
  "d3effe21c63bd26db6bb9ac8c2baa0fd23b2e64f": {
   "fetched": "2026-11-11",
@@ -379037,15 +378206,6 @@
   "source": "shop-retro-game-collector-heaven",
   "system": "GB",
   "title_on_page": "GB SD Gundam Gaiden - Lacroan Heroes JPN"
- },
- "d656c09cbfee206362264f1d4c8ed88324cddf56": {
-  "category": 300201,
-  "fetched": "2026-11-17",
-  "file": "tradera-721426007.jpg",
-  "image_url": "https://img.tradera.net/images/556/637534556_093b3764-abc3-4435-bd94-2207bf0cebe3.jpg",
-  "page_url": "https://www.tradera.com/item/300201/721426007/yoshi-no-cookie-yoshis-cookie-jpn-nintendo-game-boy",
-  "source": "tradera-category",
-  "title_on_page": "Yoshi no Cookie | Yoshis Cookie (JPN) - Nintendo Game Boy"
  },
  "d6587408e01515bb42ff7bdd98c50ed5f2f9b5e6": {
   "checked": {
@@ -397385,17 +396545,6 @@
   "system": "GB",
   "title_on_page": "Motocross Maniacs"
  },
- "e0be1e612b0b6b7f8d67a45afc5b7851fc5c93fa": {
-  "fetched": "2026-11-12",
-  "file": "mercari-m10133605899.jpg",
-  "image_url": "https://u-mercari-images.mercdn.net/photos/m10133605899_1.jpg",
-  "page_url": "https://www.mercari.com/us/item/m10133605899/",
-  "query": "College Slam Game Boy",
-  "searched_release": "DMG-ANYE",
-  "searched_serial": "DMG-ANYE-USA",
-  "source": "mercari-search",
-  "title_on_page": "College Slam Gameboy game"
- },
  "e0bf3ebfe7b383b22acb315bed4edbdda7f4275a": {
   "category": 300306,
   "fetched": "2026-11-17",
@@ -398923,25 +398072,6 @@
   "original_name": "IMG_7398.HEIC",
   "serial_on_label": "DMG-AVBJ-JPN",
   "source": "my-collection"
- },
- "e1aa06d7d3445fe9cd131000001d7a8f5333a159": {
-  "checked": {
-   "date": "2026-12-19",
-   "serials": [
-    "DMG-ASRP-EUR"
-   ]
-  },
-  "fetched": "2026-12-19",
-  "file": "willhaben-1467607301-2.jpg",
-  "image_url": "https://cache.willhaben.at/mmo/1/146/760/7301_1904491807.jpg",
-  "page_url": "https://www.willhaben.at/iad/kaufen-und-verkaufen/d/street-racer-game-boy-1467607301/",
-  "photo": 2,
-  "photos": 2,
-  "query": "Street Racer",
-  "searched_release": "DMG-ASRJ",
-  "searched_serial": "DMG-ASRJ-JPN",
-  "source": "willhaben-search",
-  "title_on_page": "Street Racer / Game Boy"
  },
  "e1abff883e7aa14673e184101f27317e16de7cb1": {
   "checked": {
@@ -401773,25 +400903,6 @@
   "page_url": "https://www.tradera.com/item/300306/747910153/power-rangers-s-p-d-nintendo-game-boy-advance-",
   "source": "tradera-category",
   "title_on_page": "Power Rangers: S.P.D. (Nintendo Game Boy Advance)"
- },
- "e35c882983a4b5be5b01063d001eeb090d5039f9": {
-  "checked": {
-   "date": "2026-12-02",
-   "serials": [
-    "AGB-ANCE-USA"
-   ]
-  },
-  "fetched": "2026-12-02",
-  "file": "ebay-187926102409-6.jpg",
-  "image_url": "https://i.ebayimg.com/images/g/VwMAAeSwOxtpXrhD/s-l1600.jpg",
-  "page_url": "https://www.ebay.com/itm/187926102409",
-  "photo": 6,
-  "photos": 6,
-  "query": "ZooCube GBA cartridge",
-  "searched_release": "AGB-ANCE",
-  "searched_serial": "AGB-ANCE",
-  "source": "ebay-search",
-  "title_on_page": "ZOOCUBE Nintendo Game Boy Advance GBA *Cartridge Only*Opens in a new window or tab"
  },
  "e35d55ab2733eee99bd2e0de5e8ca4612ce84ae1": {
   "also": [
@@ -416261,29 +415372,6 @@
   "source": "tradera-category",
   "title_on_page": "The Powerpuff Girls: Mojo Jojo A-Go-Go til Game Boy Advance"
  },
- "ebcfe91532eb4ebcb18fe2a13f5eb8a35fbbd992": {
-  "checked": {
-   "date": "2026-12-13",
-   "serials": [
-    "AGB-BSBP-EUR"
-   ]
-  },
-  "fetched": "2026-12-13",
-  "file": "lens-AGB-BSBE-USA-tina-2026-12-13-15.jpg",
-  "image_url": "https://www.wantshop.co.uk/_webedit/cached-images/17708-39455-0-1440-1920.jpg",
-  "page_url": "https://www.wantshop.co.uk/webshop/gaming/games/nintendo-games/gameboy/sonic-battle-nintendo-gameboy-advance-cartridge/",
-  "query_label_photo": "1f2de234cc0abddc35ce4294acfe5f0fd57a9c0a@49,59",
-  "query_text": "gameboy cartridge",
-  "searched_print": "AGB-BSBE-USA-tina",
-  "searched_release": "AGB-BSBE",
-  "searched_serial": "AGB-BSBE-USA",
-  "size_on_google": [
-   1440,
-   1920
-  ],
-  "source": "google-lens",
-  "title_on_page": "Sonic Battle (Nintendo Gameboy Advance Cartridge)"
- },
  "ebcff99f4a46bba50d07c6cbc9b1d75a9b90be4c": {
   "fetched": "2026-11-18",
   "file": "timmy-s-vintage-finds-98f5ccf260.jpg",
@@ -417065,15 +416153,6 @@
   "source": "jauce-search",
   "title_on_page": "GBA 爆転シュート ベイブレード2002 いくぜ！爆闘！超磁力バトル！！ ソフトのみ",
   "via": "https://www.jauce.com/auction/r1240736248"
- },
- "ec4969f00c59559053dd7bb969511af286c83e13": {
-  "fetched": "2026-11-17",
-  "file": "ebay-314583478875.jpg",
-  "image_url": "https://i.ebayimg.com/images/g/bW8AAeSwdGdob~wD/s-l1600.jpg",
-  "page_url": "https://www.ebay.com/itm/314583478875",
-  "source": "ebay-store",
-  "store": "sumomo-syoukai",
-  "title_on_page": "Yoshi Cookie Nintendo Game Boy 1992 DMG-CIJ Japanese Version Puzzle Retro"
  },
  "ec4b36c0e1575deeb2e9cb69012963a102e7945f": {
   "checked": {
@@ -417992,29 +417071,6 @@
   "searched_serial": "AGB-BUWE",
   "source": "ebay-search",
   "title_on_page": "Ultimate Winter Games (Game Boy Advance GBA) – Cartridge OnlyOpens in a new window or tab"
- },
- "ece131fce54d9492fffce4594787c16b78030d4a": {
-  "checked": {
-   "date": "2026-12-09",
-   "serials": [
-    "AGB-A2NE-USA"
-   ]
-  },
-  "fetched": "2026-12-09",
-  "file": "lens-AGB-A2NP-joe-2026-12-09-12.jpg",
-  "image_url": "https://www.videogamegemvault.com/cdn/shop/files/sonic_advance_2_gba_front_label.jpg?v=1744851187&width=1400",
-  "page_url": "https://www.videogamegemvault.com/products/sonic-advance-2-game-boy-advance-gba-2002-authentic-game-cartridge",
-  "query_label_photo": "3b8c796a63f968f49bb6f0e624a611740b836a8b@47,70",
-  "query_text": "gameboy cartridge",
-  "searched_print": "AGB-A2NP-joe",
-  "searched_release": "AGB-A2NP",
-  "searched_serial": "AGB-A2NP",
-  "size_on_google": [
-   1400,
-   926
-  ],
-  "source": "google-lens",
-  "title_on_page": "Sonic Advance 2 for Nintendo GBA - Authentic Cartridge ..."
  },
  "ece38d0d2912f5320f63db2a63eacdf168f9a88c": {
   "also": [
@@ -420203,17 +419259,6 @@
   "source": "shop-la-tienda-de-videojuegos",
   "system": "GB+GBC+GBA",
   "title_on_page": "Life Yahtzee Payday Game Boy Advance"
- },
- "ee08d6ec065530b3c2d3695092db7cc4d0290d86": {
-  "fetched": "2026-11-10",
-  "file": "ebay-800868217381.jpg",
-  "image_url": "https://i.ebayimg.com/images/g/cc4AAeSwRTtqXUPW/s-l1600.jpg",
-  "page_url": "https://www.ebay.com/itm/800868217381",
-  "query": "Sonic Advance 2 GBA cartridge",
-  "searched_release": "AGB-A2NE",
-  "searched_serial": "AGB-A2NE-USA",
-  "source": "ebay-search",
-  "title_on_page": "Sonic Advance 2 (Nintendo Game Boy Advance) Cartridge Only"
  },
  "ee0911d5c0edf6b3a0cc2d2e29cc1cc2c1e55233": {
   "checked": {
