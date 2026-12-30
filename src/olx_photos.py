@@ -59,7 +59,10 @@ def search_items(words):
     m = re.search(r'window\.__PRERENDERED_STATE__\s*=\s*("(?:[^"\\]|\\.)*")', out.stdout)
     if not m:
         raise RuntimeError(f"no page state: {url}")
-    return json.loads(json.loads(m.group(1)))["listing"]["listing"]["ads"] or []
+    state = json.loads(json.loads(m.group(1)))
+    if "listing" not in state:  # now and then a page without its results (2026-12-30; the same search worked minutes later)
+        raise RuntimeError(f"no listing in the page state: {url}")
+    return state["listing"]["listing"]["ads"] or []
 
 
 def photo_urls(item):
