@@ -276,7 +276,7 @@ def main():
         outlines = {lp["key"]: lp["outline"] for lp in json.load(open(found_file))["label_photos"]}
         store = stored_prints.Store(store_file)
         record = lambda k: {"outline": outlines.get(k), "pose": solved[k]}
-        log_start = len(store.data["log"])
+        before = {pid: sorted(p["label_photos"]) for pid, p in store.prints.items()}
         # 2. open prints: every stored label photo must be in this run (find keeps their keys: stored-prints.md rule 9);
         # one isn't only if something removed it outside the store's interface (rule 10): a bug, so the step stops
         whole = json.load(open(solve_file))["label_photos"]
@@ -358,20 +358,19 @@ def main():
         store.save()
         # what this run changed
         changes = []
-        for e in store.data["log"][log_start:]:
-            for pid, after in e["after"].items():
-                before = e["before"].get(pid)
-                if before is None and after is not None:
-                    changes.append({"kind": "new", "id": pid, "keys": after["keys"]})
-                elif after is None:
-                    changes.append({"kind": "gone", "id": pid})
-                else:
-                    gained = sorted(set(after["keys"]) - set(before["keys"]))
-                    lost = sorted(set(before["keys"]) - set(after["keys"]))
-                    if gained:
-                        changes.append({"kind": "added", "id": pid, "keys": gained})
-                    if lost:
-                        changes.append({"kind": "removed", "id": pid, "keys": lost})
+        after = {pid: sorted(p["label_photos"]) for pid, p in store.prints.items()}
+        for pid in sorted(set(before) | set(after)):
+            if pid not in before:
+                changes.append({"kind": "new", "id": pid, "keys": after[pid]})
+            elif pid not in after:
+                changes.append({"kind": "gone", "id": pid})
+            else:
+                gained = sorted(set(after[pid]) - set(before[pid]))
+                lost = sorted(set(before[pid]) - set(after[pid]))
+                if gained:
+                    changes.append({"kind": "added", "id": pid, "keys": gained})
+                if lost:
+                    changes.append({"kind": "removed", "id": pid, "keys": lost})
         # written out
         all_prints = []
         for pid, p in sorted(store.prints.items()):

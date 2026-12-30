@@ -11,13 +11,10 @@
 #                        apart: "PINK", "Player's Choice"; the user, 2026-11-23)}},
 #        "gone": {id: {"why", "into"?, "datetime"}} (ids are never reused),
 #        "looked_at": {"same_serial": {serial: [[id...]]}} (review-prints' "All different": the prints of a serial the user
-#                     looked at and left apart; shown again once they differ),
-#        "log": [{"datetime", "kind", "manual", "before": {id: summary or null}, "after": {id: summary or null}}]}
-#   a summary: {"serial", "frozen", "keys", "tag"? (only when set)}. Written one label photo, gone id and log entry per line, so a run's diff
-#   shows what changed. The log is what Undo works from (the latest change only, while what it made is unchanged);
-#   outlines and poses written back by a run aren't logged.
-# A frozen print's image stays at frozen/<id>.avif when it's unfrozen (so Undo can refreeze it); freezing again
-# overwrites it. frozen.STAMP is touched only when the frozen prints change, so the steps that read them (find, solve)
+#                     looked at and left apart; shown again once they differ)}.
+#   Written one label photo and gone id per line, so a run's diff shows what changed. No change log (the user,
+#   2026-12-30: it made the file too big for GitHub, and its Undo wasn't used): git history keeps the earlier versions.
+# A frozen print's image stays at frozen/<id>.avif when it's unfrozen; freezing again overwrites it. frozen.STAMP is touched only when the frozen prints change, so the steps that read them (find, solve)
 # aren't redone each time a run writes the open prints.
 import datetime, hashlib, json, os
 import print_ids
@@ -35,7 +32,7 @@ def now():
 
 
 def empty():
-    return {"prints": {}, "gone": {}, "looked_at": {"same_serial": {}}, "log": []}
+    return {"prints": {}, "gone": {}, "looked_at": {"same_serial": {}}}
 
 
 def load(path=None):
@@ -43,6 +40,7 @@ def load(path=None):
     data = json.load(open(path)) if os.path.exists(path) else empty()
     for k, v in empty().items():
         data.setdefault(k, v)
+    data.pop("log", None)  # the change log, removed 2026-12-30
     return data
 
 
@@ -55,7 +53,7 @@ def frozen_view_hash(data):
 
 
 def save(data, path=None, stamp=None):
-    """Written one label photo, gone id, looked-at entry and log entry per line; the stamp touched if the frozen prints
+    """Written one label photo, gone id and looked-at entry per line; the stamp touched if the frozen prints
     changed."""
     path, stamp = path or FILE, stamp or (STAMP if (path or FILE) == FILE else path + ".frozen-changed")
     out = ["{", ' "prints": {']
@@ -80,10 +78,7 @@ def save(data, path=None, stamp=None):
         keys = sorted(data["looked_at"][part])
         out += [f"   {_dump(k)}: {_dump(data['looked_at'][part][k])}" + ("," if i < len(keys) - 1 else "") for i, k in enumerate(keys)]
         out.append("  }" + ("," if n < len(parts) - 1 else ""))
-    out.append(" },")
-    out.append(' "log": [')
-    out += ["  " + _dump(e) + ("," if i < len(data["log"]) - 1 else "") for i, e in enumerate(data["log"])]
-    out += [" ]", "}"]
+    out += [" }", "}"]
     tmp = path + ".tmp"
     with open(tmp, "w") as f:
         f.write("\n".join(out) + "\n")
@@ -110,15 +105,6 @@ class Store:
         save(self.data, self.path)
 
     # --- reading
-    def summary(self, pid):
-        p = self.prints.get(pid)
-        if p is None:
-            return None
-        s = {"serial": p.get("serial"), "frozen": bool(p.get("frozen")), "keys": sorted(p["label_photos"])}
-        if p.get("tag"):
-            s["tag"] = p["tag"]
-        return s
-
     def print_of(self):
         """key -> id of every stored label photo."""
         return {k: pid for pid, p in self.prints.items() for k in p["label_photos"]}
@@ -142,24 +128,12 @@ class Store:
                 p["frozen"] = False
                 p["unfrozen"] = now()
 
-    def _logged(self, kind, manual, ids, change, unfreezes=True):
-        """Checks, unfreezes (manual), runs change() (returning ids it made) and logs the before and after of all."""
+    def _change(self, manual, ids, change, unfreezes=True):
+        """Checks, unfreezes (manual) and runs change(), returning the ids it made."""
         self._check(ids, manual)
-        before = {pid: self.summary(pid) for pid in ids}
-        heads = {pid: {k: v for k, v in self.prints[pid].items() if k != "label_photos"} for pid in ids if pid in self.prints}
-        gone_before = set(self.data["gone"])
-        records = {k: v for pid in ids if pid in self.prints for k, v in self.prints[pid]["label_photos"].items()}
         if unfreezes:
             self._unfreeze(ids)
-        made = change() or []
-        touched = list(dict.fromkeys(list(ids) + list(made)))
-        for pid in touched:
-            before.setdefault(pid, None)
-        kept = {k for pid in touched if pid in self.prints for k in self.prints[pid]["label_photos"]}
-        self.data["log"].append({"dropped": {k: v for k, v in records.items() if k not in kept},"datetime": now(), "kind": kind, "manual": manual, "before": before, "heads": heads,
-                                 "after": {pid: self.summary(pid) for pid in touched},
-                                 "gone_added": sorted(set(self.data["gone"]) - gone_before)})
-        return made
+        return change() or []
 
     def _new_id(self, serial, release, keys):
         part = print_ids.serial_part({"serial": serial, "release": release})
@@ -175,11 +149,11 @@ class Store:
             if split_from:
                 self.prints[pid]["split_from"] = split_from
             return [pid]
-        self._logged("make", manual, [], change)
+        self._change(manual, [], change)
         return pid
 
     def add(self, pid, label_photos, manual):
-        self._logged("add", manual, [pid], lambda: self.prints[pid]["label_photos"].update(label_photos))
+        self._change(manual, [pid], lambda: self.prints[pid]["label_photos"].update(label_photos))
 
     def remove(self, pid, keys, manual, why="no label photo left"):
         """Label photos out of a print; a print left with none is gone."""
@@ -188,7 +162,7 @@ class Store:
                 self.prints[pid]["label_photos"].pop(k, None)
             if not self.prints[pid]["label_photos"]:
                 self._gone(pid, why)
-        self._logged("remove", manual, [pid], change)
+        self._change(manual, [pid], change)
 
     def join(self, pids, manual, into=None):
         """The prints joined into one (into, else the one with the most label photos): its id."""
@@ -203,7 +177,7 @@ class Store:
                 if pid != into:
                     self.prints[into]["label_photos"].update(self.prints[pid]["label_photos"])
                     self._gone(pid, "merged", into)
-        self._logged("join", manual, list(pids), change)
+        self._change(manual, list(pids), change)
         return into
 
     def split(self, pid, keys, manual, serial=None):
@@ -218,7 +192,7 @@ class Store:
             if not self.prints[pid]["label_photos"]:
                 self._gone(pid, "no label photo left")
             return [new]
-        self._logged("split", manual, [pid], change)
+        self._change(manual, [pid], change)
         return new
 
     def set_serial(self, pid, serial, manual):
@@ -237,7 +211,7 @@ class Store:
                 self.prints[new] = {**self.prints.pop(pid), "renamed_from": pid}
                 self.data["gone"][pid] = {"why": "renamed", "into": new, "datetime": now()}
             return [new]
-        self._logged("set serial", manual, [pid], change)
+        self._change(manual, [pid], change)
         return new
 
     def set_tag(self, pid, tag, manual):
@@ -251,10 +225,10 @@ class Store:
                 self.prints[pid]["tag"] = tag
             else:
                 self.prints[pid].pop("tag", None)
-        self._logged("set tag", manual, [pid], change, unfreezes=False)
+        self._change(manual, [pid], change, unfreezes=False)
 
     def write_back(self, pid, label_photos, manual=False):
-        """A run's outlines and poses for label photos already in the print (not logged)."""
+        """A run's outlines and poses for label photos already in the print."""
         self._check([pid], manual)
         p = self.prints[pid]
         for k, v in label_photos.items():
@@ -268,50 +242,18 @@ class Store:
             p["label_photos"].update({k: v for k, v in label_photos.items() if k in p["label_photos"]})
             p.update(frozen=True, frozen_at=now(), shape=shape, image=image, photo_label_photos=photo_label_photos)
             p.pop("unfrozen", None)
-        self._logged("freeze", True, [pid], change, unfreezes=False)
+        self._change(True, [pid], change, unfreezes=False)
 
     def refreeze(self, pid, image):
         """A frozen print's image (and its crop) replaced (make all REDO_FROZEN=1, the user's say): nothing else changes."""
         self.prints[pid]["image"] = {**self.prints[pid].get("image", {}), **image, "refrozen": now()}
 
     def unfreeze(self, pid):
-        self._logged("unfreeze", True, [pid], lambda: None)
+        self._change(True, [pid], lambda: None)
 
     def mark_gone(self, pid, why, manual):
-        self._logged("gone", manual, [pid], lambda: self._gone(pid, why))
+        self._change(manual, [pid], lambda: self._gone(pid, why))
 
     def _gone(self, pid, why, into=None):
         self.prints.pop(pid)
         self.data["gone"][pid] = {"why": why, "datetime": now(), **({"into": into} if into else {})}
-
-    # --- undo
-    def undo(self):
-        """Undoes the latest manual change, if what it made is unchanged since: None, or why not."""
-        log = self.data["log"]
-        n = next((i for i in range(len(log) - 1, -1, -1) if log[i]["manual"]), None)
-        if n is None:
-            return "Nothing to undo."
-        e = log[n]
-        for pid, s in e["after"].items():
-            if self.summary(pid) != s:
-                return f"{pid} has changed since: undo it by hand."
-        pool = dict(e.get("dropped", {}))
-        for pid, s in e["after"].items():
-            if s is not None:
-                pool.update(self.prints.pop(pid)["label_photos"])
-        for pid in e.get("gone_added", []):
-            self.data["gone"].pop(pid, None)
-        for pid, s in e["before"].items():
-            if s is None:
-                continue
-            p = {**e.get("heads", {}).get(pid, {"created": now()}), "serial": s["serial"],
-                 "label_photos": {k: pool[k] for k in s["keys"] if k in pool}}
-            p.pop("tag", None)
-            if s.get("tag"):
-                p["tag"] = s["tag"]
-            p["frozen"] = bool(s["frozen"] and os.path.exists(os.path.join(self.folder, pid + ".avif")))
-            if p["frozen"]:
-                p.pop("unfrozen", None)
-            self.prints[pid] = p
-        log.pop(n)
-        return None

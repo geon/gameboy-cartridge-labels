@@ -1,4 +1,4 @@
-import os, pytest
+import pytest
 import stored_prints as sp
 
 
@@ -50,26 +50,6 @@ def test_set_serial_renames_keeping_the_name(store):
     name = a.split("-")[-1]
     b = store.set_serial(a, "DMG-APBJ-JPN", manual=True)
     assert b == "DMG-APBJ-JPN-" + name and store.data["gone"][a]["why"] == "renamed"
-
-
-def test_undo_restores_a_join_with_its_frozen_print(store, tmp_path):
-    a = store.make(lp("a@1,1"), "DMG-APSJ-JPN", manual=False)
-    b = store.make(lp("b@1,1"), "DMG-APSJ-JPN", manual=False)
-    store.freeze(a, {}, "DMG", {"sha1": "x"}, {})
-    os.makedirs(store.folder)
-    open(os.path.join(store.folder, a + ".avif"), "w").write("image")
-    store.join([a, b], manual=True, into=a)
-    assert not store.prints[a]["frozen"]
-    assert store.undo() is None
-    assert store.prints[a]["frozen"] and store.prints[a]["image"] == {"sha1": "x"}
-    assert sorted(store.prints[b]["label_photos"]) == ["b@1,1"] and b not in store.data["gone"]
-
-
-def test_undo_restores_removed_label_photos(store):
-    a = store.make({**lp("a@1,1"), **lp("b@1,1")}, "DMG-APSJ-JPN", manual=False)
-    store.remove(a, ["b@1,1"], manual=True)
-    assert store.undo() is None
-    assert sorted(store.prints[a]["label_photos"]) == ["a@1,1", "b@1,1"]
 
 
 def test_the_stamp_changes_only_with_the_frozen_prints(store):

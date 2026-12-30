@@ -65,7 +65,7 @@ def refreeze(restored, path=None, folder=None):
 
 
 def unfreeze(pid, path=None, folder=None):
-    """Unfrozen (its image stays at frozen/<id>.avif, for Undo; freezing again overwrites it)."""
+    """Unfrozen (its image stays at frozen/<id>.avif; freezing again overwrites it)."""
     store = stored_prints.Store(path, folder)
     if pid in store.prints:
         store.unfreeze(pid)

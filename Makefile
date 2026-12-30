@@ -101,7 +101,7 @@
 #   A tool, not a step: a local page for the stored prints (prints.json, stored-prints.md): joining, splitting, deleting
 #   label photos, setting serials, freezing, changed in the store at once (then make restore publish): the serials of
 #   several prints, prints of several serials, prints without a serial, the last run's new ones, every print worst
-#   first, a search, and the recent changes to undo (src/review_prints.py).
+#   first and a search (src/review_prints.py).
 #
 #   make remove-photos
 #   A tool, not a step: a local page for deleting photos from photos/ (the file and its record in photo-sources.json),

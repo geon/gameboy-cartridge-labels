@@ -18,7 +18,6 @@
 #   - Every print, worst first: the most label photos reading another serial, then the most differing tiles between two
 #     of its label photos (the prints step's pair cache).
 #   - Search: a serial, a stem or an id (its start), or a tag (anywhere in it), up to SEARCH_MAX prints.
-#   - Recent changes: the store's change log, the latest first; Undo on the latest manual change (Store.undo).
 #   - Optimize (the user, 2026-11-22): the restored prints, the most total badness first (src/optimize.py: each label
 #     photo's detail and divergence against its print's restored image, measured in background processes where not
 #     up to date in the measures cache shared with publish (optimize.py, <generated>/measures/; measured again when
@@ -28,8 +27,7 @@
 #     print in rows of at most 10, the best first, scaled to fit. The would-be one starts from optimize.proposal (the worse half
 #     left out); clicking a label photo toggles it, and the would-be image is restored again (restore.restore_print, a
 #     background process per restore, killed when a newer click supersedes it; cached per set of label photos in <generated>/review-prints/optimize/would-be/; the latest
-#     click wins). Accept, after a confirmation: the label photos left out deleted as "Delete label photo" does (one
-#     change in the log), the would-be image and its description written to <generated>/restore/ as the print's, and
+#     click wins). Accept, after a confirmation: the label photos left out deleted as "Delete label photo" does, the would-be image and its description written to <generated>/restore/ as the print's, and
 #     the print frozen with that image (the user, 2026-11-23), which takes it off this tab.
 #     Sorted by the page's select: the most total badness first, or the most likely to leave the wanted list first
 #     (the user, 2026-12-16; by the change of the image, the freezing on Accept aside): the wanted ones with more
@@ -71,7 +69,6 @@ OPTIMIZE_KEEP = 5  # the label photos the user keeps when optimizing (2026-12-16
 SERIALS_PER_PAGE = 10
 PRINTS_PER_PAGE = 20
 SEARCH_MAX = 50
-LOG_SHOWN = 200
 MEASURE_WORKERS = 4   # background processes measuring label photos for Optimize
 MEASURES_SAVED_EVERY = 25
 lock = threading.Lock()
@@ -215,14 +212,7 @@ class Tool:
         for c in self.last_run:
             if c["kind"] in ("new", "added") and c["id"] in index and index[c["id"]] not in new:
                 new.append(index[c["id"]])
-        log = self.store.data["log"]
-        latest_manual = next((n for n in range(len(log) - 1, -1, -1) if log[n]["manual"]), None)
-        shown_log = [{"index": n, "datetime": e["datetime"], "kind": e["kind"], "manual": e["manual"],
-                      "before": {pid: (s and len(s["keys"])) for pid, s in e["before"].items()},
-                      "after": {pid: (s and len(s["keys"])) for pid, s in e["after"].items()}}
-                     for n, e in list(enumerate(log))[-LOG_SHOWN:]][::-1]
         self.state_json = {"prints": out, "same": same, "worst": worst, "several": several, "none": none, "new": new,
-                           "log": shown_log, "log_total": len(log), "undoable": latest_manual,
                            "per_page": {"serials": SERIALS_PER_PAGE, "prints": PRINTS_PER_PAGE, "search": SEARCH_MAX}}
         if hasattr(self, "measures"):
             self.compute_optimize()
@@ -295,12 +285,8 @@ class Tool:
             return f"Not a serial: {serial!r} (like DMG-APSJ-JPN, or DMG-133 CHN)."
         keys = sorted(self.store.prints[pid]["label_photos"])
         data = self.corrections()
-        before = {k: data["corrections"].get(k) for k in keys}
         self.write_corrections({**data["corrections"], **{k: serial for k in keys}})
-        logged = len(self.store.data["log"])
         new = self.store.set_serial(pid, serial, manual=True)
-        if len(self.store.data["log"]) > logged:  # for Undo
-            self.store.data["log"][-1]["corrections_before"] = before
         print(f"serial {serial}: {pid}" + (f" renamed {new}" if new != pid else "") + f", {len(keys)} label photos", flush=True)
         self.save()
 
@@ -350,26 +336,6 @@ class Tool:
             return "Not in a stored print any more: reload."
         self.discard([key])
         self.store.remove(pid, [key], manual=True, why="deleted in review-prints")
-        self.save()
-
-    def undo(self, index):
-        self.fresh()
-        if index != self.state_json["undoable"]:
-            return "The changes changed: reload."
-        e = self.store.data["log"][index]
-        dropped = list(e.get("dropped", {}))
-        if e["kind"] == "remove" and any(k.split("@")[0] not in self.present for k in dropped):
-            return "Its photo was deleted from photos/: that can't be undone here."
-        why = self.store.undo()
-        if why:
-            return why
-        if "corrections_before" in e:  # Set serial: the label photos' serials as they were
-            self.write_corrections({**self.corrections()["corrections"], **e["corrections_before"]})
-        if e["kind"] == "remove":  # a deleted label photo: not marked "not a label" any more
-            marked = self.not_labels()
-            if any(marked.get(k, {}).get("why") == "deleted in review-prints" for k in dropped):
-                steps.write_json(find_step.NOT_LABELS, {k: v for k, v in marked.items() if not (k in dropped and v.get("why") == "deleted in review-prints")})
-        print("undone", flush=True)
         self.save()
 
     # --- Optimize (src/optimize.py)
@@ -646,7 +612,6 @@ button:disabled{opacity:.4;cursor:default}
 <button class="tab" data-tab="new">New</button>
 <button class="tab" data-tab="worst">Every print, worst first</button>
 <button class="tab" data-tab="search">Search</button>
-<button class="tab" data-tab="log">Recent changes</button>
 <button class="tab" data-tab="optimize">Optimize</button>
 <span id="searchbox" style="display:none"><input id="q" placeholder="serial, stem or id" size="24"> <button id="go">Search</button></span>
 <span id="lookedbox" style="display:none"><label><input type="checkbox" id="looked"> show serials looked at</label>
@@ -823,14 +788,6 @@ function render() {
     m.append(el("p", {class: "note"}, `${hits.length} prints` + (hits.length > S.per_page.search ? `, the first ${S.per_page.search} shown` : "")));
     hits.sort((a, b) => (a.serial || "").localeCompare(b.serial || "") || b.keys.length - a.keys.length);
     hits.slice(0, S.per_page.search).forEach(p => m.append(printCard(p)));
-  } else {
-    m.append(el("p", {class: "note"}, `${S.log_total} changes to the stored prints; the latest ${S.log.length} shown, the latest first. Undo: the latest change by hand, while what it made is unchanged.`));
-    for (const e of S.log) {
-      const ids = Object.keys(e.after).map(id => `${id} (${e.before[id] ?? "–"} → ${e.after[id] ?? "–"})`).join(", ");
-      const row = el("div", {style: "margin:6px 0"}, `${e.datetime} · ${e.manual ? "by hand" : "make prints"} · ${e.kind} · ${ids} `);
-      if (e.index === S.undoable) row.append(el("button", {onclick: () => post("/undo", {index: e.index})}, "Undo"));
-      m.append(row);
-    }
   }
 }
 
@@ -1026,8 +983,7 @@ class Handler(BaseHTTPRequestHandler):
                    "/delete": lambda d: tool.delete(d.get("key")),
                    "/serial": lambda d: tool.set_serial(d.get("id"), d.get("serial")),
                    "/tag": lambda d: tool.set_tag(d.get("id"), d.get("tag")),
-                   "/freeze": lambda d: tool.set_frozen(d.get("id"), bool(d.get("on"))),
-                   "/undo": lambda d: tool.undo(d.get("index"))}
+                   "/freeze": lambda d: tool.set_frozen(d.get("id"), bool(d.get("on")))}
         actions["/optimize/accept"] = lambda d: tool.accept(d.get("id"), d.get("keys") or [])
         if tool is None or (self.path not in actions and self.path != "/optimize/restore"):
             return self.send_error(404)
