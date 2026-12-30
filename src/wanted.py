@@ -34,7 +34,8 @@
 # photos still needed, about), the photos it has (their sources), the numbers ranked by, and search links: Google Lens
 # by its label photo, only for the best print of each row of wanted.html (add_lens, published in LENS_DIR; the
 # user, 2026-12-01: Lens does better than the eBay search by title and Google Images by serial, removed); none for the
-# others; for a group with no print (no photo to search by), Google Images by each serial (kept: the user, 2026-12-01).
+# others; for a group with no print (no photo to search by), Google Images by each serial (kept: the user, 2026-12-01)
+# and by "gameboy cartridge <title>" (the user, 2026-12-30).
 # wanted.html: plain, for the people helping: a section per system (Game Boy, Color, Advance), linked from the top
 # with its count, and the total, listed as on index.html (the user, 2026-11-17, 2026-11-18); in each, one row per game, title and region group (the user, 2026-11-17: a game's prints of
 # one region group were rows that looked alike), at its best print's rank: the label photo Google Lens searches by (above
@@ -180,12 +181,14 @@ def entries(prints, images, solved, serials, releases, sources, pair_differences
 
 def entry(pid, r, group, serial_list, c, tag, agree, res, srcs):
     short = round(max(TARGET - c, 0), 2)
+    images = lambda label, q: {"label": f"Google Images: {label}", "url": "https://www.google.com/search?" +
+                               urllib.parse.urlencode({"tbm": "isch", "q": q})}
+    title = ebay_photos.query_title(r["title"])
     return {"print": pid, "release": r["id"], "game": r.get("gameId") or r["id"], "title": r["title"],
             "system": r["system"], "tag": tag, "region": group, "serials": serial_list, "credit": round(c, 2),
             "short": short, "needed": max(1, math.ceil(short - 1e-9)), "photos": len(srcs), "agree": agree, "px_per_mm": res,
             "sources": srcs,
-            "search": [] if pid else [{"label": f"Google Images: {s}", "url": "https://www.google.com/search?" +
-                                       urllib.parse.urlencode({"tbm": "isch", "q": f'"{s}"'})} for s in serial_list]}
+            "search": [] if pid else [images(s, f'"{s}"') for s in serial_list] + [images(title, f"gameboy cartridge {title}")]}
 
 
 def agreeing(keys, reads, pair_differences):

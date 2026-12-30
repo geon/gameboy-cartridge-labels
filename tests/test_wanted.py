@@ -34,6 +34,8 @@ def test_wanted_by_credit_per_game_and_region_group():
         (None, "DMG-D", "JPN", 3.0, 3, None)]
     assert out[0]["px_per_mm"] == 10 and out[-1]["px_per_mm"] is None and out[-1]["serials"] == ["DMG-D-JPN"]
     assert len(wanted.games(out)) == 5  # c and c1: one row
+    assert out[0]["search"] == [] and [(l["label"], l["url"].split("&q=")[1]) for l in out[-1]["search"]] == [
+        ("Google Images: DMG-D-JPN", "%22DMG-D-JPN%22"), ("Google Images: Game D", "gameboy+cartridge+Game+D")]
 
 
 def test_credit():
