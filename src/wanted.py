@@ -25,7 +25,8 @@
 #   or the sewing-machine link don't change the shell: those are wanted.
 #   Nor, for now, unlicensed or pirate releases (the database's licensing; the user, 2026-11-30: to be handled later).
 #   Nor the releases in NOT_WANTED (not-wanted.json: release id -> title and why): shop displays, trial versions,
-#   giveaway and service cartridges, and some possibly never released (the user, 2026-12-30).
+#   giveaway and service cartridges, some possibly never released, and cartridges that aren't games (e-Readers, music
+#   players, a DS game's expansion) (the user, 2026-12-30).
 # Ranked by what gives new images soonest (the user, 2026-12-30: quality is good now, coverage first; until then only by
 #   credit short, the games with an image first): the groups one photo short of an image (photos_to_image: needed(), of
 #   their best print), then two, then three (no usable photo), then those with an image; in each of the first three, the

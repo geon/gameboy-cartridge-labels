@@ -136,5 +136,33 @@
   "title": "Daigassou! Band-Brothers - Request Selection",
   "translated": "Daigassou! Band Brothers additional songs cartridge",
   "why": "an expansion cartridge for a DS game, not a Game Boy game; its serial is NTR-A-ZBBJ-JPN (the user, 2026-12-30)"
+ },
+ "AGB-PES": {
+  "title": "e-Reader",
+  "why": "e-Reader, not a game (the user, 2026-12-30)"
+ },
+ "AGB-PEAJ": {
+  "title": "Card e-Reader",
+  "why": "e-Reader, not a game (the user, 2026-12-30)"
+ },
+ "AGB-PSAJ": {
+  "title": "Card e-Reader+",
+  "why": "e-Reader, not a game (the user, 2026-12-30)"
+ },
+ "AGB-ZMPE": {
+  "title": "GBA Jukebox",
+  "why": "music or video player, not a game (the user, 2026-12-30)"
+ },
+ "AGB-ZMPJ": {
+  "title": "Music Recorder MP3",
+  "why": "music or video player, not a game (the user, 2026-12-30)"
+ },
+ "AGB-ZMDE": {
+  "title": "Nintendo MP3 Player",
+  "why": "music or video player, not a game (the user, 2026-12-30)"
+ },
+ "AGB-ZMBJ": {
+  "title": "Play-Yan Micro",
+  "why": "music or video player, not a game (the user, 2026-12-30)"
  }
 }
