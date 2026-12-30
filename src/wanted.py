@@ -23,6 +23,8 @@
 #   some (AGB: V rumble, U solar sensor, K tilt, R gyro; DMG/CGB: K tilt, H infrared). A real-time clock, GBA features
 #   or the sewing-machine link don't change the shell: those are wanted.
 #   Nor, for now, unlicensed or pirate releases (the database's licensing; the user, 2026-11-30: to be handled later).
+#   Nor the releases in NOT_WANTED (not-wanted.json: release id -> title and why): shop displays, trial versions,
+#   giveaway and service cartridges, and some possibly never released (the user, 2026-12-30).
 # Ranked by credit short of TARGET (least first: the groups without a print last), then whether the label photos
 #   agree (all read the same serial, and no tile differs between any two: prints.py's pair comparison), then the
 #   lowest resolution among them (photo px per mm at the label).
@@ -36,7 +38,7 @@
 # with its count, and the total, listed as on index.html (the user, 2026-11-17, 2026-11-18); in each, one row per game and region group (the user, 2026-11-17: a game's prints of
 # one region group were rows that looked alike), at its best print's rank: the label photo Google Lens searches by (above
 # the title, half its width; the user, 2026-12-01), title, serials, search links (games()).
-import html, json, math, multiprocessing, os, re, sys, unicodedata
+import functools, html, json, math, multiprocessing, os, re, sys, unicodedata
 import urllib.parse
 import numpy as np
 
@@ -50,6 +52,7 @@ GOOD_BADNESS, ZERO_BADNESS = 0.5, 1.0
 UNMEASURED_CREDIT = 0.9
 REGION_GROUP = {**ebay_photos.REGION_GROUP, "SCN": "EUR"}  # Scandinavia (the user, 2026-11-16)
 MAIN_REGIONS = ("JPN", "USA", "EUR")
+NOT_WANTED = "not-wanted.json"
 SYSTEMS = {"dmg": "Game Boy", "cgb": "Game Boy Color", "agb": "Game Boy Advance"}
 
 
@@ -101,8 +104,15 @@ def special(release):
         (len(code) == 4 and code[0] in SPECIAL_CODE_LETTERS.get(release["system"], ""))
 
 
+@functools.cache
+def not_wanted():
+    """The ids of the releases left out by hand (NOT_WANTED)."""
+    return set(json.load(open(NOT_WANTED)))
+
+
 def official_standard(release):
-    return not special(release) and release.get("licensing") not in ("unlicensed", "pirate")
+    return not special(release) and release.get("licensing") not in ("unlicensed", "pirate") and \
+        release["id"] not in not_wanted()
 
 
 def game(release):
