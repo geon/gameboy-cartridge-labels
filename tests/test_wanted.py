@@ -29,12 +29,15 @@ def test_wanted_by_credit_per_game_and_region_group():
     measured = {"1@1,1": good, "2@1,1": good, "3@1,1": good, "11@1,1": medium, "12@1,1": medium, "13@1,1": medium}
     out = wanted.entries(prints, {"a-usa", "e"}, solved, serials, releases, {}, differences, measured)
     assert [(e["print"], e["release"], e["region"], e["short"], e["needed"], e["agree"]) for e in out] == [
-        ("c", "DMG-C", "USA", 1.2, 2, True), ("a-noe", "DMG-A", "EUR", 1.2, 2, False), ("b", "DMG-B", "JPN", 1.2, 2, False),
-        ("e", "DMG-E", "JPN", 1.8, 2, False), ("c1", "DMG-C", "USA", 2.1, 3, None),
-        (None, "DMG-D", "JPN", 3.0, 3, None)]
-    assert out[0]["px_per_mm"] == 10 and out[-1]["px_per_mm"] is None and out[-1]["serials"] == ["DMG-D-JPN"]
+        ("c", "DMG-C", "USA", 1.2, 2, True), ("b", "DMG-B", "JPN", 1.2, 2, False), ("c1", "DMG-C", "USA", 2.1, 3, None),
+        ("a-noe", "DMG-A", "EUR", 1.2, 2, False),  # the USA version has an image
+        (None, "DMG-D", "JPN", 3.0, 3, None), ("e", "DMG-E", "JPN", 1.8, 2, False)]  # e has an image: last
+    assert [(e["photos_to_image"], e["game_has_image"]) for e in out] == [
+        (1, False), (1, False), (1, False), (1, True), (3, False), (0, True)]
+    none = out[-2]
+    assert out[0]["px_per_mm"] == 10 and none["px_per_mm"] is None and none["serials"] == ["DMG-D-JPN"]
     assert len(wanted.games(out)) == 5  # c and c1: one row
-    assert out[0]["search"] == [] and [(l["label"], l["url"].split("&q=")[1]) for l in out[-1]["search"]] == [
+    assert out[0]["search"] == [] and [(l["label"], l["url"].split("&q=")[1]) for l in none["search"]] == [
         ("Google Images: DMG-D-JPN", "%22DMG-D-JPN%22"), ("Google Images: Game D", "gameboy+cartridge+Game+D")]
 
 

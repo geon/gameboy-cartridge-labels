@@ -26,7 +26,11 @@
 #   Nor, for now, unlicensed or pirate releases (the database's licensing; the user, 2026-11-30: to be handled later).
 #   Nor the releases in NOT_WANTED (not-wanted.json: release id -> title and why): shop displays, trial versions,
 #   giveaway and service cartridges, and some possibly never released (the user, 2026-12-30).
-# Ranked by credit short of TARGET (least first: the groups without a print last), then whether the label photos
+# Ranked by what gives new images soonest (the user, 2026-12-30: quality is good now, coverage first; until then only by
+#   credit short, the games with an image first): the groups one photo short of an image (photos_to_image: needed(), of
+#   their best print), then two, then three (no usable photo), then those with an image; in each of the first three, the
+#   games with no image in any region or title first (game_has_image). search_log.priority, also the searches' order.
+#   Then by credit short of TARGET (least first), then whether the label photos
 #   agree (all read the same serial, and no tile differs between any two: prints.py's pair comparison), then the
 #   lowest resolution among them (photo px per mm at the label).
 # wanted.json per entry: print (null for a group with none), release, game, title, system, tag (the user's, or null),
@@ -46,7 +50,7 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import solve, shapes, serials as serials_module
-import ebay_photos, optimize, straighten
+import ebay_photos, optimize, search_log, straighten
 
 MIN_PHOTOS, MIN_PRECISE = 3, 1  # as restore's (not imported: restore loads much more)
 TARGET = 3.0
@@ -146,10 +150,13 @@ def entries(prints, images, solved, serials, releases, sources, pair_differences
         group = region_group(p["serial"], r)
         c = print_credit(p["keys"], solved, {k: measured.get(k) for k in p["keys"]} if p["id"] in images else None)
         groups.setdefault(group_key(r, group), []).append((p, r, group, c))
+    with_image = {r.get("gameId") or r["id"] for p in prints if p["id"] in images and (r := releases.get(p["release"]))}
     out = []
     for members in groups.values():
         if max(c for *_, c in members) >= TARGET or any(p.get("frozen") for p, *_ in members):
             continue
+        to_image = 0 if any(p["id"] in images for p, *_ in members) else \
+            max(1, min(needed([k for k in p["keys"] if k in solved], solved) for p, *_ in members))
         for p, r, group, c in members:
             agree = agreeing(p["keys"], {k: (serials.get(k) or {}).get("serial") for k in p["keys"]}, pair_differences)
             if p["serial"]:
@@ -158,7 +165,8 @@ def entries(prints, images, solved, serials, releases, sources, pair_differences
                 serial_list = [s for s in serials_module.cartridge_serials(r) if region_group(s, None) in (group, None)] or [r["id"]]
             res = [px_per_mm(solved[k]) for k in p["keys"] if k in solved]
             out.append(entry(p["id"], r, group, serial_list, c, p.get("tag"), agree,
-                             round(min(res), 1) if res else None, [sources.get(k.split("@")[0], {}) for k in p["keys"]]))
+                             round(min(res), 1) if res else None, [sources.get(k.split("@")[0], {}) for k in p["keys"]],
+                             to_image, (r.get("gameId") or r["id"]) in with_image))
     # the groups of Japan, USA and Europe with no print
     missing = {}
     for r in releases.values():
@@ -174,19 +182,21 @@ def entries(prints, images, solved, serials, releases, sources, pair_differences
             for s in serials_module.cartridge_serials(r) or [r["id"]]:
                 if region_group(s, None) in (group, None) and s not in serial_list:
                     serial_list.append(s)
-        out.append(entry(None, rs[0], group, serial_list or [r["id"] for r in rs], 0.0, None, None, None, []))
-    out.sort(key=lambda e: (e["short"], e["agree"] is not True, -(e["px_per_mm"] or 0), e["title"].casefold()))
+        out.append(entry(None, rs[0], group, serial_list or [r["id"] for r in rs], 0.0, None, None, None, [],
+                         MIN_PHOTOS, (rs[0].get("gameId") or rs[0]["id"]) in with_image))
+    out.sort(key=lambda e: (search_log.priority(e), e["short"], e["agree"] is not True, -(e["px_per_mm"] or 0), e["title"].casefold()))
     return out
 
 
-def entry(pid, r, group, serial_list, c, tag, agree, res, srcs):
+def entry(pid, r, group, serial_list, c, tag, agree, res, srcs, to_image, game_has_image):
     short = round(max(TARGET - c, 0), 2)
     images = lambda label, q: {"label": f"Google Images: {label}", "url": "https://www.google.com/search?" +
                                urllib.parse.urlencode({"tbm": "isch", "q": q})}
     title = ebay_photos.query_title(r["title"])
     return {"print": pid, "release": r["id"], "game": r.get("gameId") or r["id"], "title": r["title"],
             "system": r["system"], "tag": tag, "region": group, "serials": serial_list, "credit": round(c, 2),
-            "short": short, "needed": max(1, math.ceil(short - 1e-9)), "photos": len(srcs), "agree": agree, "px_per_mm": res,
+            "short": short, "needed": max(1, math.ceil(short - 1e-9)),
+            "photos_to_image": to_image, "game_has_image": game_has_image, "photos": len(srcs), "agree": agree, "px_per_mm": res,
             "sources": srcs,
             "search": [] if pid else [images(s, f'"{s}"') for s in serial_list] + [images(title, f"gameboy cartridge {title}")]}
 

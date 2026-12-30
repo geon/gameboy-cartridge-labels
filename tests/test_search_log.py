@@ -44,9 +44,9 @@ def test_plan_prefers_home_region_and_short_and_yield():
 def test_plan_per_region_of_a_shared_release_id():
     wanted = [row("DMG-SQ", "USA", 0.02), row("DMG-SQ", "EUR", 3.0, "DMG-SQ-NOE")]
     log = {"DMG-SQ": [search("ebay.com", "2026-11-30", 5, "USA")]}  # searched for the USA: not for Europe
-    p = search_log.plan("ebay.de", wanted, log, {}, TODAY)
-    assert p == [{"release": "DMG-SQ", "region": "EUR", "serial": "DMG-SQ-NOE", "score": 3.0}]
-    assert search_log.plan("ebay.com", [row("DMG-SQ", "USA", 1.0)], log, {}, TODAY) == []  # one eBay domain
+    p = search_log.plan("ebay.de", wanted, log, {}, TODAY, skip=set())
+    assert p == [{"release": "DMG-SQ", "region": "EUR", "serial": "DMG-SQ-NOE", "priority": (4, True), "score": 3.0}]
+    assert search_log.plan("ebay.com", [row("DMG-SQ", "USA", 1.0)], log, {}, TODAY, skip=set()) == []  # one eBay domain
 
 
 def test_record_once_per_run(tmp_path):
@@ -81,3 +81,17 @@ def test_lens_counts_only_cartridge_image_searches():
     p = search_log.plan("lens", wanted, log, {}, TODAY, skip=set())
     assert [x["release"] for x in p] == ["AGB-AAAE"]
     assert p[0]["score"] == 2.0  # the label-only search doesn't count against its yield
+
+
+def test_games_nearest_a_first_image_are_searched_first(monkeypatch):
+    monkeypatch.setattr(search_log, "queued", lambda *a, **k: set())  # not the real runs' queues
+    wanted = [{**row("AGB-HASP", "EUR", 2.9), "photos_to_image": 0, "game_has_image": True},
+              {**row("AGB-NONP", "EUR", 3.0), "photos_to_image": 3, "game_has_image": False},
+              {**row("AGB-ONEP", "EUR", 2.1), "photos_to_image": 2, "game_has_image": False},
+              {**row("AGB-OTHP", "EUR", 1.2), "photos_to_image": 1, "game_has_image": True},
+              {**row("AGB-TWOE", "USA", 1.2), "photos_to_image": 1, "game_has_image": False}]
+    order = ["AGB-TWOE", "AGB-OTHP", "AGB-ONEP", "AGB-NONP", "AGB-HASP"]
+    assert [x["release"] for x in search_log.plan("ricardo", wanted, {}, {}, TODAY)] == order
+    q = search_log.assign(["ricardo", "ebay.com"], 2, None, wanted, {}, {}, TODAY)
+    assert [x["release"] for x in q["ebay.com"]] == ["AGB-TWOE", "AGB-NONP"]  # home region; then ricardo's queue is full
+    assert [x["release"] for x in q["ricardo"]] == ["AGB-OTHP", "AGB-ONEP"]

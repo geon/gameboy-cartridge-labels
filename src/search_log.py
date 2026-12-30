@@ -15,7 +15,10 @@ Searches before 2026-12-02 were moved here from the sites' own records (migrate)
 kept; they have no files (listings: the listings downloaded then).
 
 Which releases a site searches next (plan): those wanted.json says are short of good photos (short > 0), per region (an
-old Game Boy release id is shared by its regions), that are due on the site, best first by
+old Game Boy release id is shared by its regions), that are due on the site, by priority (as wanted.html is ordered; the
+user, 2026-12-30: new images before better ones): the games one photo short of an image first, then two, then three
+(no usable photo), then those with an image; in each of the first three, the games with no image in any version first.
+Among those of one priority, best first by
     short (wanted.json: how far the release's best print is from enough good photos)
     x region weight (1 for the site's own region, OTHER_REGION for others; Google Lens and the image searches: 1 for all)
     x yield on the site ((searches that gave photos + 1) / (searches + 1): 1 for a site never tried).
@@ -26,7 +29,7 @@ hasn't searched it yet (queued), unless the run was stopped (a file "stopped" in
 searching changed (CURRENT) counts only its searches made the current way.
 
 All sites search at once (the user, 2026-12-06), each release on one site only (assign): the releases are taken one by
-one, most short first (wanted.json), each put in the queue of the site where it scores best, among the sites it is due
+one, by priority, then most short first (wanted.json), each put in the queue of the site where it scores best, among the sites it is due
 on whose queue isn't full; the next run takes up what wasn't found. eBay's domains are one engine (ENGINE): they share
 eBay's rate limit and their listings (a listing is downloaded once), so they share one queue of n, a release on one
 domain.
@@ -53,6 +56,7 @@ SITES = {"ebay.com": "USA", "ebay.de": "EUR", "mercari": "USA", "mercari-jp": "J
          "google-images": None, "bing-images": None, "yahoo-images": None}  # each site's region (None: every region alike)
 OTHER_REGION = 0.3
 WAIT_FOUND, WAIT_EMPTY = 7, 30  # days
+HAS_IMAGE = 4  # priority of a game with an image: after those 1, 2 or 3 photos short of one
 # Sites whose way of searching changed: only the searches made the current way count for them (due, yield). Google Lens
 # sends the label on a cartridge template since 2026-12-17 (src/lens_photos.py), the straightened label alone before:
 # the label-only searches that found nothing are worth redoing (the user).
@@ -108,15 +112,24 @@ def gave_photos(entry, checked):
     return bool(entry.get("listings"))
 
 
+def priority(e):
+    """A wanted.json entry's place in the order of what to look for (lower first): (photos to the game's first image, a
+    game with an image last; whether another version of the game has an image)."""
+    to_image = e.get("photos_to_image") or 0
+    return (to_image, bool(e.get("game_has_image"))) if to_image else (HAS_IMAGE, True)
+
+
 def wanted_targets(wanted):
-    """{(release, region): {"short", "serial"}} for the releases wanted.json says are short of good photos, per region
+    """{(release, region): {"short", "serial", "priority"}} for the releases wanted.json says are short of good photos, per region
     (old Game Boy releases share one id across regions: DMG-SQ is wanted in Europe, not in the USA): the most short of
-    their rows, and the serial of that region."""
+    their rows, the serial of that region, and the first priority of their rows."""
     out = {}
     for e in wanted:
         if e.get("release") and (e.get("short") or 0) > 0:
-            o = out.setdefault((e["release"], e.get("region")), {"short": 0, "serial": (e.get("serials") or [None])[0]})
+            o = out.setdefault((e["release"], e.get("region")), {"short": 0, "serial": (e.get("serials") or [None])[0],
+                                                                    "priority": priority(e)})
             o["short"] = max(o["short"], e["short"])
+            o["priority"] = min(o["priority"], priority(e))
     return out
 
 
@@ -157,7 +170,7 @@ def queued(log, today, runs_dir=None):
 
 
 def plan(site, wanted=None, log=None, checked=None, today=None, skip=None):
-    """[{"release", "region", "serial", "score"}] the site searches next, best first, one per release. skip: releases
+    """[{"release", "region", "serial", "priority", "score"}] the site searches next, best first, one per release. skip: releases
     left out (default: those queued)."""
     wanted = wanted_targets(json.load(open(WANTED)) if wanted is None else wanted)
     log = load(LOG) if log is None else log
@@ -177,9 +190,9 @@ def plan(site, wanted=None, log=None, checked=None, today=None, skip=None):
         mine = [e for e in here if e["site"] == site]
         good = sum(gave_photos(e, checked) for e in mine)
         weight = 1.0 if home is None or region == home else OTHER_REGION
-        out.append({"release": release, "region": region, "serial": w["serial"],
+        out.append({"release": release, "region": region, "serial": w["serial"], "priority": w["priority"],
                     "score": w["short"] * weight * (good + 1) / (len(mine) + 1)})
-    out.sort(key=lambda x: -x["score"])
+    out.sort(key=lambda x: (x["priority"], -x["score"]))
     seen, best = set(), []
     for x in out:  # a release once a run: its best region
         if x["release"] not in seen:
@@ -189,8 +202,8 @@ def plan(site, wanted=None, log=None, checked=None, today=None, skip=None):
 
 
 def assign(sites, n, usable=None, wanted=None, log=None, checked=None, today=None):
-    """{site: [plan entries]}: each site's queue, a release in one queue only. The releases one by one, most short
-    first, each to the site it scores best on (ties: the emptier engine, then the emptier site) among those it is due on,
+    """{site: [plan entries]}: each site's queue, a release in one queue only. The releases one by one, by
+    priority, then most short first, each to the site it scores best on (its best region's priority there first) (ties: the emptier engine, then the emptier site) among those it is due on,
     usable on (usable: {site: releases it can search}, e.g. those it has a query for; default all) and whose engine
     (ENGINE) has fewer than n queued."""
     wanted = json.load(open(WANTED)) if wanted is None else wanted
@@ -200,16 +213,16 @@ def assign(sites, n, usable=None, wanted=None, log=None, checked=None, today=Non
     skip = queued(log, today)
     plans = {s: {x["release"]: x for x in plan(s, wanted, log, checked, today, skip)
                  if usable is None or x["release"] in usable[s]} for s in sites}
-    short = {}
+    order = {}
     for (release, _), w in wanted_targets(wanted).items():
-        short[release] = max(short.get(release, 0), w["short"])
+        order[release] = min(order.get(release, (w["priority"], 0)), (w["priority"], -w["short"]))
     queues = {s: [] for s in sites}
     engine = {}
-    for release in sorted(short, key=lambda r: (-short[r], r)):
+    for release in sorted(order, key=lambda r: (order[r], r)):
         options = [s for s in sites if release in plans[s] and engine.get(ENGINE(s), 0) < n]
         if not options:
             continue
-        best = max(options, key=lambda s: (plans[s][release]["score"], -engine.get(ENGINE(s), 0), -len(queues[s])))
+        best = max(options, key=lambda s: ([-x for x in plans[s][release]["priority"]], plans[s][release]["score"], -engine.get(ENGINE(s), 0), -len(queues[s])))
         queues[best].append(plans[best][release])
         engine[ENGINE(best)] = engine.get(ENGINE(best), 0) + 1
     return queues
@@ -269,4 +282,4 @@ if __name__ == "__main__":
         print(migrate(), "searches moved into", LOG)
     elif sys.argv[1] == "plan":  # plan <site> <n>
         for x in plan(sys.argv[2])[:int(sys.argv[3])]:
-            print(x["release"], x["region"], x["serial"], round(x["score"], 3))
+            print(x["release"], x["region"], x["serial"], x["priority"], round(x["score"], 3))
