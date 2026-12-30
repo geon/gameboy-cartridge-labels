@@ -43,6 +43,10 @@ export interface WantedPrint {
   short: number;
   /** Good label photos still needed, about. */
   needed: number;
+  /** Usable photos the game (in this region, by this title) is short of its first image, 1 to 3; 0 when it has one. The list is ordered by it, those with an image last. */
+  photos_to_image: number;
+  /** Whether any version of the game (any region or title) has an image. */
+  game_has_image: boolean;
   /** Label photos it has. */
   photos: number;
   /** Whether its label photos agree (same serial read, no tile differing); null for fewer than two. */
@@ -55,7 +59,7 @@ export interface WantedPrint {
   lens_image?: string;
   /** That image's width and height in pixels; absent without one. */
   lens_size?: [number, number];
-  /** Searches that may find more photos: a Google Lens search for the best print of each game and region group; Google Images by serial for a group with no print (print null); else none. */
+  /** Searches that may find more photos: a Google Lens search for the best print of each game, title and region group; Google Images by serial and by "gameboy cartridge <title>" for a group with no print (print null); else none. */
   search: SearchLink[];
 }
 
