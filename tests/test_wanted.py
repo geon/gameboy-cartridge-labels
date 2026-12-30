@@ -56,3 +56,22 @@ def test_a_frozen_print_covers_its_group():
     bad = {"detail": 0.5, "divergence": wanted.optimize.DIVERGENCE_SCALE}  # credit 0: a foil label, say
     measured = {f"{i}@1,1": bad for i in range(1, 4)}
     assert wanted.entries(prints, {"f"}, solved, {}, releases, {}, {}, measured) == []
+
+
+def test_a_game_with_several_titles_in_a_region_is_wanted_per_title():
+    def release(i, title, serial):
+        return {"id": i, "gameId": "DMG-G", "title": title, "system": "dmg", "cartridgeSerials": [{"serial": serial}]}
+    releases = {r["id"]: r for r in (release("DMG-G", "Golden Goal", "DMG-G-NOE"), release("DMG-X", "Golden Goal", "DMG-X-EUR"),
+                                     release("DMG-F", "Pro Foot", "DMG-F-FRA"), release("DMG-P", "Three Lions", "DMG-P-UKV"))}
+    prints = [{"id": "g", "keys": ["1@1,1"], "release": "DMG-G", "serial": "DMG-G-NOE", "frozen": "g"},
+              {"id": "x", "keys": ["2@1,1"], "release": "DMG-X", "serial": "DMG-X-EUR"},  # covered by g: the same title
+              {"id": "f", "keys": ["3@1,1"], "release": "DMG-F", "serial": "DMG-F-FRA"}]
+    out = wanted.entries(prints, set(), {f"{i}@1,1": rec() for i in range(1, 4)}, {}, releases, {}, {}, {})
+    assert [(e["print"], e["release"]) for e in out] == [("f", "DMG-F"), (None, "DMG-P")]
+    assert len(wanted.games(out)) == 2
+
+
+def test_title_key():
+    assert wanted.title_key("Legend of Zelda, The - Link's Awakening DX") == wanted.title_key("The Legend of Zelda: Link's Awakening DX")
+    assert wanted.title_key("Pokémon Ruby") == wanted.title_key("POKEMON - Ruby") != wanted.title_key("Pokémon: Version Rubis")
+    assert wanted.title_key("テニスの王子様") != wanted.title_key("ヒカルの碁")

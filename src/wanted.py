@@ -10,8 +10,9 @@
 #   (the credit of the frozen prints' median photo).
 #   Measured in publish (optimize.measure_all per print with an image, cached with review-prints' in
 #   <generated>/measures/).
-# A group is a game (the database's game id) and a region group: Japan, USA, Europe (the user, 2026-12-01: the art
-#   often differs; USA and Europe were one group from 2026-11-16), any other region its own (REGION_GROUP). A group
+# A group is a game (the database's game id), a title and a region group: Japan, USA, Europe (the user, 2026-12-01: the
+#   art often differs; USA and Europe were one group from 2026-11-16), any other region its own (REGION_GROUP). By title
+#   too (title_key; the user, 2026-12-30): Pro Foot was hidden by Three Lions and Golden Goal, one game in Europe. A group
 #   whose best print reaches TARGET, or that has a frozen print, is covered; else each of its prints is wanted (the
 #   user, 2026-12-11: a frozen print is good enough, whatever its credit; foil labels, CGB-BYTE-USA-amy, score low
 #   against any image; frozen prints were wanted from 2026-12-01 to be refrozen). A group of Japan, USA or Europe with no print at all is wanted as one entry
@@ -35,7 +36,7 @@
 # user, 2026-12-01: Lens does better than the eBay search by title and Google Images by serial, removed); none for the
 # others; for a group with no print (no photo to search by), Google Images by each serial (kept: the user, 2026-12-01).
 # wanted.html: plain, for the people helping: a section per system (Game Boy, Color, Advance), linked from the top
-# with its count, and the total, listed as on index.html (the user, 2026-11-17, 2026-11-18); in each, one row per game and region group (the user, 2026-11-17: a game's prints of
+# with its count, and the total, listed as on index.html (the user, 2026-11-17, 2026-11-18); in each, one row per game, title and region group (the user, 2026-11-17: a game's prints of
 # one region group were rows that looked alike), at its best print's rank: the label photo Google Lens searches by (above
 # the title, half its width; the user, 2026-12-01), title, serials, search links (games()).
 import functools, html, json, math, multiprocessing, os, re, sys, unicodedata
@@ -115,22 +116,35 @@ def official_standard(release):
         release["id"] not in not_wanted()
 
 
-def game(release):
-    return release["system"], re.sub(r"[^a-z0-9]", "", unicodedata.normalize("NFKC", release["title"]).casefold())
+def title_key(title):
+    """A title for comparing: its letters and digits (any script), without case, accents, spaces or punctuation, a
+    trailing article first ("Legend of Zelda, The - ..." as "The Legend of Zelda: ...")."""
+    t = "".join(c for c in unicodedata.normalize("NFKD", ebay_photos.query_title(title)) if not unicodedata.combining(c))
+    return re.sub(r"[\W_]+", "", t.casefold())
+
+
+def group_key(release, group):
+    """What the wanted list counts photos per: the game, its title and the region group."""
+    return release.get("gameId") or release["id"], title_key(release["title"]), group
+
+
+def row_key(e):
+    """A wanted entry's row in wanted.html: its group (group_key), and the system."""
+    return e["system"], e["game"], title_key(e["title"]), e["region"]
 
 
 def entries(prints, images, solved, serials, releases, sources, pair_differences, measured):
     """The wanted entries, best first. prints: prints.json's; images: print ids with an image (restore's or frozen);
     serials: read-serials' serials.json; releases: database id -> record; sources: SHA-1 -> {source, page_url,
     image_url}; pair_differences: (key, key) -> differing tiles (either order); measured: optimize.measure_all's."""
-    groups = {}  # (game id, region group) -> [(print, release, region, credit)]
+    groups = {}  # group_key -> [(print, release, region, credit)]
     for p in prints:
         r = releases.get(p["release"])
         if not r or not p["keys"] or not official_standard(r):
             continue
         group = region_group(p["serial"], r)
         c = print_credit(p["keys"], solved, {k: measured.get(k) for k in p["keys"]} if p["id"] in images else None)
-        groups.setdefault((r.get("gameId") or r["id"], group), []).append((p, r, group, c))
+        groups.setdefault(group_key(r, group), []).append((p, r, group, c))
     out = []
     for members in groups.values():
         if max(c for *_, c in members) >= TARGET or any(p.get("frozen") for p, *_ in members):
@@ -150,9 +164,9 @@ def entries(prints, images, solved, serials, releases, sources, pair_differences
         if not r.get("title") or not official_standard(r):
             continue
         group = ebay_photos.region_of(r)[1]
-        if group in MAIN_REGIONS and (r.get("gameId") or r["id"], group) not in groups:
-            missing.setdefault((r.get("gameId") or r["id"], group), []).append(r)
-    for (_, group), rs in missing.items():
+        if group in MAIN_REGIONS and group_key(r, group) not in groups:
+            missing.setdefault(group_key(r, group), []).append(r)
+    for (*_, group), rs in missing.items():
         rs.sort(key=lambda r: r["id"])
         serial_list = []
         for r in rs:
@@ -306,9 +320,9 @@ def add_lens(out_dir, wanted, keys_of, solved, gen, workers, releases):
     colors = shell_colors()
     jobs, found, rows = [], {}, set()
     for e in wanted:
-        if (e["system"], e["game"], e["region"]) in rows:
+        if row_key(e) in rows:
             continue
-        rows.add((e["system"], e["game"], e["region"]))
+        rows.add(row_key(e))
         k = e["print"] and lens_key(keys_of.get(e["print"], []), solved, gen)
         if k:
             name = f"{LENS_DIR}/{e['print']}.jpg"
@@ -328,11 +342,11 @@ def add_lens(out_dir, wanted, keys_of, solved, gen, workers, releases):
 
 
 def games(wanted):
-    """The wanted entries as rows, one per game and region group, at its best print's place: title (the best print's),
+    """The wanted entries as rows, one per game, title and region group, at its best print's place: title (the best print's),
     system, region, serials (all its prints', best first), search links, prints, lens_image and lens_size (its best print's, or None)."""
     rows = {}
     for e in wanted:
-        row = rows.setdefault((e["system"], e["game"], e["region"]),
+        row = rows.setdefault(row_key(e),
                               {"title": e["title"], "system": e["system"], "region": e["region"], "serials": [],
                                "search": [], "prints": [], "lens_image": None, "lens_size": None})
         if not row["lens_image"] and e.get("lens_image"):
