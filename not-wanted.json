@@ -164,5 +164,9 @@
  "AGB-ZMBJ": {
   "title": "Play-Yan Micro",
   "why": "music or video player, not a game (the user, 2026-12-30)"
+ },
+ "AGB-BJGE": {
+  "title": "Glucoboy",
+  "why": "blood glucose meter, not an ordinary game (the user, 2026-12-30)"
  }
 }
